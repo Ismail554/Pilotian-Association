@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:fitsSystemWindows="true"
+    android:background="@drawable/splash_bottom"
+    tools:context=".SplashScreen">
+
+    <!-- App Logo -->
+    <ImageView
+        android:id="@+id/app_logo"
+        android:layout_width="100dp"
+        android:layout_height="120dp"
+        android:layout_marginTop="130dp"
+        android:layout_centerHorizontal="true"
+        android:elevation="14dp"
+        android:src="@drawable/association_logo" />
+
+    <!-- Association Name -->
+    <TextView
+        android:id="@+id/assosiationTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/app_logo"
+        android:layout_centerHorizontal="true"
+        android:text="Pilotian 2007 Association"
+        android:textStyle="bold"
+        android:textSize="16sp"
+        android:textColor="@color/black" />
+
+    <!-- Bio Text -->
+    <TextView
+        android:id="@+id/bioTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/assosiationTV"
+        android:layout_centerHorizontal="true"
+        android:text="Connecting Memories. Building the Future."
+        android:textStyle="italic"
+        android:textSize="14sp"
+        android:textColor="@color/black" />
+
+    <!-- Lottie Animation -->
+    <com.airbnb.lottie.LottieAnimationView
+        android:id="@+id/animationView"
+        android:layout_width="190dp"
+        android:layout_height="160dp"
+        android:layout_below="@id/bioTV"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="15dp"
+        app:lottie_rawRes="@raw/handshake"
+        app:lottie_autoPlay="true"
+        app:lottie_loop="true"
+        app:lottie_speed="1" />
+
+    <!-- Bottom Credit Section -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:orientation="vertical"
+        android:layout_marginBottom="12dp">
+
+        <TextView
+            android:id="@+id/supportTv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="কারিগরি সহায়তায়         "
+            android:textSize="12sp"
+            android:textColor="@color/black"
+            android:textAlignment="center"
+            android:layout_gravity="center_horizontal" />
+
+        <ImageView
+            android:id="@+id/com_iv"
+            android:layout_width="wrap_content"
+            android:layout_height="30dp"
+            android:src="@drawable/compay_logo"
+            android:layout_gravity="center_horizontal"
+            android:contentDescription="Innovation IT" />
+    </LinearLayout>
+
+</RelativeLayout>

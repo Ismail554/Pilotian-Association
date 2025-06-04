@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="primary">#2196F3</color>
+    <color name="primary_dark">#1976D2</color>
+    <color name="accent">#FF4081</color>
+
+    <!-- Material Colors -->
+    <color name="blue_50">#FFE3F2FD</color>
+    <color name="blue_200">#FF90CAF9</color>
+    <color name="blue_500">#FF2196F3</color>
+    <color name="blue_800">#FF1565C0</color>
+    <color name="red_50">#FFFFEBEE</color>
+    <color name="red_200">#FFEF9A9A</color>
+    <color name="red_800">#FFC62828</color>
+    <color name="gray_200">#FFEEEEEE</color>
+    <color name="gray_600">#FF757575</color>
+
+    <!-- Status Colors -->
+    <color name="colorOrange">#FF9900</color>
+    <color name="colorGreen">#B0DB9C</color>
+    <color name="colorBlue">#000099</color>
+    <color name="colorRed">#ff0015</color>
+
+    <!-- Background Colors -->
+    <color name="backgroud">#CCECFAE5</color>
+    <color name="dashboard_banner">#ECFAE5</color>
+</resources>

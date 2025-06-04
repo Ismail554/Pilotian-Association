@@ -1,0 +1,215 @@
+package com.ismail.fulgazipilotassociation.activity;
+
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
+import android.widget.Toast;
+import android.Manifest;
+import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.cardview.widget.CardView;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
+import com.google.firebase.messaging.FirebaseMessaging;
+import com.ismail.fulgazipilotassociation.MemberProfile;
+import com.ismail.fulgazipilotassociation.adapter.MemberAdapter;
+import com.ismail.fulgazipilotassociation.classess.CommitteeList;
+import com.ismail.fulgazipilotassociation.R;
+import com.ismail.fulgazipilotassociation.classess.member_list;
+import com.ismail.fulgazipilotassociation.member_model.MemberResponse;
+
+import retrofit2.Call;
+
+public class MainActivity extends AppCompatActivity {
+    private static final int REQUEST_NOTIFICATION_PERMISSION = 1001;
+    private static final String TAG = "MainActivity";
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_main);
+
+        // Initialize all card views
+        CardView profileCard = findViewById(R.id.profile_card);
+        CardView accountCard = findViewById(R.id.account_card);
+        CardView comityCard = findViewById(R.id.comity_card);
+        CardView memberCard = findViewById(R.id.member_card);
+        CardView eventCard = findViewById(R.id.event_card);
+        CardView invoiceCard = findViewById(R.id.invoice_card);
+
+        // Request notification permission if Android 13 or above (paste it inside onCreate method)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            requestNotificationPermission();
+        } else {
+            // For earlier versions, directly initialize FCM
+            initializeFCM();
+        }
+
+
+        // Set click listeners for dashboard cards
+        profileCard.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, MemberProfile.class);
+            startActivity(intent);
+            Toast.makeText(this, "Your Profile card", Toast.LENGTH_SHORT).show();
+        });
+
+        accountCard.setOnClickListener(v -> {
+
+            Toast.makeText(this, "Account clicked", Toast.LENGTH_SHORT).show();
+        });
+
+        comityCard.setOnClickListener(v -> {
+            startActivity(new Intent(MainActivity.this, CommitteeList.class));
+
+            Toast.makeText(this, "Comity List clicked", Toast.LENGTH_SHORT).show();
+        });
+
+        memberCard.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this,member_list.class);
+            intent.putExtra("is_active",1);
+            startActivity(intent);
+        });
+
+        eventCard.setOnClickListener(v -> {
+
+            Toast.makeText(this, "Events clicked", Toast.LENGTH_SHORT).show();
+        });
+
+        invoiceCard.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, LoginActivity.class);
+            startActivity(intent);
+            finish();
+
+            Toast.makeText(this, "Invoices clicked", Toast.LENGTH_SHORT).show();
+        });
+
+        // Meeting links section
+        View gMeetCard = findViewById(R.id.g_meet);
+        View zoomCard = findViewById(R.id.zoom);
+        View whatsappCard = findViewById(R.id.whatsApp);
+        View facebookCard = findViewById(R.id.facebook);
+
+        gMeetCard.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String meetLink = "https://meet.google.com";
+                openLink(meetLink);
+            }
+        });
+
+        zoomCard.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String zoomLink = "https://zoom.us/join";
+                openLink(zoomLink);
+            }
+        });
+
+        whatsappCard.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String whatsappLink = "https://wa.me/+8801619524736";
+                openLink(whatsappLink);
+            }
+        });
+
+        facebookCard.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String facebookLink = "https://www.facebook.com/groups/innovationitskilldevcenter";
+                openLink(facebookLink);
+            }
+        });
+
+        // Web links section
+        View nidServiceCard = findViewById(R.id.nidService);
+        View govWebsiteCard = findViewById(R.id.govService);
+        View emergencyCard = findViewById(R.id.hopitalService);
+        View fireServiceCard = findViewById(R.id.fireService);
+        View memberListCard = findViewById(R.id.serviceTab);
+
+        nidServiceCard.setOnClickListener(v -> {
+            String nidLink = "https://nidw.gov.bd/";
+            openLink(nidLink);
+        });
+
+        govWebsiteCard.setOnClickListener(v -> {
+            String govLink = "https://bangladesh.gov.bd/";
+            openLink(govLink);
+        });
+
+        emergencyCard.setOnClickListener(v -> {
+            String emergencyLink = "https://www.dghs.gov.bd/";
+            openLink(emergencyLink);
+        });
+
+        fireServiceCard.setOnClickListener(v -> {
+            String fireServiceLink = "https://www.fireservice.gov.bd/";
+            openLink(fireServiceLink);
+        });
+
+        memberListCard.setOnClickListener(v -> {
+            // TODO: Navigate to member list activity
+            Toast.makeText(this, "Member List clicked", Toast.LENGTH_SHORT).show();
+        });
+    }
+
+    private void openLink(String url) {
+        try {
+            Intent intent = new Intent(Intent.ACTION_VIEW);
+            intent.setData(Uri.parse(url));
+            startActivity(intent);
+        } catch (Exception e) {
+            Toast.makeText(this, "Could not open link", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    //necessary methods(paste it outside onCreate method)
+
+    private void requestNotificationPermission() {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQUEST_NOTIFICATION_PERMISSION);
+        } else {
+            // Permission already granted
+            initializeFCM();
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        if (requestCode == REQUEST_NOTIFICATION_PERMISSION) {
+            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                // Permission granted
+                initializeFCM();
+            } else {
+                // Permission denied
+                Log.e(TAG, "Notification permission denied.");
+            }
+        }
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+    }
+
+
+
+//for initialization of FCM TOKEN
+
+    private void initializeFCM() {
+        FirebaseMessaging.getInstance().getToken()
+                .addOnCompleteListener(task -> {
+                    if (!task.isSuccessful()) {
+                        Log.w(TAG, "Fetching FCM registration token failed", task.getException());
+                        return;
+                    }
+                    String token = task.getResult();
+                    Log.d(TAG, "FCM Token: " + token);
+                });
+    }
+
+
+}

@@ -1,0 +1,49 @@
+<resources>
+    <string name="app_name">Pilotian 2007 Association</string>
+
+    <string-array name="Gender">
+        <item> Male </item>
+        <item> Female </item>
+        <item> Other </item>
+    </string-array>
+
+
+    <string-array name="BloodGroup">
+        <item> A+ </item>
+        <item> A- </item>
+        <item> B+ </item>
+        <item> B- </item>
+        <item> O+ </item>
+        <item> O- </item>
+        <item> AB+ </item>
+        <item> AB- </item>
+    </string-array>
+
+    <string-array name="yes_no_options">
+        <item>Yes</item>
+        <item>No</item>
+    </string-array>
+
+
+
+    <style name="ProfileLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/black</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <style name="ProfileValue">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/blue_50</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="ProfileDivider">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1dp</item>
+        <item name="android:background">@color/black</item>
+    </style>
+
+</resources>

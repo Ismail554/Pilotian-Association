@@ -1,0 +1,131 @@
+package com.ismail.fulgazipilotassociation.activity;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
+import android.widget.Button;
+import android.widget.DatePicker;
+import android.widget.EditText;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.google.firebase.messaging.FirebaseMessaging;
+import com.ismail.fulgazipilotassociation.R;
+import com.ismail.fulgazipilotassociation.RetroficClient;
+import com.ismail.fulgazipilotassociation.SessionManager;
+import com.ismail.fulgazipilotassociation.api.ApiService;
+import com.ismail.fulgazipilotassociation.login.LoginRequest;
+import com.ismail.fulgazipilotassociation.login.LoginResponse;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
+
+public class LoginActivity extends AppCompatActivity {
+
+    EditText mobile_et, password_et;
+    TextView sign_up_tv, forgot_password_tv;
+    Button login_btn;
+
+    public long timestamp;
+    DatePicker datePicker;
+    ApiService apiService;
+    public static String deviceToken = "";
+
+    SessionManager sessionManager; // Declare here
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_login);
+
+        // Initialize SessionManager with valid context
+        sessionManager = new SessionManager(LoginActivity.this);
+
+        // Initialize API
+        apiService = RetroficClient.getRetrofit().create(ApiService.class);
+
+        // Initialize Views
+        mobile_et = findViewById(R.id.mobile_et);
+        password_et = findViewById(R.id.password_et);
+        sign_up_tv = findViewById(R.id.sign_up_tv);
+        forgot_password_tv = findViewById(R.id.forgot_password_tv);
+        login_btn = findViewById(R.id.login_btn);
+
+        sign_up_tv.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(LoginActivity.this, RegisterActivity.class);
+                startActivity(intent);
+            }
+        });
+
+        // Get FCM Token
+        FirebaseMessaging.getInstance().getToken()
+                .addOnCompleteListener(task -> {
+                    if (!task.isSuccessful()) {
+                        Log.w("FCM", "Fetching FCM registration token failed", task.getException());
+                        return;
+                    }
+                    timestamp = System.currentTimeMillis(); // Assign class-level variable
+                    deviceToken = task.getResult();
+                    Log.d("FCM Token", deviceToken + "_" + timestamp);
+                });
+
+        // Login Button Click
+        login_btn.setOnClickListener(v -> {
+            String phone = mobile_et.getText().toString().trim();
+            String password = password_et.getText().toString().trim();
+
+            if (phone.isEmpty() || password.isEmpty()) {
+                Toast.makeText(this, "Phone or password is empty", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            if (deviceToken.isEmpty()) {
+                Toast.makeText(this, "Device token not available yet. Try again.", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            loginUser(phone, password, deviceToken + timestamp);
+        });
+    }
+
+    public void loginUser(String phone, String password, String deviceToken) {
+        Call<LoginResponse> call = apiService.loginUser(phone, password, deviceToken);
+        call.enqueue(new Callback<LoginResponse>() {
+            @Override
+            public void onResponse(Call<LoginResponse> call, Response<LoginResponse> response) {
+                if (response.isSuccessful() && response.body() != null) {
+                    LoginResponse loginResponse = response.body();
+                    if (response.code() == 200) {
+                        Toast.makeText(LoginActivity.this, "Login Success!", Toast.LENGTH_SHORT).show();
+
+                        // Save token using session manager
+                        sessionManager.saveToken(loginResponse.getAccessToken());
+
+                        // Go to Dashboard
+                        Intent intent = new Intent(LoginActivity.this, MainActivity.class);
+                        startActivity(intent);
+                        finish();
+                    } else if (response.code() == 401 || response.code() == 422) {
+                        Toast.makeText(LoginActivity.this, "" + loginResponse.getMessage(), Toast.LENGTH_SHORT).show();
+                    }
+                } else {
+                    Toast.makeText(LoginActivity.this, "Please try again", Toast.LENGTH_SHORT).show();
+                }
+            }
+
+            @Override
+            public void onFailure(Call<LoginResponse> call, Throwable t) {
+                Toast.makeText(LoginActivity.this, "Network Error: " + t.getMessage(), Toast.LENGTH_SHORT).show();
+                Log.e("LoginError", t.toString());
+            }
+        });
+    }
+}

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "230326381859",
+    "project_id": "pilotian-2007-association",
+    "storage_bucket": "pilotian-2007-association.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:230326381859:android:13c82292ce35cf99c27096",
+        "android_client_info": {
+          "package_name": "com.ismail.fulgazipilotassociation"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBQvq8npwH9aKD8Ty4MX_SG85oPm_mG9kA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
