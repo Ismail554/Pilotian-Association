@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace 'com.ismail.fulgazipilotassociation'
+    namespace 'com.innovationIT.fulgazipilotassociation'
     compileSdk 34
 
     defaultConfig {
