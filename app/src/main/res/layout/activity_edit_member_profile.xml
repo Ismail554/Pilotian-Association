@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/blue_50"
+    tools:context=".activity.EditMember_Profile">
+
+    <RelativeLayout
+        android:id="@+id/topBar"
+        android:layout_width="match_parent"
+        android:layout_height="200dp"
+        android:background="@drawable/gradient">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?actionBarSize"
+            android:visibility="visible">
+
+        </com.google.android.material.appbar.MaterialToolbar>
+
+        <ImageView
+            android:id="@+id/profileIV"
+            android:layout_width="80dp"
+            android:layout_height="80dp"
+            android:layout_below="@id/toolbar"
+            android:layout_centerHorizontal="true"
+            android:layout_marginBottom="2dp"
+            android:background="@drawable/circle_border"
+            android:fitsSystemWindows="true"
+            android:src="@drawable/ic_profile" />
+
+        <EditText
+            android:id="@+id/userNameTV"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/profileIV"
+            android:layout_centerHorizontal="true"
+            android:layout_margin="6dp"
+            android:text="user name"
+            android:textSize="18sp" />
+    </RelativeLayout>
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/card1"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/topBar"
+        android:layout_marginTop="6dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
+        android:layout_marginBottom="12dp"
+        android:elevation="4dp"
+        app:cardElevation="3dp">
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="8dp">
+
+
+                <!-- Service ID -->
+                <TextView
+                    style="@style/ProfileLabel"
+                    android:text="Service ID" />
+
+                <EditText
+                    android:id="@+id/serviceIdET"
+                    style="@style/ProfileValue" />
+
+                <View style="@style/ProfileDivider" />
+
+                <!-- Name -->
+                <TextView
+                    style="@style/ProfileLabel"
+                    android:text="Name" />
+
+                <EditText
+                    android:id="@+id/nameET"
+                    style="@style/ProfileValue" />
+
+                <View style="@style/ProfileDivider" />
+
+                <!-- Father Name -->
+                <TextView
+                    style="@style/ProfileLabel"
+                    android:text="Father Name" />
+
+                <EditText
+                    android:id="@+id/fatherET"
+                    style="@style/ProfileValue" />
+
+                <View style="@style/ProfileDivider" />
+
+                <!-- Mother Name -->
+                <TextView
+                    style="@style/ProfileLabel"
+                    android:text="Mother Name" />
+
+                <EditText
+                    android:id="@+id/motherET"
+                    style="@style/ProfileValue" />
+
+                <View style="@style/ProfileDivider" />
+
+                <!-- Date of Birth -->
+                <TextView
+                    style="@style/ProfileLabel"
+                    android:text="Date of Birth" />
+
+                <TextView
+                    android:id="@+id/dobET"
+                    style="@style/ProfileValue" />
+
+                <View style="@style/ProfileDivider" />
+
+                <!-- Gender -->
+                <TextView
+                    style="@style/ProfileLabel"
+                    android:text="Gender" />
+
+                <EditText
+                    android:id="@+id/genderET"
+                    style="@style/ProfileValue" />
+
+                <View style="@style/ProfileDivider" />
+
+                <!-- Present Address -->
+                <TextView
+                    style="@style/ProfileLabel"
+                    android:text="Present Address" />
+
+                <EditText
+                    android:id="@+id/presentAddressET"
+                    style="@style/ProfileValue" />
+
+                <View style="@style/ProfileDivider" />
+
+                <!-- Permanent Address -->
+                <TextView
+                    style="@style/ProfileLabel"
+                    android:text="Permanent Address" />
+
+                <EditText
+                    android:id="@+id/permanentAddressET"
+                    style="@style/ProfileValue" />
+
+                <View style="@style/ProfileDivider" />
+
+                <!-- Phone -->
+                <TextView
+                    style="@style/ProfileLabel"
+                    android:text="Phone" />
+
+                <EditText
+                    android:id="@+id/phoneET"
+                    style="@style/ProfileValue" />
+
+                <View style="@style/ProfileDivider" />
+
+                <!-- Emergency Phone -->
+                <TextView
+                    style="@style/ProfileLabel"
+                    android:text="Emergency Phone" />
+
+                <EditText
+                    android:id="@+id/emergencyPhoneET"
+                    style="@style/ProfileValue" />
+
+                <View style="@style/ProfileDivider" />
+
+                <!-- Email -->
+                <TextView
+                    style="@style/ProfileLabel"
+                    android:text="Email" />
+
+                <EditText
+                    android:id="@+id/emailET"
+                    style="@style/ProfileValue" />
+
+                <View style="@style/ProfileDivider" />
+
+                <!-- NID or Birth Certificate ID -->
+                <TextView
+                    style="@style/ProfileLabel"
+                    android:text="NID or Birth Certificate ID" />
+
+                <EditText
+                    android:id="@+id/nidET"
+                    style="@style/ProfileValue" />
+
+                <View style="@style/ProfileDivider" />
+
+                <!-- Blood Group -->
+                <TextView
+                    style="@style/ProfileLabel"
+                    android:text="Blood Group" />
+
+                <EditText
+                    android:id="@+id/bloodGroupET"
+                    style="@style/ProfileValue" />
+
+                <View style="@style/ProfileDivider" />
+
+                <!-- Educational Qualification -->
+                <TextView
+                    style="@style/ProfileLabel"
+                    android:text="Educational Qualification" />
+
+                <EditText
+                    android:id="@+id/educationET"
+                    style="@style/ProfileValue" />
+
+                <View style="@style/ProfileDivider" />
+
+                <!-- Company Name -->
+                <TextView
+                    style="@style/ProfileLabel"
+                    android:text="Company Name" />
+
+                <EditText
+                    android:id="@+id/companyNameET"
+                    style="@style/ProfileValue" />
+
+                <View style="@style/ProfileDivider" />
+
+                <!-- Company Address -->
+                <TextView
+                    style="@style/ProfileLabel"
+                    android:text="Company Address" />
+
+                <EditText
+                    android:id="@+id/companyAddressET"
+                    style="@style/ProfileValue" />
+
+                <View style="@style/ProfileDivider" />
+
+                <!-- Designation -->
+                <TextView
+                    style="@style/ProfileLabel"
+                    android:text="Designation" />
+
+                <EditText
+                    android:id="@+id/designationET"
+                    style="@style/ProfileValue" />
+
+                <View style="@style/ProfileDivider" />
+
+                <!-- Probashi -->
+                <TextView
+                    style="@style/ProfileLabel"
+                    android:text="Probashi" />
+
+                <EditText
+                    android:id="@+id/probashiET"
+                    style="@style/ProfileValue" />
+
+                <View style="@style/ProfileDivider" />
+
+                <!-- Nominee Name -->
+                <TextView
+                    style="@style/ProfileLabel"
+                    android:text="Nominee Name" />
+
+                <EditText
+                    android:id="@+id/nomineeNameET"
+                    style="@style/ProfileValue" />
+
+                <View style="@style/ProfileDivider" />
+
+                <!-- Relation with Nominee -->
+                <TextView
+                    style="@style/ProfileLabel"
+                    android:text="Relation with Nominee" />
+
+                <EditText
+                    android:id="@+id/nomineeRelationET"
+                    style="@style/ProfileValue" />
+
+                <View style="@style/ProfileDivider" />
+
+                <!-- Nominee NID -->
+                <TextView
+                    style="@style/ProfileLabel"
+                    android:text="Nominee NID" />
+
+                <EditText
+                    android:id="@+id/nomineeNidET"
+                    style="@style/ProfileValue" />
+
+                <View style="@style/ProfileDivider" />
+
+                <!-- Nominee Phone -->
+                <TextView
+                    style="@style/ProfileLabel"
+                    android:text="Nominee Phone" />
+
+                <EditText
+                    android:id="@+id/nomineePhoneET"
+                    style="@style/ProfileValue" />
+
+                <View style="@style/ProfileDivider" />
+
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+    </androidx.cardview.widget.CardView>
+</RelativeLayout>

@@ -9,89 +9,80 @@
     tools:context=".activity.MainActivity">
 
     <!-- Top Bar with App Bar Layout -->
-
-
     <LinearLayout
+        android:id="@+id/topBar"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="horizontal"
-        android:background="@drawable/top_bg">
-        <RelativeLayout
-            android:id="@+id/topBar"
+        android:layout_height="185dp"
+        android:background="@drawable/cover"
+        android:alpha="0.9">
+
+        <com.google.android.material.appbar.AppBarLayout
+            android:id="@+id/topAppBar"
             android:layout_width="match_parent"
-            android:layout_height="185dp"
-            android:background="@drawable/cover"
-            android:alpha="0.9">
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@android:color/transparent"
+            app:elevation="8dp">
 
-            <com.google.android.material.appbar.AppBarLayout
-                android:id="@+id/topAppBar"
+            <com.google.android.material.appbar.MaterialToolbar
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:background="@android:color/transparent"
-                app:elevation="8dp">
+                android:layout_height="?attr/actionBarSize"
+                android:paddingHorizontal="16dp"
+                app:titleTextAppearance="@style/ToolbarTitleAppearance">
 
-                <com.google.android.material.appbar.MaterialToolbar
+                <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="?attr/actionBarSize"
-                    android:paddingHorizontal="16dp"
-                    app:titleTextAppearance="@style/ToolbarTitleAppearance">
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:gravity="center_vertical"
+                        android:gravity="end"
                         android:orientation="horizontal">
 
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:gravity="end"
-                            android:orientation="horizontal">
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:layout_marginEnd="12dp"
+                            app:cardCornerRadius="20dp"
+                            app:cardElevation="0dp"
+                            app:strokeColor="@color/gray_200"
+                            app:strokeWidth="1dp">
 
-                            <com.google.android.material.card.MaterialCardView
-                                android:layout_width="40dp"
-                                android:layout_height="40dp"
-                                android:layout_marginEnd="12dp"
-                                app:cardCornerRadius="20dp"
-                                app:cardElevation="0dp"
-                                app:strokeColor="@color/gray_200"
-                                app:strokeWidth="1dp">
-
-                                <ImageView
-                                    android:id="@+id/notificationIcon"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="match_parent"
-                                    android:background="?attr/selectableItemBackgroundBorderless"
-                                    android:clickable="true"
-                                    android:contentDescription="Notifications"
-                                    android:focusable="true"
-                                    android:padding="8dp"
-                                    android:src="@drawable/ic_notification"
-                                    app:tint="@color/primary"
-                                    tools:ignore="TouchTargetSizeCheck" />
-                            </com.google.android.material.card.MaterialCardView>
-
-                            <de.hdodenhof.circleimageview.CircleImageView
-                                android:id="@+id/profileIcon"
-                                android:layout_width="40dp"
-                                android:layout_height="40dp"
-                                android:layout_marginEnd="8dp"
+                            <ImageView
+                                android:id="@+id/notificationIcon"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
                                 android:background="?attr/selectableItemBackgroundBorderless"
                                 android:clickable="true"
-                                android:contentDescription="Profile"
+                                android:contentDescription="Notifications"
                                 android:focusable="true"
-                                android:src="@drawable/ic_man"
-                                app:civ_border_color="@color/gray_200"
-                                app:civ_border_width="1dp"
+                                android:padding="8dp"
+                                android:src="@drawable/ic_notification"
+                                app:tint="@color/primary"
                                 tools:ignore="TouchTargetSizeCheck" />
-                        </LinearLayout>
-                    </LinearLayout>
-                </com.google.android.material.appbar.MaterialToolbar>
-            </com.google.android.material.appbar.AppBarLayout>
-        </RelativeLayout>
-    </LinearLayout>
+                        </com.google.android.material.card.MaterialCardView>
 
+                        <de.hdodenhof.circleimageview.CircleImageView
+                            android:id="@+id/profileIcon"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:layout_marginEnd="8dp"
+                            android:background="?attr/selectableItemBackgroundBorderless"
+                            android:clickable="true"
+                            android:contentDescription="Profile"
+                            android:focusable="true"
+                            android:src="@drawable/ic_man"
+                            app:civ_border_color="@color/gray_200"
+                            app:civ_border_width="1dp"
+                            tools:ignore="TouchTargetSizeCheck" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.appbar.MaterialToolbar>
+        </com.google.android.material.appbar.AppBarLayout>
+    </LinearLayout>
 
     <!-- Logo Image -->
     <de.hdodenhof.circleimageview.CircleImageView
@@ -104,21 +95,13 @@
         android:tint="@color/primary"
         android:tintMode="src_over" />
 
-<FrameLayout
-    android:id="@+id/mainFragment"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:layout_below="@id/logo">
-
-
-
-    <!-- Main Content Scroll View -->
+    <!-- Home Content Container -->
     <androidx.core.widget.NestedScrollView
-        android:id="@+id/parent_scroll"
+        android:id="@+id/home_content"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginBottom="50dp"
-        android:layout_below="@id/logo">
+        android:layout_below="@id/logo"
+        android:layout_marginBottom="50dp">
 
         <!-- Content Container -->
         <LinearLayout
@@ -714,6 +697,7 @@
                 </LinearLayout>
 
                 <LinearLayout
+                    android:id="@+id/fireService"
                     android:layout_width="match_parent"
                     android:layout_height="80dp"
                     android:layout_marginBottom="8dp"
@@ -747,8 +731,15 @@
             </LinearLayout>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
-</FrameLayout>
 
+    <!-- Fragment Container -->
+    <FrameLayout
+        android:id="@+id/mainFragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/logo"
+        android:layout_marginBottom="50dp"
+        android:visibility="gone" />
 
     <!-- Bottom Navigation -->
     <com.google.android.material.bottomnavigation.BottomNavigationView

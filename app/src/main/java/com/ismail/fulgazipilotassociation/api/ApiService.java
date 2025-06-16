@@ -1,11 +1,13 @@
 package com.ismail.fulgazipilotassociation.api;
 
 import com.ismail.fulgazipilotassociation.committee.CommitteeResponse;
+import com.ismail.fulgazipilotassociation.events.EventsResponse;
 import com.ismail.fulgazipilotassociation.login.LoginRequest;
 import com.ismail.fulgazipilotassociation.login.LoginResponse;
 import com.ismail.fulgazipilotassociation.memberProfile.MemberProfileResponse;
 import com.ismail.fulgazipilotassociation.member_model.MemberResponse;
 import com.ismail.fulgazipilotassociation.register.RegisterResponse;
+import com.ismail.fulgazipilotassociation.updateProfile.UpdateProfileResponse;
 
 import okhttp3.MultipartBody;
 import okhttp3.RequestBody;
@@ -40,6 +42,7 @@ public interface ApiService {
                                   @Field("device_token") String deviceToken);
 
 
+    //Register new member
     @Multipart
     @POST("register")
     Call<RegisterResponse> registerUser(
@@ -71,5 +74,34 @@ public interface ApiService {
 
     @GET("member/profile")
     Call<MemberProfileResponse> getMemberProfile(@Header("Authorization") String token);
+
+    @GET("events")
+    Call<EventsResponse> fetchEvents();
+
+
+    //Update member profile
+    @FormUrlEncoded
+    @Multipart
+    @POST("members/update")
+    Call<UpdateProfileResponse> updateProfile(
+            @Part("id") RequestBody id,
+            @Part("name") RequestBody name,
+            @Part("phone") RequestBody phone,
+            @Part("father_name") RequestBody father_name,
+            @Part("mother_name") RequestBody mother_name,
+            @Part("gender") RequestBody gender,
+            @Part("dob") RequestBody dob,
+            @Part("blood_group") RequestBody blood_group,
+            @Part("email") RequestBody email,
+            @Part("present_address") RequestBody present_address,
+            @Part("permanent_address") RequestBody permanent_address,
+            @Part("emergency_phone") RequestBody emergency_phone,
+            @Part("education") RequestBody education,
+            @Part("company_or_business_name") RequestBody company_or_business_name,
+            @Part("company_or_business_address") RequestBody company_or_business_address,
+            @Part("designation") RequestBody designation,
+            @Part("nomini_name") RequestBody nomini_name,
+            @Part("is_expatic") RequestBody is_expatic,
+            @Part MultipartBody.Part image);
 
 }

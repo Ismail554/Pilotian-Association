@@ -20,6 +20,12 @@
         android:theme="@style/Theme.FulgaziPilotAssociation"
         tools:targetApi="31">
         <activity
+            android:name=".activity.EditMember_Profile"
+            android:exported="false" />
+        <activity
+            android:name=".activity.EventActivity"
+            android:exported="false" />
+        <activity
             android:name=".MemberProfile"
             android:exported="false" />
         <activity
@@ -30,8 +36,6 @@
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-
-
         </activity>
         <activity
             android:name=".admin.AdminDashboard"
@@ -50,9 +54,7 @@
             android:exported="false" />
         <activity
             android:name=".activity.MainActivity"
-            android:exported="false">
-
-        </activity>
+            android:exported="false" />
 
         <service
             android:name=".MyFirebaseMessagingService"

@@ -35,9 +35,9 @@ public class LoginActivity extends AppCompatActivity {
     DatePicker datePicker;
     ApiService apiService;
     public static String deviceToken = "";
+    boolean isApiVerificationEnabled = true;
 
-    SessionManager sessionManager; // Declare here
-
+    SessionManager sessionManager;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -86,6 +86,13 @@ public class LoginActivity extends AppCompatActivity {
                 Toast.makeText(this, "Phone or password is empty", Toast.LENGTH_SHORT).show();
                 return;
             }
+            if (!isApiVerificationEnabled) {
+                Toast.makeText(this, "Login skipped (dev mode)", Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(LoginActivity.this, MainActivity.class);
+                startActivity(intent);
+                finish();
+                return;
+            }
 
             if (deviceToken.isEmpty()) {
                 Toast.makeText(this, "Device token not available yet. Try again.", Toast.LENGTH_SHORT).show();
@@ -109,17 +116,19 @@ public class LoginActivity extends AppCompatActivity {
                         // Save token using session manager
                         sessionManager.saveToken(loginResponse.getAccessToken());
 
+
                         // Go to Dashboard
                         Intent intent = new Intent(LoginActivity.this, MainActivity.class);
                         startActivity(intent);
                         finish();
                     } else if (response.code() == 401 || response.code() == 422) {
-                        Toast.makeText(LoginActivity.this, "" + loginResponse.getMessage(), Toast.LENGTH_SHORT).show();
+                        Toast.makeText(LoginActivity.this, "Invalid credentials " + loginResponse.getMessage(), Toast.LENGTH_SHORT).show();
                     }
                 } else {
                     Toast.makeText(LoginActivity.this, "Please try again", Toast.LENGTH_SHORT).show();
-                }
-            }
+               }
+
+        }
 
             @Override
             public void onFailure(Call<LoginResponse> call, Throwable t) {

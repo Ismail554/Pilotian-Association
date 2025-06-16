@@ -80,7 +80,7 @@ public class Datum {
     private String nominiPhone;
     @SerializedName("image")
     @Expose
-    private List<Object> image;
+    private Image image;
     @SerializedName("response_by")
     @Expose
     private Object responseBy;
@@ -196,8 +196,8 @@ public class Datum {
         this.emergencyPhone = emergencyPhone;
     }
 
-    public CharSequence getEmail() {
-        return (CharSequence) email;
+    public Object getEmail() {
+        return email;
     }
 
     public void setEmail(Object email) {
@@ -212,16 +212,16 @@ public class Datum {
         this.nidOrBirthOrPassNo = nidOrBirthOrPassNo;
     }
 
-    public CharSequence getBloodGroup() {
-        return (CharSequence) bloodGroup;
+    public Object getBloodGroup() {
+        return bloodGroup;
     }
 
     public void setBloodGroup(Object bloodGroup) {
         this.bloodGroup = bloodGroup;
     }
 
-    public CharSequence getEducation() {
-        return (CharSequence) education;
+    public Object getEducation() {
+        return education;
     }
 
     public void setEducation(Object education) {
@@ -292,11 +292,11 @@ public class Datum {
         this.nominiPhone = nominiPhone;
     }
 
-    public List<Object> getImage() {
+    public Image getImage() {
         return image;
     }
 
-    public void setImage(List<Object> image) {
+    public void setImage(Image image) {
         this.image = image;
     }
 

@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
-    android:background="?attr/colorSurfaceVariant"
+    android:background="@color/white"
     tools:context=".activity.RegisterActivity">
 
     <LinearLayout
@@ -52,7 +52,7 @@
             android:layout_marginTop="8dp"
             android:layout_marginBottom="8dp"
             app:boxStrokeColor="?attr/colorPrimary"
-            android:hint="Full Name(English)">
+            android:hint="আপনার নাম (ইংরেজি)">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etNameEnglish"
@@ -69,7 +69,7 @@
             android:layout_marginTop="8dp"
             android:layout_marginBottom="8dp"
             app:boxStrokeColor="?attr/colorPrimary"
-            android:hint="Full Name (Bangla)">
+            android:hint="আপনার নাম (বাংলা)">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etNameBangla"
@@ -87,7 +87,8 @@
             android:layout_marginTop="8dp"
             android:layout_marginBottom="8dp"
             app:boxStrokeColor="?attr/colorPrimary"
-            android:hint="Gender">
+            app:endIconMode="dropdown_menu"
+            android:hint="   Gender">
 
             <AutoCompleteTextView
                 android:id="@+id/etGender"
@@ -95,8 +96,10 @@
                 android:layout_height="50dp"
                 android:clickable="true"
                 android:focusable="false"
+                android:layout_marginStart="6dp"
                 android:importantForAutofill="yes"
                 android:inputType="none"
+                android:entries="@array/Gender"
                 tools:ignore="SpeakableTextPresentCheck" />
         </com.google.android.material.textfield.TextInputLayout>
 
@@ -142,7 +145,7 @@
             android:layout_marginTop="8dp"
             android:layout_marginBottom="8dp"
             app:boxStrokeColor="?attr/colorPrimary"
-            android:hint="Father's Name">
+            android:hint="পিতার নাম (ইংরেজি)">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etFatherName"
@@ -159,7 +162,7 @@
             android:layout_marginTop="8dp"
             android:layout_marginBottom="8dp"
             app:boxStrokeColor="?attr/colorPrimary"
-            android:hint="Mother's Name">
+            android:hint="মাতার নাম (ইংরেজি)">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etMotherName"
@@ -187,7 +190,7 @@
             android:layout_marginTop="8dp"
             android:layout_marginBottom="8dp"
             app:boxStrokeColor="?attr/colorPrimary"
-            android:hint="Mobile Number">
+            android:hint="মোবাইল নাম্বার">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etMobileNumber"
@@ -205,7 +208,7 @@
             android:layout_marginTop="8dp"
             android:layout_marginBottom="8dp"
             app:boxStrokeColor="?attr/colorPrimary"
-            android:hint="Emergency Mobile Number">
+            android:hint="ইমারজেন্সি মোবাইল নাম্বার">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etEmergencyMobile"
@@ -251,7 +254,7 @@
             android:layout_marginTop="8dp"
             android:layout_marginBottom="8dp"
             app:boxStrokeColor="?attr/colorPrimary"
-            android:hint="Present Address">
+            android:hint="বর্তমান ঠিকানা">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etPresentAddress"
@@ -268,7 +271,7 @@
             android:layout_marginTop="8dp"
             android:layout_marginBottom="8dp"
             app:boxStrokeColor="?attr/colorPrimary"
-            android:hint="Permanet Address">
+            android:hint="স্থায়ী ঠিকানা">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etPermanentAddress"
@@ -314,7 +317,7 @@
             android:layout_marginTop="8dp"
             android:layout_marginBottom="8dp"
             app:boxStrokeColor="?attr/colorPrimary"
-            android:hint="Educational Qualification">
+            android:hint="শিক্ষাগত যোগ্যতা">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etEducation"
@@ -348,19 +351,8 @@
             android:layout_marginTop="8dp"
             android:layout_marginBottom="8dp"
             app:boxStrokeColor="?attr/colorPrimary"
-            android:hint="Educational Qualification">
-
-        </com.google.android.material.textfield.TextInputLayout>
-
-        <com.google.android.material.textfield.TextInputLayout
-            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:layout_marginBottom="8dp"
-            app:boxStrokeColor="?attr/colorPrimary"
             app:endIconMode="dropdown_menu"
-            android:hint="   Blood Group">
+            android:hint="   রক্তের গ্রুপ ">
 
             <AutoCompleteTextView
                 android:id="@+id/spinnerBloodGroup"
@@ -392,7 +384,7 @@
             android:layout_marginTop="8dp"
             android:layout_marginBottom="8dp"
             app:boxStrokeColor="?attr/colorPrimary"
-            android:hint="Company/Business Name">
+            android:hint="ব্যবসা/ চাকরি প্রতিষ্ঠানের নাম">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etBusinessName"
@@ -410,7 +402,7 @@
             android:layout_marginTop="8dp"
             android:layout_marginBottom="8dp"
             app:boxStrokeColor="?attr/colorPrimary"
-            android:hint="Company/Business Address">
+            android:hint="প্রতিষ্ঠানের ঠিকানা">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etBusinessAddress"
@@ -426,7 +418,7 @@
             android:layout_marginTop="8dp"
             android:layout_marginBottom="8dp"
             app:boxStrokeColor="?attr/colorPrimary"
-            android:hint="Designation">
+            android:hint="পদবী ">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etDesignation"
@@ -444,7 +436,7 @@
             android:layout_marginTop="8dp"
             android:layout_marginBottom="8dp"
             app:endIconMode="dropdown_menu"
-            android:hint="Is Expatriate?">
+            android:hint="আপনি কি প্রবাসী??">
 
             <AutoCompleteTextView
                 android:id="@+id/etIsExpatriate"
@@ -474,7 +466,7 @@
             android:layout_marginTop="8dp"
             android:layout_marginBottom="8dp"
             app:boxStrokeColor="?attr/colorPrimary"
-            android:hint="Nominee Name (English)">
+            android:hint="নমিনির নাম (English)">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etNomineeNameEnglish"
@@ -491,7 +483,7 @@
             android:layout_marginTop="8dp"
             android:layout_marginBottom="8dp"
             app:boxStrokeColor="?attr/colorPrimary"
-            android:hint="Nominee Name (Bangla)">
+            android:hint="নমিনির নাম (Bangla)">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etNomineeNameBangla"
@@ -508,7 +500,7 @@
             android:layout_marginTop="8dp"
             android:layout_marginBottom="8dp"
             app:boxStrokeColor="?attr/colorPrimary"
-            android:hint="Relation with Nominee">
+            android:hint="নমিনির সাথে সম্পর্ক">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etNomineeRelation"
@@ -525,7 +517,7 @@
             android:layout_marginTop="8dp"
             android:layout_marginBottom="8dp"
             app:boxStrokeColor="?attr/colorPrimary"
-            android:hint="Nominee NID / Birth id">
+            android:hint="নমিনির জাতীয়/নিবন্ধন নাম্বার">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etNomineeNID"
@@ -541,7 +533,7 @@
             android:layout_marginTop="8dp"
             android:layout_marginBottom="8dp"
             app:boxStrokeColor="?attr/colorPrimary"
-            android:hint="Nominee Phone">
+            android:hint="নমিনির মোবাইল নাম্বার">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etNomineePhone"

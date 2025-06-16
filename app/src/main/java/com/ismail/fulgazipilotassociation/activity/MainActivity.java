@@ -15,25 +15,32 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
+import androidx.fragment.app.Fragment;
+
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.firebase.messaging.FirebaseMessaging;
 import com.ismail.fulgazipilotassociation.MemberProfile;
-import com.ismail.fulgazipilotassociation.adapter.MemberAdapter;
+import com.ismail.fulgazipilotassociation.SessionManager;
 import com.ismail.fulgazipilotassociation.classess.CommitteeList;
 import com.ismail.fulgazipilotassociation.R;
 import com.ismail.fulgazipilotassociation.classess.member_list;
-import com.ismail.fulgazipilotassociation.member_model.MemberResponse;
-
-import retrofit2.Call;
+import com.ismail.fulgazipilotassociation.fragments.ProfileFragment;
 
 public class MainActivity extends AppCompatActivity {
     private static final int REQUEST_NOTIFICATION_PERMISSION = 1001;
     private static final String TAG = "MainActivity";
+    private View homeContent;
+    private BottomNavigationView bottomNav;
+    private Fragment fragment;
+    static SessionManager sessionManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
+
+        setupBottomNavigation();
 
         // Initialize all card views
         CardView profileCard = findViewById(R.id.profile_card);
@@ -56,12 +63,12 @@ public class MainActivity extends AppCompatActivity {
         profileCard.setOnClickListener(v -> {
             Intent intent = new Intent(MainActivity.this, MemberProfile.class);
             startActivity(intent);
-            Toast.makeText(this, "Your Profile card", Toast.LENGTH_SHORT).show();
+           // Toast.makeText(this, "Your Profile card", Toast.LENGTH_SHORT).show();
         });
 
         accountCard.setOnClickListener(v -> {
 
-            Toast.makeText(this, "Account clicked", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "", Toast.LENGTH_SHORT).show();
         });
 
         comityCard.setOnClickListener(v -> {
@@ -170,7 +177,7 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    //necessary methods(paste it outside onCreate method)
+    //necessary methods
 
     private void requestNotificationPermission() {
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
@@ -195,6 +202,50 @@ public class MainActivity extends AppCompatActivity {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
     }
 
+    private void setupBottomNavigation() {
+        bottomNav = findViewById(R.id.bottom_nav);
+        homeContent = findViewById(R.id.home_content);
+        View mainFragment = findViewById(R.id.mainFragment);
+
+        // Set default selection
+        bottomNav.setSelectedItemId(R.id.nav_home);
+        homeContent.setVisibility(View.VISIBLE);
+        mainFragment.setVisibility(View.GONE);
+
+        bottomNav.setOnItemSelectedListener(item -> {
+            int itemId = item.getItemId();
+            
+            if (itemId == R.id.nav_home) {
+                homeContent.setVisibility(View.VISIBLE);
+                mainFragment.setVisibility(View.GONE);
+                Fragment currentFragment = getSupportFragmentManager().findFragmentById(R.id.mainFragment);
+                if (currentFragment != null) {
+                    getSupportFragmentManager()
+                            .beginTransaction()
+                            .remove(currentFragment)
+                            .commit();
+                }
+                return true;
+            } else if (itemId == R.id.nav_profile) {
+                homeContent.setVisibility(View.GONE);
+                mainFragment.setVisibility(View.VISIBLE);
+                getSupportFragmentManager().beginTransaction()
+                        .replace(R.id.mainFragment, new ProfileFragment())
+                        .commit();
+                return true;
+            } else if (itemId == R.id.nav_pay) {
+                // TODO: Implement pay functionality
+                Toast.makeText(this, "Pay clicked", Toast.LENGTH_SHORT).show();
+                return true;
+            } else if (itemId == R.id.nav_status) {
+                // TODO: Implement status functionality
+                Toast.makeText(this, "Status clicked", Toast.LENGTH_SHORT).show();
+                return true;
+            }
+            return false;
+        });
+    }
+
 
 
 //for initialization of FCM TOKEN
@@ -209,7 +260,7 @@ public class MainActivity extends AppCompatActivity {
                     String token = task.getResult();
                     Log.d(TAG, "FCM Token: " + token);
                 });
+
+
     }
-
-
 }

@@ -31,4 +31,5 @@ public class MemberProfileResponse {
         this.data = data;
     }
 
+
 }

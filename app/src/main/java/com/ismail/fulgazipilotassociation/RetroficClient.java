@@ -1,5 +1,7 @@
 package com.ismail.fulgazipilotassociation;
 
+import java.util.concurrent.TimeUnit;
+
 import okhttp3.OkHttpClient;
 import okhttp3.logging.HttpLoggingInterceptor;
 import retrofit2.Retrofit;
@@ -7,7 +9,7 @@ import retrofit2.converter.gson.GsonConverterFactory;
 
 public class RetroficClient {
     private static Retrofit retrofit = null;
-    private static String BASE_URL = "http://192.168.0.112:8000/api/";
+    private static String BASE_URL = "https://pilotian2007.digiins.net/api/";
 
     public static Retrofit getRetrofit(){
         if( retrofit == null){
@@ -22,6 +24,7 @@ public class RetroficClient {
 
             retrofit = new Retrofit.Builder()
                     .baseUrl(BASE_URL)
+                    .client(client)
                     .addConverterFactory(GsonConverterFactory.create())
                     .build();
         }
