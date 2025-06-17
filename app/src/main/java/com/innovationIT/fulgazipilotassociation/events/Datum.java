@@ -1,7 +1,5 @@
 package com.innovationIT.fulgazipilotassociation.events;
 
-import android.media.Image;
-
 import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
 
@@ -52,4 +50,6 @@ public class Datum {
     public void setImage(List<Image> image) {
         this.image = image;
     }
+
+
 }

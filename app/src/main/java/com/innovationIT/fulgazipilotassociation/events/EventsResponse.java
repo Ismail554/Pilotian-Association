@@ -28,4 +28,5 @@ public class EventsResponse {
     public void setData(List<Datum> data) {
         this.data = data;
     }
+
 }

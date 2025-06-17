@@ -2,7 +2,6 @@ package com.innovationIT.fulgazipilotassociation;
 
 import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
@@ -13,7 +12,6 @@ import android.view.animation.AnimationUtils;
 import android.widget.ImageView;
 import android.widget.TextView;
 
-
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -22,11 +20,11 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.innovationIT.fulgazipilotassociation.activity.LoginActivity;
 import com.innovationIT.fulgazipilotassociation.activity.MainActivity;
+import com.innovationIT.fulgazipilotassociation.utils.SessionManager;
 
 public class SplashScreen extends AppCompatActivity {
 
-    public static final String MyPreferences = "MyPrefs";
-    private SharedPreferences sharedPreferences;
+    private SessionManager sessionManager;
     ImageView imageView;
     TextView textView;
 
@@ -41,6 +39,9 @@ public class SplashScreen extends AppCompatActivity {
             return insets;
         });
 
+        // Initialize SessionManager
+        sessionManager = new SessionManager(this);
+
         ImageView logo = findViewById(R.id.app_logo);
         TextView name = findViewById(R.id.assosiationTV);
         TextView title = findViewById(R.id.bioTV);
@@ -52,9 +53,6 @@ public class SplashScreen extends AppCompatActivity {
         title.startAnimation(textAnim);
         getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN);
         colorChangeStatusBar();
-
-
-
     }
 
     private void colorChangeStatusBar() {
@@ -64,6 +62,7 @@ public class SplashScreen extends AppCompatActivity {
             window.setStatusBarColor(getResources().getColor(R.color.white));
         }
     }
+
     @Override
     protected void onResume() {
         super.onResume();
@@ -71,23 +70,13 @@ public class SplashScreen extends AppCompatActivity {
         new Handler().postDelayed(new Runnable() {
             @Override
             public void run() {
-
-                sharedPreferences = getSharedPreferences(MyPreferences, Context.MODE_PRIVATE);
-                boolean login = sharedPreferences.getBoolean("login", false);
-                boolean signIn = sharedPreferences.getBoolean("signIn", false);
-
-                if(login) {
+                if (sessionManager.isLoggedIn()) {
                     startActivity(new Intent(SplashScreen.this, MainActivity.class));
-                    finish();
                 } else {
                     startActivity(new Intent(SplashScreen.this, LoginActivity.class));
-                    finish();
                 }
-
-
+                finish();
             }
-        }, 5000);
-
+        }, 3000); // Reduced to 3 seconds for better UX
     }
-
 }

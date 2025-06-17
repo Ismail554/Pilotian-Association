@@ -16,7 +16,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.google.firebase.messaging.FirebaseMessaging;
 import com.innovationIT.fulgazipilotassociation.R;
 import com.innovationIT.fulgazipilotassociation.RetroficClient;
-import com.innovationIT.fulgazipilotassociation.SessionManager;
+import com.innovationIT.fulgazipilotassociation.utils.SessionManager;
 import com.innovationIT.fulgazipilotassociation.api.ApiService;
 import com.innovationIT.fulgazipilotassociation.login.LoginResponse;
 
@@ -43,8 +43,14 @@ public class LoginActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_login);
 
-        // Initialize SessionManager with valid context
-        sessionManager = new SessionManager(LoginActivity.this);
+        // Initialize SessionManager
+        sessionManager = new SessionManager(this);
+
+        // Show developer info about session persistence
+        if (BuildConfig.DEBUG) {
+            String persistenceStatus = sessionManager.isSessionPersistenceEnabled() ? "enabled" : "disabled";
+            Toast.makeText(this, "Session persistence is " + persistenceStatus, Toast.LENGTH_LONG).show();
+        }
 
         // Initialize API
         apiService = RetroficClient.getRetrofit().create(ApiService.class);
@@ -71,7 +77,7 @@ public class LoginActivity extends AppCompatActivity {
                         Log.w("FCM", "Fetching FCM registration token failed", task.getException());
                         return;
                     }
-                    timestamp = System.currentTimeMillis(); // Assign class-level variable
+                    timestamp = System.currentTimeMillis();
                     deviceToken = task.getResult();
                     Log.d("FCM Token", deviceToken + "_" + timestamp);
                 });
@@ -110,14 +116,16 @@ public class LoginActivity extends AppCompatActivity {
                 if (response.isSuccessful() && response.body() != null) {
                     LoginResponse loginResponse = response.body();
                     if (response.code() == 200) {
-                        Toast.makeText(LoginActivity.this, "Login Success!", Toast.LENGTH_SHORT).show();
-
-                        // Save token using session manager
+                        // Save login session with only mobile and password
+                        sessionManager.setLogin(true);
+                        sessionManager.saveLoginCredentials(phone, password);
                         sessionManager.saveToken(loginResponse.getAccessToken());
 
+                        Toast.makeText(LoginActivity.this, "Login Success!", Toast.LENGTH_SHORT).show();
 
                         // Go to Dashboard
                         Intent intent = new Intent(LoginActivity.this, MainActivity.class);
+                        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                         startActivity(intent);
                         finish();
                     } else if (response.code() == 401 || response.code() == 422) {
@@ -125,9 +133,8 @@ public class LoginActivity extends AppCompatActivity {
                     }
                 } else {
                     Toast.makeText(LoginActivity.this, "Please try again", Toast.LENGTH_SHORT).show();
-               }
-
-        }
+                }
+            }
 
             @Override
             public void onFailure(Call<LoginResponse> call, Throwable t) {

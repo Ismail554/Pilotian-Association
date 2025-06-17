@@ -85,7 +85,11 @@ public class MainActivity extends AppCompatActivity {
 
         eventCard.setOnClickListener(v -> {
 
-            Toast.makeText(this, "Events clicked", Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(MainActivity.this, EventActivity.class);
+            startActivity(intent);
+            finish();
+
+
         });
 
         invoiceCard.setOnClickListener(v -> {
