@@ -3,6 +3,7 @@ package com.innovationIT.fulgazipilotassociation.api;
 import com.innovationIT.fulgazipilotassociation.committee.CommitteeResponse;
 import com.innovationIT.fulgazipilotassociation.events.EventsResponse;
 import com.innovationIT.fulgazipilotassociation.login.LoginResponse;
+import com.innovationIT.fulgazipilotassociation.login.LogoutResponse;
 import com.innovationIT.fulgazipilotassociation.memberProfile.MemberProfileResponse;
 import com.innovationIT.fulgazipilotassociation.member_model.MemberResponse;
 import com.innovationIT.fulgazipilotassociation.register.RegisterResponse;
@@ -18,6 +19,7 @@ import retrofit2.http.Header;
 import retrofit2.http.Multipart;
 import retrofit2.http.POST;
 import retrofit2.http.Part;
+import retrofit2.http.Query;
 
 public interface ApiService {
 
@@ -99,5 +101,10 @@ public interface ApiService {
             @Part("nomini_name") RequestBody nomini_name,
             @Part("is_expatic") RequestBody is_expatic,
             @Part MultipartBody.Part image);
+
+    @GET("logout")
+    Call<LogoutResponse> logout(
+        @Header("Authorization") String token,
+        @Query("device_token") String deviceToken);
 
 }

@@ -30,8 +30,6 @@ public class LoginActivity extends AppCompatActivity {
     TextView sign_up_tv, forgot_password_tv;
     Button login_btn;
 
-    public long timestamp;
-    DatePicker datePicker;
     ApiService apiService;
     public static String deviceToken = "";
     boolean isApiVerificationEnabled = true;
@@ -45,12 +43,6 @@ public class LoginActivity extends AppCompatActivity {
 
         // Initialize SessionManager
         sessionManager = new SessionManager(this);
-
-        // Show developer info about session persistence
-        if (BuildConfig.DEBUG) {
-            String persistenceStatus = sessionManager.isSessionPersistenceEnabled() ? "enabled" : "disabled";
-            Toast.makeText(this, "Session persistence is " + persistenceStatus, Toast.LENGTH_LONG).show();
-        }
 
         // Initialize API
         apiService = RetroficClient.getRetrofit().create(ApiService.class);
@@ -77,9 +69,8 @@ public class LoginActivity extends AppCompatActivity {
                         Log.w("FCM", "Fetching FCM registration token failed", task.getException());
                         return;
                     }
-                    timestamp = System.currentTimeMillis();
                     deviceToken = task.getResult();
-                    Log.d("FCM Token", deviceToken + "_" + timestamp);
+                    Log.d("FCM Token", deviceToken);
                 });
 
         // Login Button Click
@@ -104,7 +95,7 @@ public class LoginActivity extends AppCompatActivity {
                 return;
             }
 
-            loginUser(phone, password, deviceToken + timestamp);
+            loginUser(phone, password, deviceToken);
         });
     }
 

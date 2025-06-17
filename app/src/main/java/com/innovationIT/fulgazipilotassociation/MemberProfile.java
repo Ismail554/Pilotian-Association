@@ -89,7 +89,7 @@ public class MemberProfile extends AppCompatActivity {
         String token = sharedPreferences.getString("token", null);
 
         //if (token != null) {
-            Call<MemberProfileResponse> call = apiService.getMemberProfile("Bearer 13|s3f0JVjt0DopC3khoQWIP8wPkTfuK58GWmvGb2JFcb080251");
+            Call<MemberProfileResponse> call = apiService.getMemberProfile("Bearer" + token);
             call.enqueue(new Callback<MemberProfileResponse>() {
                 @Override
                 public void onResponse(Call<MemberProfileResponse> call, Response<MemberProfileResponse> response) {

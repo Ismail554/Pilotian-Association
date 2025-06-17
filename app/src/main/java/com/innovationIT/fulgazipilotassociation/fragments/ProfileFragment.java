@@ -6,6 +6,7 @@ import android.graphics.BitmapFactory;
 import android.net.Uri;
 import android.os.Bundle;
 import android.provider.MediaStore;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -21,11 +22,19 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.innovationIT.fulgazipilotassociation.R;
+import com.innovationIT.fulgazipilotassociation.RetroficClient;
 import com.innovationIT.fulgazipilotassociation.activity.LoginActivity;
+import com.innovationIT.fulgazipilotassociation.api.ApiService;
+import com.innovationIT.fulgazipilotassociation.login.LogoutResponse;
+import com.innovationIT.fulgazipilotassociation.utils.SessionManager;
 
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 public class ProfileFragment extends Fragment {
     private ImageView ivProfile;
@@ -40,12 +49,18 @@ public class ProfileFragment extends Fragment {
     private ActivityResultLauncher<Intent> imagePickerLauncher;
     private ActivityResultLauncher<Intent> editProfileLauncher;
     private Bitmap currentBitmap;
+    private ApiService apiService;
+    private SessionManager sessionManager;
 
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setupImagePicker();
         setupEditProfileLauncher();
+        
+        // Initialize API and SessionManager
+        apiService = RetroficClient.getRetrofit().create(ApiService.class);
+        sessionManager = new SessionManager(requireContext());
     }
 
     @Nullable
@@ -185,19 +200,26 @@ public class ProfileFragment extends Fragment {
         });
 
         btnLogout.setOnClickListener(v -> {
-            // Clear user preferences
-            requireActivity()
-                    .getSharedPreferences("UserPrefs", 0)
-                    .edit()
-                    .clear()
-                    .apply();
-
-            // Navigate to login screen
-            Intent intent = new Intent(getActivity(), LoginActivity.class);
-            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-            startActivity(intent);
-            requireActivity().finish();
+            performLogout();
         });
+    }
+
+    private void performLogout() {
+        // Clear session
+        sessionManager.clearSession();
+        
+        // Clear user preferences
+        requireActivity()
+                .getSharedPreferences("UserPrefs", 0)
+                .edit()
+                .clear()
+                .apply();
+
+        // Navigate to login screen
+        Intent intent = new Intent(getActivity(), LoginActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        requireActivity().finish();
     }
 
     private void saveProfilePicture(Bitmap bitmap) {
