@@ -26,5 +26,4 @@ public class CommitteeResponse {
     public void setData(Data data) {
         this.data = data;
     }
-
 }

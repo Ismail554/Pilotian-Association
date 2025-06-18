@@ -37,5 +37,4 @@ public class Link {
     public void setActive(Boolean active) {
         this.active = active;
     }
-
 }
