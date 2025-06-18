@@ -1,5 +1,6 @@
 package com.innovationIT.fulgazipilotassociation.api;
 
+import com.innovationIT.fulgazipilotassociation.Account.AccountResponse;
 import com.innovationIT.fulgazipilotassociation.committee.CommitteeResponse;
 import com.innovationIT.fulgazipilotassociation.events.EventsResponse;
 import com.innovationIT.fulgazipilotassociation.login.LoginResponse;
@@ -110,5 +111,9 @@ public interface ApiService {
     Call<LogoutResponse> logout(
         @Header("Authorization") String token,
         @Query("device_token") String deviceToken);
+
+
+    @POST("accounts")
+    Call<AccountResponse> getAccount(@Header("Authorization") String token);
 
 }
