@@ -2,6 +2,7 @@ package com.innovationIT.fulgazipilotassociation.api;
 
 import com.innovationIT.fulgazipilotassociation.account.AccountResponse;
 import com.innovationIT.fulgazipilotassociation.committee.CommitteeResponse;
+import com.innovationIT.fulgazipilotassociation.transaction.TransactionResponse;
 import com.innovationIT.fulgazipilotassociation.events.EventsResponse;
 import com.innovationIT.fulgazipilotassociation.login.LoginResponse;
 import com.innovationIT.fulgazipilotassociation.login.LogoutResponse;
@@ -115,5 +116,14 @@ public interface ApiService {
 
     @POST("accounts")
     Call<AccountResponse> getAccount(@Header("Authorization") String token);
+
+    @FormUrlEncoded
+    @POST("transactions")
+    Call<TransactionResponse> getTransactions(@Header("Authorization") String token,
+                                          @Field("from") String from,
+                                          @Field("to") String to);
+
+
+
 
 }

@@ -1,24 +1,28 @@
-package com.innovationIT.fulgazipilotassociation.account;
+package com.innovationIT.fulgazipilotassociation.transaction;
 
 import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
 
 public class Datum {
+
     @SerializedName("id")
     @Expose
     private Integer id;
-    @SerializedName("account_name")
+    @SerializedName("title")
     @Expose
-    private Object accountName;
+    private String title;
+    @SerializedName("method")
+    @Expose
+    private String method;
     @SerializedName("amount")
     @Expose
     private Integer amount;
-    @SerializedName("name")
+    @SerializedName("dr_or_cr")
     @Expose
-    private String name;
-    @SerializedName("phone")
+    private Integer drOrCr;
+    @SerializedName("note")
     @Expose
-    private String phone;
+    private String note;
     @SerializedName("created_at")
     @Expose
     private String createdAt;
@@ -34,12 +38,20 @@ public class Datum {
         this.id = id;
     }
 
-    public Object getAccountName() {
-        return accountName;
+    public String getTitle() {
+        return title;
     }
 
-    public void setAccountName(Object accountName) {
-        this.accountName = accountName;
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public String getMethod() {
+        return method;
+    }
+
+    public void setMethod(String method) {
+        this.method = method;
     }
 
     public Integer getAmount() {
@@ -50,20 +62,20 @@ public class Datum {
         this.amount = amount;
     }
 
-    public String getName() {
-        return name;
+    public Integer getDrOrCr() {
+        return drOrCr;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setDrOrCr(Integer drOrCr) {
+        this.drOrCr = drOrCr;
     }
 
-    public String getPhone() {
-        return phone;
+    public String getNote() {
+        return note;
     }
 
-    public void setPhone(String phone) {
-        this.phone = phone;
+    public void setNote(String note) {
+        this.note = note;
     }
 
     public String getCreatedAt() {

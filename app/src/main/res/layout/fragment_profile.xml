@@ -158,6 +158,16 @@
                         android:textStyle="bold" />
 
                     <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnTransactionsHistory"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:text="Transactions Report"
+                        app:icon="@drawable/ic_history"
+                        app:iconGravity="textStart"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+
+                    <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnPaymentHistory"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"

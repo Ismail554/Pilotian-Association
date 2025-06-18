@@ -6,14 +6,14 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    tools:context=".activity.Envoices_Activity">
+    tools:context=".activity.TransactionActivity">
 
     <com.google.android.material.appbar.MaterialToolbar
         android:layout_width="match_parent"
         android:layout_height="56dp"
         android:background="#EDE5E5"
         android:elevation="14dp"
-        app:title="Envoices"
+        app:title="Transactions Report"
         app:titleTextColor="#2B8004"
         android:theme="@style/ThemeOverlay.MaterialComponents.Dark.ActionBar"
         app:popupTheme="@style/ThemeOverlay.MaterialComponents.Light" />
@@ -26,12 +26,11 @@
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/envoice_rv"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:padding="8dp"
             android:layout_marginTop="14dp"
             android:layout_marginStart="8dp"
-            android:layout_marginEnd="8dp"
-            />
+            android:layout_marginEnd="8dp" />
 
     </androidx.core.widget.NestedScrollView>
 

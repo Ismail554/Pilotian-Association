@@ -25,12 +25,14 @@
         <activity
             android:name=".activity.Bill_activity"
             android:exported="false" />
+       
         <activity
-            android:name=".activity.Envoices_Activity"
-            android:exported="false" />
+            android:name=".activity.TransactionActivity"
+            android:exported="false"/>
         <activity
             android:name=".activity.AccountActivity"
             android:exported="false" />
+
         <activity
             android:name=".activity.EditMember_Profile"
             android:exported="false" />

@@ -1,28 +1,24 @@
-package com.innovationIT.fulgazipilotassociation.envoices;
+package com.innovationIT.fulgazipilotassociation.Account;
 
 import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
 
 public class Datum {
-
     @SerializedName("id")
     @Expose
     private Integer id;
-    @SerializedName("title")
+    @SerializedName("account_name")
     @Expose
-    private String title;
-    @SerializedName("method")
-    @Expose
-    private String method;
+    private Object accountName;
     @SerializedName("amount")
     @Expose
     private Integer amount;
-    @SerializedName("dr_or_cr")
+    @SerializedName("name")
     @Expose
-    private Integer drOrCr;
-    @SerializedName("note")
+    private String name;
+    @SerializedName("phone")
     @Expose
-    private Object note;
+    private String phone;
     @SerializedName("created_at")
     @Expose
     private String createdAt;
@@ -38,20 +34,12 @@ public class Datum {
         this.id = id;
     }
 
-    public String getTitle() {
-        return title;
+    public Object getAccountName() {
+        return accountName;
     }
 
-    public void setTitle(String title) {
-        this.title = title;
-    }
-
-    public String getMethod() {
-        return method;
-    }
-
-    public void setMethod(String method) {
-        this.method = method;
+    public void setAccountName(Object accountName) {
+        this.accountName = accountName;
     }
 
     public Integer getAmount() {
@@ -62,20 +50,20 @@ public class Datum {
         this.amount = amount;
     }
 
-    public Integer getDrOrCr() {
-        return drOrCr;
+    public String getName() {
+        return name;
     }
 
-    public void setDrOrCr(Integer drOrCr) {
-        this.drOrCr = drOrCr;
+    public void setName(String name) {
+        this.name = name;
     }
 
-    public Object getNote() {
-        return note;
+    public String getPhone() {
+        return phone;
     }
 
-    public void setNote(Object note) {
-        this.note = note;
+    public void setPhone(String phone) {
+        this.phone = phone;
     }
 
     public String getCreatedAt() {

@@ -1,4 +1,4 @@
-package com.innovationIT.fulgazipilotassociation.account;
+package com.innovationIT.fulgazipilotassociation.Account;
 
 import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
