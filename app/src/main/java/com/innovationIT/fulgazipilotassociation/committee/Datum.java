@@ -13,6 +13,9 @@ public class Datum {
     @SerializedName("phone")
     @Expose
     private String phone;
+    @SerializedName("email")
+    @Expose
+    private Object email;
     @SerializedName("name")
     @Expose
     private String name;
@@ -24,13 +27,25 @@ public class Datum {
     private String motherName;
     @SerializedName("image")
     @Expose
-    private Object image;
+    private Image image;
     @SerializedName("designation")
     @Expose
     private String designation;
+    @SerializedName("facebook_url")
+    @Expose
+    private Object facebookUrl;
+    @SerializedName("instagram_url")
+    @Expose
+    private Object instagramUrl;
+    @SerializedName("twitter_url")
+    @Expose
+    private Object twitterUrl;
     @SerializedName("created_at")
     @Expose
     private String createdAt;
+    @SerializedName("created_at_formatted")
+    @Expose
+    private String createdAtFormatted;
 
     public Integer getId() {
         return id;
@@ -54,6 +69,14 @@ public class Datum {
 
     public void setPhone(String phone) {
         this.phone = phone;
+    }
+
+    public Object getEmail() {
+        return email;
+    }
+
+    public void setEmail(Object email) {
+        this.email = email;
     }
 
     public String getName() {
@@ -80,11 +103,11 @@ public class Datum {
         this.motherName = motherName;
     }
 
-    public Object getImage() {
+    public Image getImage() {
         return image;
     }
 
-    public void setImage(Object image) {
+    public void setImage(Image image) {
         this.image = image;
     }
 
@@ -96,6 +119,30 @@ public class Datum {
         this.designation = designation;
     }
 
+    public Object getFacebookUrl() {
+        return facebookUrl;
+    }
+
+    public void setFacebookUrl(Object facebookUrl) {
+        this.facebookUrl = facebookUrl;
+    }
+
+    public Object getInstagramUrl() {
+        return instagramUrl;
+    }
+
+    public void setInstagramUrl(Object instagramUrl) {
+        this.instagramUrl = instagramUrl;
+    }
+
+    public Object getTwitterUrl() {
+        return twitterUrl;
+    }
+
+    public void setTwitterUrl(Object twitterUrl) {
+        this.twitterUrl = twitterUrl;
+    }
+
     public String getCreatedAt() {
         return createdAt;
     }
@@ -103,4 +150,13 @@ public class Datum {
     public void setCreatedAt(String createdAt) {
         this.createdAt = createdAt;
     }
+
+    public String getCreatedAtFormatted() {
+        return createdAtFormatted;
+    }
+
+    public void setCreatedAtFormatted(String createdAtFormatted) {
+        this.createdAtFormatted = createdAtFormatted;
+    }
+
 }

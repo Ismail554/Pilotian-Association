@@ -73,6 +73,7 @@ public class CommitteeList extends AppCompatActivity {
     private void setRecycler() {
         recyclerView = findViewById(R.id.rvCommitteeList);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
+        committeeAdapter = new CommitteeAdapter(CommitteeList.this,committeeList);
         recyclerView.setAdapter(committeeAdapter);
     }
 

@@ -77,6 +77,10 @@ public interface ApiService {
     Call<EventsResponse> fetchEvents();
 
 
+    @GET("committee")
+    Call<CommitteeResponse> fetchCommittee();
+
+
     //Update member profile
     @FormUrlEncoded
     @Multipart
