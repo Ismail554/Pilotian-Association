@@ -93,11 +93,11 @@ public class MainActivity extends AppCompatActivity {
         });
 
         invoiceCard.setOnClickListener(v -> {
-            Intent intent = new Intent(MainActivity.this, LoginActivity.class);
-            startActivity(intent);
-            finish();
+//            Intent intent = new Intent(MainActivity.this, LoginActivity.class);
+//            startActivity(intent);
+//            finish();
 
-            Toast.makeText(this, "Invoices clicked", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Invoices will show ", Toast.LENGTH_SHORT).show();
         });
 
         // Meeting links section
@@ -125,7 +125,7 @@ public class MainActivity extends AppCompatActivity {
         whatsappCard.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                String whatsappLink = "https://wa.me/+8801619524736";
+                String whatsappLink = "https://wa.me/+8801823396739";
                 openLink(whatsappLink);
             }
         });
@@ -133,7 +133,7 @@ public class MainActivity extends AppCompatActivity {
         facebookCard.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                String facebookLink = "https://www.facebook.com/groups/innovationitskilldevcenter";
+                String facebookLink = "https://www.facebook.com/groups/pilotian2007";
                 openLink(facebookLink);
             }
         });
@@ -167,7 +167,7 @@ public class MainActivity extends AppCompatActivity {
 
         memberListCard.setOnClickListener(v -> {
             // TODO: Navigate to member list activity
-            Toast.makeText(this, "Member List clicked", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Member will show", Toast.LENGTH_SHORT).show();
         });
     }
 

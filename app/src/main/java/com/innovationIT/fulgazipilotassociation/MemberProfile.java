@@ -18,6 +18,7 @@ import com.innovationIT.fulgazipilotassociation.activity.EditMember_Profile;
 import com.innovationIT.fulgazipilotassociation.api.ApiService;
 import com.innovationIT.fulgazipilotassociation.memberProfile.Datum;
 import com.innovationIT.fulgazipilotassociation.memberProfile.MemberProfileResponse;
+import com.innovationIT.fulgazipilotassociation.utils.SessionManager;
 import com.squareup.picasso.Picasso;
 
 import java.util.ArrayList;
@@ -38,6 +39,7 @@ public class MemberProfile extends AppCompatActivity {
     private ImageView profileIV, editBtn;
     private SharedPreferences sharedPreferences;
     private List<Datum> profileData= new ArrayList<>();
+    private SessionManager sessionManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -58,6 +60,9 @@ public class MemberProfile extends AppCompatActivity {
 
         // Initialize SharedPreferences
         sharedPreferences = getSharedPreferences("Pilotian 2007 Association", MODE_PRIVATE);
+
+        // Initialize SessionManager
+        sessionManager = new SessionManager(this);
 
         // Load member profile data
         loadProfile();
@@ -86,10 +91,10 @@ public class MemberProfile extends AppCompatActivity {
 
     private void loadProfile() {
         apiService = RetroficClient.getRetrofit().create(ApiService.class);
-        String token = sharedPreferences.getString("token", null);
+        String savedToken = sessionManager.getToken();
 
-        //if (token != null) {
-            Call<MemberProfileResponse> call = apiService.getMemberProfile("Bearer" + token);
+        if (savedToken != null && !savedToken.isEmpty()) {
+            Call<MemberProfileResponse> call = apiService.getMemberProfile("Bearer " + savedToken);
             call.enqueue(new Callback<MemberProfileResponse>() {
                 @Override
                 public void onResponse(Call<MemberProfileResponse> call, Response<MemberProfileResponse> response) {
@@ -163,9 +168,9 @@ public class MemberProfile extends AppCompatActivity {
                     Toast.makeText(getApplicationContext(), "Error: " + t.getMessage(), Toast.LENGTH_SHORT).show();
                 }
             });
-        //} else {
-            //Toast.makeText(this, "Token not found. Please login again.", Toast.LENGTH_SHORT).show();
-        //}
+        } else {
+            Toast.makeText(this, "Token not found. Please login again.", Toast.LENGTH_SHORT).show();
+        }
     }
 
     private void initializeViews() {

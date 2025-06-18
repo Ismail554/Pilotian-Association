@@ -9,6 +9,7 @@ public class SessionManager {
     private static final String KEY_MOBILE = "mobile";
     private static final String KEY_PASSWORD = "password";
     private static final String KEY_ACCESS_TOKEN = "access_token";
+    private static final String KEY_USER_TYPE = "user_type";
 
     // Developer flag to control session persistence
     private static final boolean ENABLE_SESSION_PERSISTENCE = true; // Set to false to disable session persistence
@@ -62,6 +63,31 @@ public class SessionManager {
 
     public String getToken() {
         return pref.getString(KEY_ACCESS_TOKEN, "");
+    }
+
+    public void saveUserType(int userType) {
+        if (ENABLE_SESSION_PERSISTENCE) {
+            editor.putInt(KEY_USER_TYPE, userType);
+            editor.commit();
+        }
+    }
+
+    public int getUserType() {
+        return pref.getInt(KEY_USER_TYPE, 0);
+    }
+
+    public String getUserTypeString() {
+        int userType = getUserType();
+        switch (userType) {
+            case 1:
+                return "Admin";
+            case 2:
+                return "Committee";
+            case 3:
+                return "Member";
+            default:
+                return "Unknown";
+        }
     }
 
     public void clearSession() {

@@ -35,6 +35,8 @@ public class LoginActivity extends AppCompatActivity {
     boolean isApiVerificationEnabled = true;
 
     SessionManager sessionManager;
+    private static final boolean ENABLE_SESSION_PERSISTENCE = false;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -112,7 +114,28 @@ public class LoginActivity extends AppCompatActivity {
                         sessionManager.saveLoginCredentials(phone, password);
                         sessionManager.saveToken(loginResponse.getAccessToken());
 
-                        Toast.makeText(LoginActivity.this, "Login Success!", Toast.LENGTH_SHORT).show();
+                        // Save user type
+                        int userType = loginResponse.getUserType();
+                        String userTypeMessage = "Login Success!"; // Default message
+
+                        if (userType >= 1 && userType <= 3) {
+                            sessionManager.saveUserType(userType);
+
+                            // Show user type specific message
+                            switch (userType) {
+                                case 1:
+                                    userTypeMessage = "Welcome Admin!";
+                                    break;
+                                case 2:
+                                    userTypeMessage = "Welcome Committee Member!";
+                                    break;
+                                case 3:
+                                    userTypeMessage = "Welcome Member!";
+                                    break;
+                            }
+                        }
+
+                        Toast.makeText(LoginActivity.this, userTypeMessage, Toast.LENGTH_SHORT).show();
 
                         // Go to Dashboard
                         Intent intent = new Intent(LoginActivity.this, MainActivity.class);
