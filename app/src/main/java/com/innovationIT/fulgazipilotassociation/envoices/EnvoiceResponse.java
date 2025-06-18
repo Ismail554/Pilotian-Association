@@ -1,9 +1,9 @@
-package com.innovationIT.fulgazipilotassociation.Account;
+package com.innovationIT.fulgazipilotassociation.envoices;
 
 import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
 
-public class AccountResponse {
+public class EnvoiceResponse {
     @SerializedName("status")
     @Expose
     private String status;

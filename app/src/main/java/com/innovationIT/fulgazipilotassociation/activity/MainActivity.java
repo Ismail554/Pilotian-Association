@@ -93,11 +93,11 @@ public class MainActivity extends AppCompatActivity {
         });
 
         invoiceCard.setOnClickListener(v -> {
-//            Intent intent = new Intent(MainActivity.this, LoginActivity.class);
-//            startActivity(intent);
-//            finish();
+           Intent intent = new Intent(MainActivity.this, Envoices_Activity.class);
+           startActivity(intent);
+           finish();
 
-            Toast.makeText(this, "Invoices will show ", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Your invoices here ", Toast.LENGTH_SHORT).show();
         });
 
         // Meeting links section
