@@ -67,14 +67,13 @@ public class MainActivity extends AppCompatActivity {
         });
 
         accountCard.setOnClickListener(v -> {
-
-            Toast.makeText(this, "", Toast.LENGTH_SHORT).show();
+            startActivity(new Intent(MainActivity.this, AccountActivity.class));
+            //Toast.makeText(this, "", Toast.LENGTH_SHORT).show();
         });
 
         comityCard.setOnClickListener(v -> {
             startActivity(new Intent(MainActivity.this, CommitteeList.class));
-
-            Toast.makeText(this, "Comity List clicked", Toast.LENGTH_SHORT).show();
+            //Toast.makeText(this, "Comity List clicked", Toast.LENGTH_SHORT).show();
         });
 
         memberCard.setOnClickListener(v -> {
