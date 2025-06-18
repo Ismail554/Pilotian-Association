@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="8dp"
+    app:cardCornerRadius="8dp"
+    app:cardElevation="4dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Account Type Indicator -->
+        <TextView
+            android:id="@+id/account_type_badge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Accout type"
+            android:background="@drawable/badge_bg"
+            android:padding="4dp"
+            android:textColor="@color/blue_800"
+            android:textSize="12sp"
+            android:visibility="visible"/>
+
+        <!-- Name/Account Name -->
+        <TextView
+            android:id="@+id/accountType_tv"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Bkash"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="@color/colorRed"/>
+
+        <!-- Phone (for personal accounts) -->
+        <TextView
+            android:id="@+id/accountNum_tv"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="14sp"
+            android:text="01521713660"
+            android:layout_marginTop="4dp"
+            android:visibility="visible"
+            android:textColor="@color/black"/>
+
+        <!-- Bottom Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <!-- Amount -->
+            <TextView
+                android:id="@+id/amount_tv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="16sp"
+                android:text="2000 taka"
+                android:textStyle="bold"
+                android:textColor="#2B8102"/>
+
+            <!-- Spacer -->
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1"/>
+
+            <!-- Date -->
+            <TextView
+                android:id="@+id/createdAt_tv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="12sp"
+                android:text="18/06/2025"
+                android:textColor="@color/black"/>
+        </LinearLayout>
+    </LinearLayout>
+</androidx.cardview.widget.CardView>
