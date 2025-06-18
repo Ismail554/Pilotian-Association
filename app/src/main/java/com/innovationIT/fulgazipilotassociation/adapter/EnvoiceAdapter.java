@@ -34,8 +34,6 @@ public class EnvoiceAdapter extends RecyclerView.Adapter<EnvoiceAdapter.EnvoiceV
 
     @Override
     public void onBindViewHolder(@NonNull EnvoiceAdapter.EnvoiceViewHolder holder, int position) {
-        Datum
-        holder.ammount_tv.setText(String.valueOf(datum.().));
 
     }
 

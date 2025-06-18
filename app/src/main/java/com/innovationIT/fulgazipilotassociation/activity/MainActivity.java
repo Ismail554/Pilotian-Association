@@ -24,6 +24,7 @@ import com.innovationIT.fulgazipilotassociation.SessionManager;
 import com.innovationIT.fulgazipilotassociation.classess.CommitteeList;
 import com.innovationIT.fulgazipilotassociation.R;
 import com.innovationIT.fulgazipilotassociation.classess.member_list;
+import com.innovationIT.fulgazipilotassociation.fragments.BillFragment;
 import com.innovationIT.fulgazipilotassociation.fragments.ProfileFragment;
 
 public class MainActivity extends AppCompatActivity {
@@ -237,8 +238,11 @@ public class MainActivity extends AppCompatActivity {
                         .commit();
                 return true;
             } else if (itemId == R.id.nav_pay) {
-                // TODO: Implement pay functionality
-                Toast.makeText(this, "Pay clicked", Toast.LENGTH_SHORT).show();
+                homeContent.setVisibility(View.GONE);
+                mainFragment.setVisibility(View.VISIBLE);
+                getSupportFragmentManager().beginTransaction()
+                        .replace(R.id.mainFragment, new BillFragment())
+                        .commit();
                 return true;
             } else if (itemId == R.id.nav_status) {
                 // TODO: Implement status functionality

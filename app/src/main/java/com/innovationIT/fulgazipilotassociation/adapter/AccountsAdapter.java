@@ -9,8 +9,10 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.innovationIT.fulgazipilotassociation.Account.Datum;
+import com.innovationIT.fulgazipilotassociation.account.Datum;
 import com.innovationIT.fulgazipilotassociation.R;
+import com.innovationIT.fulgazipilotassociation.account.Datum;
+import com.innovationIT.fulgazipilotassociation.activity.AccountActivity;
 
 import java.util.List;
 
@@ -21,6 +23,9 @@ public class AccountsAdapter extends RecyclerView.Adapter<AccountsAdapter.Accoun
     public AccountsAdapter(Context context, List<Datum> account) {
         this.context = context;
         this.account = account;
+    }
+
+    public AccountsAdapter(AccountActivity context, List<Datum> accountList) {
     }
 
     @NonNull

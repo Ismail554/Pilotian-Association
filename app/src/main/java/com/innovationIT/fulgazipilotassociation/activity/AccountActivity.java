@@ -11,10 +11,11 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.innovationIT.fulgazipilotassociation.Account.AccountResponse;
-import com.innovationIT.fulgazipilotassociation.Account.Datum;
+import com.innovationIT.fulgazipilotassociation.account.AccountResponse;
+import com.innovationIT.fulgazipilotassociation.account.Datum;
 import com.innovationIT.fulgazipilotassociation.R;
 import com.innovationIT.fulgazipilotassociation.RetroficClient;
+import com.innovationIT.fulgazipilotassociation.account.Datum;
 import com.innovationIT.fulgazipilotassociation.adapter.AccountsAdapter;
 import com.innovationIT.fulgazipilotassociation.api.ApiService;
 import com.innovationIT.fulgazipilotassociation.utils.SessionManager;
