@@ -21,9 +21,11 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import com.google.android.material.button.MaterialButton;
 import com.innovationIT.fulgazipilotassociation.R;
 import com.innovationIT.fulgazipilotassociation.RetroficClient;
 import com.innovationIT.fulgazipilotassociation.activity.LoginActivity;
+import com.innovationIT.fulgazipilotassociation.activity.TransactionActivity;
 import com.innovationIT.fulgazipilotassociation.api.ApiService;
 import com.innovationIT.fulgazipilotassociation.login.LogoutResponse;
 import com.innovationIT.fulgazipilotassociation.utils.SessionManager;
@@ -51,7 +53,7 @@ public class ProfileFragment extends Fragment {
     private Bitmap currentBitmap;
     private ApiService apiService;
     private SessionManager sessionManager;
-
+    private MaterialButton btnTransactionsHistory;
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -129,6 +131,7 @@ public class ProfileFragment extends Fragment {
         btnPaymentHistory = view.findViewById(R.id.btnPaymentHistory);
         btnSettings = view.findViewById(R.id.btnSettings);
         btnLogout = view.findViewById(R.id.btnLogout);
+        btnTransactionsHistory = view.findViewById(R.id.btnTransactionsHistory);
     }
 
     private void loadUserData() {
@@ -201,6 +204,10 @@ public class ProfileFragment extends Fragment {
 
         btnLogout.setOnClickListener(v -> {
             performLogout();
+        });
+
+        btnTransactionsHistory.setOnClickListener(v ->{
+            startActivity(new Intent(requireContext(), TransactionActivity.class));
         });
     }
 

@@ -1,12 +1,12 @@
-package com.innovationIT.fulgazipilotassociation.envoices;
+package com.innovationIT.fulgazipilotassociation.Account;
 
 import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
 
-
-public class Link {@SerializedName("url")
-@Expose
-private Object url;
+public class Link {
+    @SerializedName("url")
+    @Expose
+    private Object url;
     @SerializedName("label")
     @Expose
     private String label;
@@ -37,5 +37,4 @@ private Object url;
     public void setActive(Boolean active) {
         this.active = active;
     }
-
 }

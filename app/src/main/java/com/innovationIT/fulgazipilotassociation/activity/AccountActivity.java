@@ -11,6 +11,7 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+
 import com.innovationIT.fulgazipilotassociation.Account.AccountResponse;
 import com.innovationIT.fulgazipilotassociation.Account.Datum;
 import com.innovationIT.fulgazipilotassociation.R;
@@ -62,7 +63,7 @@ public class AccountActivity extends AppCompatActivity {
 
             @Override
             public void onFailure(Call<AccountResponse> call, Throwable t) {
-
+                Toast.makeText(AccountActivity.this, "Failed!", Toast.LENGTH_SHORT).show();
             }
         });
     }

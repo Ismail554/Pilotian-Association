@@ -92,7 +92,7 @@ public class MainActivity extends AppCompatActivity {
         });
 
         invoiceCard.setOnClickListener(v -> {
-           Intent intent = new Intent(MainActivity.this, Envoices_Activity.class);
+           Intent intent = new Intent(MainActivity.this, TransactionActivity.class);
            startActivity(intent);
            finish();
 
