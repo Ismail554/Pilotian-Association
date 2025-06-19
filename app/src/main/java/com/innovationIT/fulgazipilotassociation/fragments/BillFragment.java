@@ -14,6 +14,7 @@ import androidx.fragment.app.Fragment;
 
 import com.innovationIT.fulgazipilotassociation.R;
 import com.innovationIT.fulgazipilotassociation.bill.GenerateBillls;
+import com.innovationIT.fulgazipilotassociation.showallbill.Show_All_bills;
 
 public class BillFragment extends Fragment {
 
@@ -47,6 +48,8 @@ public class BillFragment extends Fragment {
         });
 
         showAllBillsCard.setOnClickListener(v -> {
+            Intent intent = new Intent(requireContext(), Show_All_bills.class);
+            startActivity(intent);
             Toast.makeText(getActivity(), "Show All Bills clicked", Toast.LENGTH_SHORT).show();
         });
 

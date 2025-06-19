@@ -46,13 +46,15 @@ public class MemberAdapter extends RecyclerView.Adapter<MemberAdapter.MemberView
                 .placeholder(R.drawable.ic_profile)
                 .error(R.drawable.ic_profile)
                 .into(holder.memberProfileImage);
-        } else {
+        }
+        else {
             holder.memberProfileImage.setImageResource(R.drawable.ic_profile);
         }
     }
 
     @Override
     public int getItemCount() {
+
         return memberList.size();
     }
 

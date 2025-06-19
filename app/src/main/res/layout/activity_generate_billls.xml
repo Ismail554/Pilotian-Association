@@ -1,29 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
     android:id="@+id/main"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_margin="16dp"
-    android:padding="24dp"
     tools:context=".bill.GenerateBillls">
 
-    <androidx.cardview.widget.CardView
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="?attr/colorPrimary"
+        android:elevation="4dp"
+        app:title="Generate Bills"
+        app:titleTextColor="@android:color/white" />
+
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:cardCornerRadius="8dp"
-        app:cardElevation="4dp"
-        android:padding="18dp"
-        android:background="#FFFFF0"
-        android:layout_gravity="center">
-        <LinearLayout
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:rotationX="1">
+
+        <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:padding="10dp"
-            android:layout_margin="10dp"
-            android:orientation="vertical">
+            android:layout_marginBottom="16dp"
+            android:backgroundTint="@android:color/white"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="6dp">
 
+<<<<<<< HEAD
             <!-- Member -->
             <TextView
                 android:layout_width="wrap_content"
@@ -43,26 +53,49 @@
                 android:background="@drawable/badge_bg"/>
 
             <!-- Last Date, Month, Year -->
+=======
+>>>>>>> 9888f540dce8a647cef74863c201dea83174b988
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginTop="12dp"
-                android:weightSum="3">
+                android:orientation="vertical"
+                android:padding="20dp">
 
-                <!-- Last Date -->
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_weight="1"
+                <!-- Member Input Section -->
+                <TextView
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical">
+                    android:text="Member"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
 
-                    <TextView
-                        android:layout_width="wrap_content"
+                <AutoCompleteTextView
+                    android:id="@+id/memberAutoComplete"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/badge_bg"
+                    android:hint="Search member"
+                    android:inputType="text"
+                    android:minHeight="48dp"
+                    android:padding="12dp" />
+
+                <!-- Date, Month, Year Input Section -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:orientation="horizontal"
+                    android:weightSum="3">
+
+                    <!-- Last Date Input -->
+                    <LinearLayout
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:text="Last Date"
-                        android:textSize="14sp" />
+                        android:layout_marginEnd="8dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
 
+<<<<<<< HEAD
                     <TextView
                         android:id="@+id/lastDateTV"
                         android:foreground="?attr/selectableItemBackground"
@@ -74,14 +107,84 @@
                         android:background="@drawable/edittext_bg"
                         android:clickable="true"/>
 
+=======
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Last Date"
+                            android:textSize="16sp" />
+
+                        <EditText
+                            android:id="@+id/lastDateET"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/edittext_bg"
+                            android:clickable="true"
+                            android:focusable="false"
+                            android:hint="Select date"
+                            android:inputType="none"
+                            android:minHeight="48dp"
+                            android:padding="12dp" />
+                    </LinearLayout>
+
+                    <!-- Month Spinner -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginEnd="8dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:rotationX="-18"
+                            android:rotationY="-4"
+                            android:text="Month"
+                            android:textSize="16sp" />
+
+                        <Spinner
+                            android:id="@+id/monthSpinner"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/edittext_bg"
+                            android:minHeight="48dp"
+                            android:padding="8dp"
+                            android:spinnerMode="dropdown" />
+                    </LinearLayout>
+
+                    <!-- Year Spinner -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Year"
+                            android:textSize="16sp" />
+
+                        <Spinner
+                            android:id="@+id/yearSpinner"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/edittext_bg"
+                            android:minHeight="48dp"
+                            android:padding="8dp"
+                            android:spinnerMode="dropdown" />
+                    </LinearLayout>
+>>>>>>> 9888f540dce8a647cef74863c201dea83174b988
                 </LinearLayout>
 
-                <!-- Month -->
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_weight="1"
-                    android:layout_marginStart="8dp"
+                <!-- Amount Input Section -->
+                <TextView
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+<<<<<<< HEAD
                     android:orientation="vertical">
                     <TextView
                         android:layout_width="wrap_content"
@@ -95,13 +198,17 @@
                         android:spinnerMode="dropdown"
                         android:background="@drawable/edittext_bg"/>
                 </LinearLayout>
+=======
+                    android:layout_marginTop="20dp"
+                    android:text="Amount"
+                    android:textSize="16sp" />
+>>>>>>> 9888f540dce8a647cef74863c201dea83174b988
 
-                <!-- Year -->
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_weight="1"
-                    android:layout_marginStart="8dp"
+                <EditText
+                    android:id="@+id/amountET"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+<<<<<<< HEAD
                     android:orientation="vertical">
                     <TextView
                         android:layout_width="wrap_content"
@@ -168,3 +275,44 @@
 
 
 </LinearLayout>
+=======
+                    android:background="@drawable/edittext_bg"
+                    android:hint="Enter amount"
+                    android:inputType="numberDecimal"
+                    android:minHeight="48dp"
+                    android:padding="12dp" />
+
+                <!-- Remark Input Section -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:text="Remark"
+                    android:textSize="16sp" />
+
+                <EditText
+                    android:id="@+id/remarkET"
+                    android:layout_width="match_parent"
+                    android:layout_height="100dp"
+                    android:background="@drawable/edittext_bg"
+                    android:gravity="top"
+                    android:hint="Write remark"
+                    android:inputType="textMultiLine"
+                    android:padding="12dp" />
+
+                <Button
+                    android:id="@+id/generateBill_btn"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:backgroundTint="#00B108"
+                    android:paddingVertical="14dp"
+                    android:text="Generate Bill"
+                    android:textColor="@android:color/white"
+                    android:textStyle="bold"
+                    app:cornerRadius="8dp" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+    </LinearLayout>
+</LinearLayout>
+>>>>>>> 9888f540dce8a647cef74863c201dea83174b988
