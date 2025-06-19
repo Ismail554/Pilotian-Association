@@ -53,6 +53,7 @@ public class MemberAdapter extends RecyclerView.Adapter<MemberAdapter.MemberView
 
     @Override
     public int getItemCount() {
+
         return memberList.size();
     }
 

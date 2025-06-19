@@ -38,7 +38,7 @@ public class GenerateBillls extends AppCompatActivity {
         remarkET = findViewById(R.id.remarkET);
         monthSpinner = findViewById(R.id.monthSpinner);
         yearSpinner = findViewById(R.id.yearSpinner);
-        generateBillBtn = findViewById(R.id.generateBillBtn);
+        generateBillBtn = findViewById(R.id.generateBill_btn);
 
         setupMemberList();
         setupDatePicker();
