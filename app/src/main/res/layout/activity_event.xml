@@ -42,6 +42,7 @@
                     android:layout_margin="4dp">
                 </androidx.recyclerview.widget.RecyclerView>
 
+
             </androidx.cardview.widget.CardView>
 
             <ProgressBar
@@ -52,9 +53,26 @@
                 android:visibility="gone"
                 android:indeterminateTint="@color/blue_800"
                 android:elevation="16dp"/>
+            <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+                android:id="@+id/efab_generate_bill"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom|end"
+                android:layout_margin="16dp"
+                android:text="Generate Bill"
+                android:icon="@drawable/ic_edit"
+                android:backgroundTint="@color/blue_800"
+                android:textColor="@android:color/white"
+                app:iconPadding="8dp"
+                app:iconTint="@android:color/white"
+                app:elevation="6dp" />
+
+
 
         </FrameLayout>
 
+
     </androidx.core.widget.NestedScrollView>
+
 
 </LinearLayout>

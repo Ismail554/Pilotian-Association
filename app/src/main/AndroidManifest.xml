@@ -25,7 +25,7 @@
         <activity
             android:name=".activity.Bill_activity"
             android:exported="false" />
-       
+
         <activity
             android:name=".activity.TransactionActivity"
             android:exported="false"/>

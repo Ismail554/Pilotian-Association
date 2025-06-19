@@ -1,6 +1,7 @@
 package com.innovationIT.fulgazipilotassociation.api;
 
-import com.innovationIT.fulgazipilotassociation.account.AccountResponse;
+
+import com.innovationIT.fulgazipilotassociation.accounts.AccountResponse;
 import com.innovationIT.fulgazipilotassociation.committee.CommitteeResponse;
 import com.innovationIT.fulgazipilotassociation.transaction.TransactionResponse;
 import com.innovationIT.fulgazipilotassociation.events.EventsResponse;

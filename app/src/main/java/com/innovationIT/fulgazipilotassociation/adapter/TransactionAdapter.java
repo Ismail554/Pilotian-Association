@@ -32,10 +32,7 @@ public class TransactionAdapter extends RecyclerView.Adapter<TransactionAdapter.
     }
 
     @Override
-<<<<<<< HEAD:app/src/main/java/com/innovationIT/fulgazipilotassociation/adapter/EnvoiceAdapter.java
-    public void onBindViewHolder(@NonNull EnvoiceAdapter.EnvoiceViewHolder holder, int position) {
 
-=======
     public void onBindViewHolder(@NonNull TransactionAdapter.EnvoiceViewHolder holder, int position) {
         Datum invoices = datum.get(position);
         holder.ammount_tv.setText(String.valueOf(invoices.getAmount()));
@@ -47,8 +44,7 @@ public class TransactionAdapter extends RecyclerView.Adapter<TransactionAdapter.
         }else {
             holder.type_tv.setText("Unpaid");
         }
->>>>>>> 888ff4f360962b4c9784b38fdb94a7a06586b372:app/src/main/java/com/innovationIT/fulgazipilotassociation/adapter/TransactionAdapter.java
-    }
+   }
 
     @Override
     public int getItemCount() {
