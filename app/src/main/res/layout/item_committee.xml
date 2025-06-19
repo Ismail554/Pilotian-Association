@@ -15,9 +15,10 @@
 
         <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/committeProfile"
-            android:layout_width="60dp"
-            android:layout_height="60dp"
+            android:layout_width="70dp"
+            android:layout_height="70dp"
             android:scaleType="centerCrop"
+            android:layout_marginEnd="4dp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:shapeAppearanceOverlay="@style/CircleImageView"
@@ -25,37 +26,53 @@
 
         <TextView
             android:id="@+id/committeeName"
-            android:layout_width="0dp"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
+            android:layout_marginStart="4dp"
             android:textSize="16sp"
             android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@id/memberProfileImage"
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintStart_toEndOf="@+id/committeProfile"
             app:layout_constraintTop_toTopOf="parent"
             tools:text="Commitee Name" />
+
+        <TextView
+            android:id="@+id/com_id_tv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="User ID"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="@color/red_800"
+            android:gravity="end"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/committeeName"
+            app:layout_constraintBottom_toBottomOf="@+id/committeeName"
+            android:layout_marginEnd="12dp" />
 
         <TextView
             android:id="@+id/committeFather"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
+            android:layout_marginStart="4dp"
             android:layout_marginTop="4dp"
             android:textSize="14sp"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@id/memberProfileImage"
+            app:layout_constraintHorizontal_bias="1.0"
+            app:layout_constraintStart_toEndOf="@+id/committeProfile"
             app:layout_constraintTop_toBottomOf="@id/committeeName"
-            tools:text="Member Address" />
+            tools:text="father name" />
 
         <TextView
             android:id="@+id/committePhone"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
             android:layout_marginTop="4dp"
+            android:layout_marginStart="4dp"
             android:textSize="14sp"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@id/memberProfileImage"
+            app:layout_constraintStart_toEndOf="@+id/committeProfile"
             app:layout_constraintTop_toBottomOf="@id/committeFather"
             tools:text="+8801234567890" />
 

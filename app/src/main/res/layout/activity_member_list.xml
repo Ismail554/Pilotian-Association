@@ -10,8 +10,8 @@
     <com.google.android.material.appbar.MaterialToolbar
     android:id="@+id/toolbar"
     android:layout_width="match_parent"
-    android:layout_height="70dp"
-    android:background="?attr/colorPrimary"
+    android:layout_height="80dp"
+    android:background="@color/toolbar"
     android:elevation="4dp"
     android:theme="@style/ThemeOverlay.MaterialComponents.Dark.ActionBar"
     app:popupTheme="@style/ThemeOverlay.MaterialComponents.Light" />
@@ -20,8 +20,10 @@
         android:id="@+id/etSearchMember"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="সদস্য খুঁজুন..."
+        android:hint="      সদস্য খুঁজুন..."
+        android:drawableStart="@drawable/ic_search"
         android:inputType="text"
+        android:background= "@drawable/edittext_bg"
         android:maxLines="1"
         android:padding="12dp"
         android:layout_margin="8dp"/>
@@ -32,5 +34,6 @@
         android:layout_height="0dp"
         android:layout_weight="1"
         android:clipToPadding="false"
+        android:layout_marginStart="4dp"
         android:padding="8dp" />
 </LinearLayout>

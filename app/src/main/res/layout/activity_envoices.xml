@@ -9,12 +9,12 @@
     tools:context=".activity.TransactionActivity">
 
     <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:background="#EDE5E5"
-        android:elevation="14dp"
-        app:title="Transactions Report"
-        app:titleTextColor="#2B8004"
+        android:layout_height="80dp"
+        android:background="@color/toolbar"
+        android:elevation="4dp"
+        app:title="Transaction Reports"
         android:theme="@style/ThemeOverlay.MaterialComponents.Dark.ActionBar"
         app:popupTheme="@style/ThemeOverlay.MaterialComponents.Light" />
 

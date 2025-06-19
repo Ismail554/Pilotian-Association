@@ -3,13 +3,16 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
+    android:layout_height="match_parent"
     android:padding="8dp">
 
     <com.google.android.material.card.MaterialCardView
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_margin="8dp"
+        android:layout_marginStart="4dp"
+        android:layout_marginEnd="4dp"
+        android:layout_marginTop="2dp"
+        android:background="@drawable/edittext_bg"
         app:cardCornerRadius="12dp"
         app:cardElevation="6dp"
         app:layout_constraintTop_toTopOf="parent"
@@ -28,7 +31,7 @@
                 android:layout_height="wrap_content"
                 android:text="Event ID: "
                 android:textSize="16sp"
-                android:textStyle="bold"
+                android:textStyle="bold||italic"
                 android:textColor="@color/black"
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintStart_toStartOf="parent"/>
@@ -40,7 +43,7 @@
                 android:id="@+id/eventTitle_tv"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
+                android:layout_marginTop="4dp"
                 android:text="Annual General Meeting"
                 android:textColor="@color/black"
                 android:textSize="18sp"
@@ -52,8 +55,8 @@
 
             <ImageView
                 android:id="@+id/eventImg_IV"
-                android:layout_width="100dp"
-                android:layout_height="80dp"
+                android:layout_width="120dp"
+                android:layout_height="96dp"
                 android:src="@drawable/gallery_vec"
                 android:scaleType="centerCrop"
                 android:fitsSystemWindows="true"
@@ -68,6 +71,7 @@
                 android:layout_height="wrap_content"
                 android:text="This is a detailed description of the event organized by the association. Everyone is invited to join and participate in various programs."
                 android:textSize="14sp"
+                android:textStyle="italic"
                 android:lineSpacingExtra="4dp"
                 android:textColor="@color/black"
                 app:layout_constraintTop_toTopOf="@+id/eventImg_IV"

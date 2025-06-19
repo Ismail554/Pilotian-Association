@@ -41,8 +41,9 @@ public class CommitteeAdapter extends RecyclerView.Adapter<CommitteeAdapter.Comm
     public void onBindViewHolder(@NonNull CommitteeAdapter.CommitteeViewHolder holder, int position) {
         Datum committee = committees.get(position);
         CommitteeViewHolder.committeName.setText(committee.getName());
-        CommitteeViewHolder.committeeFather.setText(committee.getFatherName());
+        CommitteeViewHolder.committeeFather.setText(committee.getDesignation());
         CommitteeViewHolder.committeePhone.setText(committee.getPhone());
+        CommitteeViewHolder.committeeId.setText(committee.getId());
 
         if (committee.getImage() != null) {
             Glide.with(context)
@@ -63,8 +64,7 @@ public class CommitteeAdapter extends RecyclerView.Adapter<CommitteeAdapter.Comm
 
     public static class CommitteeViewHolder extends RecyclerView.ViewHolder {
         private static ImageView ivProfile;
-        private static TextView committeName, committeeFather, committeePhone;
-        TextView committeeID ;
+        private static TextView committeName, committeeFather, committeePhone, committeeId;
         public CommitteeViewHolder(@NonNull View itemView) {
             super(itemView);
 
@@ -72,6 +72,7 @@ public class CommitteeAdapter extends RecyclerView.Adapter<CommitteeAdapter.Comm
             committeeFather = itemView.findViewById(R.id.committeFather);
             committeName = itemView.findViewById(R.id.committeeName);
             committeePhone = itemView.findViewById(R.id.committePhone);
+            committeeId = itemView.findViewById(R.id.com_id_tv);
         }
     }
 }

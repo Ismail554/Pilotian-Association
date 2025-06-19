@@ -6,6 +6,8 @@
     <color name="primary_dark">#1976D2</color>
     <color name="accent">#FF4081</color>
 
+    <color name="toolbar">#A4DD00</color>
+
     <!-- Material Colors -->
     <color name="blue_50">#FFE3F2FD</color>
     <color name="blue_200">#FF90CAF9</color>

@@ -26,59 +26,73 @@
             android:textSize="12sp"
             android:visibility="visible"/>
 
-        <!-- Name/Account Name -->
-        <TextView
-            android:id="@+id/accountType_tv"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Bkash"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:textColor="@color/colorRed"/>
-
-        <!-- Phone (for personal accounts) -->
-        <TextView
-            android:id="@+id/accountNum_tv"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:textSize="14sp"
-            android:text="01521713660"
-            android:layout_marginTop="4dp"
-            android:visibility="visible"
-            android:textColor="@color/black"/>
-
-        <!-- Bottom Row -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
-
+            android:orientation="horizontal">
+            <!-- Name/Account Name -->
+            <TextView
+                android:id="@+id/accountType_tv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Bkash"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="@color/colorRed"/>
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1"/>
             <!-- Amount -->
             <TextView
                 android:id="@+id/amount_tv"
                 android:layout_width="wrap_content"
                 android:layout_height="match_parent"
                 android:text="2000 taka"
+                android:layout_gravity="right"
                 android:textColor="#2B8102"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
-            <!-- Spacer -->
+
+        </LinearLayout>
+
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:rotationX="2"
+            android:rotationY="-2"
+            android:weightSum="2">
+
+            <TextView
+                android:id="@+id/accountNum_tv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:layout_weight="1"
+                android:text="01521713660"
+                android:textColor="@color/black"
+                android:textSize="14sp"
+                android:visibility="visible" />
+
             <View
                 android:layout_width="0dp"
                 android:layout_height="1dp"
-                android:layout_weight="1"/>
+                android:layout_weight="1" />
 
             <!-- Date -->
             <TextView
                 android:id="@+id/createdAt_tv"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textSize="12sp"
+                android:layout_weight="1"
                 android:text="18/06/2025"
-                android:textColor="@color/black"/>
+                android:textColor="@color/black"
+                android:textSize="12sp" />
+
         </LinearLayout>
+        <!-- Phone (for personal accounts) -->
     </LinearLayout>
 </androidx.cardview.widget.CardView>
