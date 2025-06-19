@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
+    android:layout_height="wrap_content"
     android:padding="8dp">
 
     <com.google.android.material.card.MaterialCardView
@@ -31,7 +31,7 @@
                 android:layout_height="wrap_content"
                 android:text="Event ID: "
                 android:textSize="16sp"
-                android:textStyle="bold||italic"
+                android:textStyle="bold|italic"
                 android:textColor="@color/black"
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintStart_toStartOf="parent"/>

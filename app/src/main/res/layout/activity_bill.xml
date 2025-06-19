@@ -9,14 +9,15 @@
     tools:context=".activity.Bill_activity">
 
     <com.google.android.material.appbar.MaterialToolbar
-        android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="80dp"
         android:background="@color/toolbar"
-        android:elevation="4dp"
-        app:title="Invoices"
+        android:elevation="8dp"
+        android:paddingBottom="4dp"
+        app:title=" Events"
         android:theme="@style/ThemeOverlay.MaterialComponents.Dark.ActionBar"
         app:popupTheme="@style/ThemeOverlay.MaterialComponents.Light" />
+
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent">

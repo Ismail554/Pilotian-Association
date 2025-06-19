@@ -10,13 +10,14 @@
 
 
     <com.google.android.material.appbar.MaterialToolbar
-        android:id="@+id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        android:background="?attr/colorPrimary"
-        android:elevation="4dp"
-        app:title="Generate Bills"
-        app:titleTextColor="@android:color/white" />
+        android:layout_height="80dp"
+        android:background="@color/toolbar"
+        android:elevation="8dp"
+        android:paddingBottom="4dp"
+        app:title=" Generate a Bill"
+        android:theme="@style/ThemeOverlay.MaterialComponents.Dark.ActionBar"
+        app:popupTheme="@style/ThemeOverlay.MaterialComponents.Light" />
 
     <LinearLayout
         android:layout_width="match_parent"

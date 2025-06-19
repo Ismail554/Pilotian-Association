@@ -14,7 +14,8 @@
         android:background="@color/toolbar"
         android:elevation="8dp"
         android:paddingBottom="4dp"
-        app:title=" Events">
+        app:title=" Events"
+        app:titleTextColor="@color/white">
 
     </com.google.android.material.appbar.MaterialToolbar>
     <androidx.core.widget.NestedScrollView
@@ -28,7 +29,7 @@
 
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_height="wrap_content"
                 android:layout_margin="6dp"
                 android:elevation="12dp"
                 android:padding="4dp"
