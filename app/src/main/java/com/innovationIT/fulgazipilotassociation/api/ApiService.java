@@ -125,6 +125,14 @@ public interface ApiService {
                                           @Field("to") String to);
 
 
+    @FormUrlEncoded
+    @POST("bill/store")
+    Call<LogoutResponse> generateBill(@Header("Authorization") String token,
+                                      @Field("member_id") int member_id,
+                                      @Field("last_date") String last_date,
+                                      @Field("month") String month,
+                                      @Field("year") String year,
+                                      @Field("mark") String mark);
 
 
 }
