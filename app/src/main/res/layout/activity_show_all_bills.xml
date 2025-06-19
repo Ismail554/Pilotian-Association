@@ -21,33 +21,31 @@
         android:layout_width="match_parent"
         android:layout_height="70dp"
         android:orientation="horizontal"
-        android:layout_margin="8dp"
-        android:weightSum="2">
-        <Button
-            android:id="@+id/paid"
-            android:layout_width="wrap_content"
+        android:layout_margin="8dp">
+        <com.google.android.material.tabs.TabLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Paid"
-            android:layout_weight="1"
-            android:backgroundTint="#2F9500"
-            android:layout_margin="4dp"
-            android:elevation="3dp"/>
-        <Button
-            android:id="@+id/unpaid"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Unpaid"
-            android:backgroundTint="@color/red_800"
-            android:layout_weight="1"
-            android:layout_margin="4dp"
-            android:elevation="3dp"/>
+            android:id="@+id/tabLayout">
+
+            <com.google.android.material.tabs.TabItem
+                android:id="@+id/paid"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Paid"/>
+            <com.google.android.material.tabs.TabItem
+                android:id="@+id/unpaid"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Unpaid"/>
+
+
+        </com.google.android.material.tabs.TabLayout>
+        <androidx.viewpager2.widget.ViewPager2
+            android:id="@+id/viewPager"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"/>
+
     </LinearLayout>
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/allBill_rv"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_marginBottom="48dp"
-        android:layout_marginStart="6dp"
-        android:layout_marginEnd="6dp"/>
+
 
 </LinearLayout>

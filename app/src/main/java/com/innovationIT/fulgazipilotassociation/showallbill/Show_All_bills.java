@@ -10,12 +10,20 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.viewpager.widget.ViewPager;
+import androidx.viewpager2.widget.ViewPager2;
 
+import com.google.android.material.tabs.TabLayout;
 import com.innovationIT.fulgazipilotassociation.R;
+import com.innovationIT.fulgazipilotassociation.adapter.ViewPager_Adapter;
 
 public class Show_All_bills extends AppCompatActivity {
-    Button paid_btn, unpaid_btn;
+
     RecyclerView recyclerView;
+    TabLayout tabLayout;
+    ViewPager2 viewPager;
+
+    ViewPager_Adapter viewPagerAdapter;
 
 
     @Override
@@ -29,23 +37,29 @@ public class Show_All_bills extends AppCompatActivity {
             return insets;
         });
 
-        paid_btn = findViewById(R.id.paid);
-        unpaid_btn = findViewById(R.id.unpaid);
+        tabLayout = findViewById(R.id.tabLayout);
+        viewPager = findViewById(R.id.viewPager);
 
-        paid_btn.setOnClickListener(new View.OnClickListener() {
+        viewPagerAdapter = new ViewPager_Adapter(this);
+        viewPager.setAdapter(viewPagerAdapter);
+
+        tabLayout.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
             @Override
-            public void onClick(View v) {
-                int status = 1;
-                filterDataByStatus(status);
+            public void onTabSelected(TabLayout.Tab tab) {
+                viewPager.setCurrentItem(tab.getPosition());
+            }
+
+            @Override
+            public void onTabUnselected(TabLayout.Tab tab) {
+
+            }
+
+            @Override
+            public void onTabReselected(TabLayout.Tab tab) {
+
             }
         });
-        unpaid_btn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                int status = 0;
-                filterDataByStatus(status);
-            }
-        });
+
 
 
 
