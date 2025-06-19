@@ -3,6 +3,7 @@ package com.innovationIT.fulgazipilotassociation.api;
 
 import com.innovationIT.fulgazipilotassociation.accounts.AccountResponse;
 import com.innovationIT.fulgazipilotassociation.committee.CommitteeResponse;
+import com.innovationIT.fulgazipilotassociation.showbill.ShowBillResponse;
 import com.innovationIT.fulgazipilotassociation.transaction.TransactionResponse;
 import com.innovationIT.fulgazipilotassociation.events.EventsResponse;
 import com.innovationIT.fulgazipilotassociation.login.LoginResponse;
@@ -134,5 +135,12 @@ public interface ApiService {
                                       @Field("year") String year,
                                       @Field("mark") String mark);
 
+
+
+    @FormUrlEncoded
+    @POST("bills")
+    Call<ShowBillResponse> fetchAllBill(@Header("Authorization") String token,
+                                        @Field("is_paid") int isPaid,
+                                        @Field("search") String search);
 
 }

@@ -11,7 +11,7 @@ public class Data {
     private Integer currentPage;
     @SerializedName("data")
     @Expose
-    private List<Data> data;
+    private List<Datum> data;
     @SerializedName("first_page_url")
     @Expose
     private String firstPageUrl;
@@ -54,11 +54,11 @@ public class Data {
         this.currentPage = currentPage;
     }
 
-    public List<Data> getData() {
+    public List<Datum> getData() {
         return data;
     }
 
-    public void setData(List<Data> data) {
+    public void setData(List<Datum> data) {
         this.data = data;
     }
 

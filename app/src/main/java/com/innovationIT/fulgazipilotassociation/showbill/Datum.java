@@ -16,12 +16,21 @@ public class Datum {
     @SerializedName("last_date")
     @Expose
     private String lastDate;
+    @SerializedName("payment_date")
+    @Expose
+    private String paymentDate;
     @SerializedName("amount")
     @Expose
     private Integer amount;
+    @SerializedName("payment_method")
+    @Expose
+    private String paymentMethod;
     @SerializedName("mark")
     @Expose
     private Object mark;
+    @SerializedName("note")
+    @Expose
+    private Object note;
     @SerializedName("name")
     @Expose
     private String name;
@@ -70,6 +79,14 @@ public class Datum {
         this.lastDate = lastDate;
     }
 
+    public String getPaymentDate() {
+        return paymentDate;
+    }
+
+    public void setPaymentDate(String paymentDate) {
+        this.paymentDate = paymentDate;
+    }
+
     public Integer getAmount() {
         return amount;
     }
@@ -78,12 +95,28 @@ public class Datum {
         this.amount = amount;
     }
 
+    public String getPaymentMethod() {
+        return paymentMethod;
+    }
+
+    public void setPaymentMethod(String paymentMethod) {
+        this.paymentMethod = paymentMethod;
+    }
+
     public Object getMark() {
         return mark;
     }
 
     public void setMark(Object mark) {
         this.mark = mark;
+    }
+
+    public Object getNote() {
+        return note;
+    }
+
+    public void setNote(Object note) {
+        this.note = note;
     }
 
     public String getName() {
