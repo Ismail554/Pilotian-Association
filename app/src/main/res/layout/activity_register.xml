@@ -11,11 +11,13 @@
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
+        android:layout_height="80dp"
         android:background="@color/toolbar"
-        app:title="Register"
-        app:titleTextColor="@android:color/white"
-        app:popupTheme="@style/ThemeOverlay.AppCompat.Light" />
+        android:elevation="8dp"
+        app:title="Register as a Member"
+        android:paddingTop="24dp"
+        app:popupTheme="@style/Theme.Material3.DayNight.NoActionBar"
+        android:titleTextColor="@color/white"/>
 
     <androidx.core.widget.NestedScrollView
         android:id="@+id/main"

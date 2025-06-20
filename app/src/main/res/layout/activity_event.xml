@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
@@ -8,16 +9,17 @@
     android:layout_height="match_parent"
     tools:context=".activity.EventActivity">
 
-    <com.google.android.material.appbar.MaterialToolbar
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="80dp"
         android:background="@color/toolbar"
         android:elevation="8dp"
-        android:paddingBottom="4dp"
-        app:title=" Events"
-        app:titleTextColor="@color/white">
+        app:title="Events"
+        android:paddingTop="24dp"
+        app:popupTheme="@style/Theme.Material3.DayNight.NoActionBar"
+        android:titleTextColor="@color/white"/>
 
-    </com.google.android.material.appbar.MaterialToolbar>
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"

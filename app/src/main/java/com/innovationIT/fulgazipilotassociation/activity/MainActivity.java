@@ -117,7 +117,7 @@ public class MainActivity extends AppCompatActivity {
             Toast.makeText(this, "Waiting members ", Toast.LENGTH_SHORT).show();
         });
         complainCard.setOnClickListener(v -> {
-           Intent intent = new Intent(MainActivity.this, TransactionActivity.class);
+           Intent intent = new Intent(MainActivity.this, ComplainActivity.class);
            startActivity(intent);
            finish();
             Toast.makeText(this, "Make your complain.", Toast.LENGTH_SHORT).show();

@@ -14,22 +14,21 @@
         android:id="@+id/topBar"
         android:layout_width="match_parent"
         android:layout_height="185dp"
+        android:orientation="vertical"
         android:background="@drawable/cover"
         android:alpha="0.9">
 
-        <com.google.android.material.appbar.AppBarLayout
-            android:id="@+id/topAppBar"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:background="@android:color/transparent"
-            app:elevation="8dp">
-
-            <com.google.android.material.appbar.MaterialToolbar
+            <androidx.appcompat.widget.Toolbar
+                android:id="@+id/toolbar"
                 android:layout_width="match_parent"
-                android:layout_height="?attr/actionBarSize"
-                android:paddingHorizontal="16dp"
-                app:titleTextAppearance="@style/ToolbarTitleAppearance">
+                android:layout_height="80dp"
+                android:background="@color/toolbar"
+                android:elevation="8dp"
+                app:title=""
+                android:visibility="gone"
+                android:paddingTop="24dp"
+                app:popupTheme="@style/Theme.Material3.DayNight.NoActionBar"
+                android:titleTextColor="@color/white"/>
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -81,9 +80,8 @@
                             app:civ_border_width="1dp"
                             tools:ignore="TouchTargetSizeCheck" />
                     </LinearLayout>
+
                 </LinearLayout>
-            </com.google.android.material.appbar.MaterialToolbar>
-        </com.google.android.material.appbar.AppBarLayout>
     </LinearLayout>
 
     <!-- Logo Image -->
@@ -661,10 +659,10 @@
                     android:layout_weight="1"
                     android:clickable="true"
                     android:focusable="true"
-                    app:cardCornerRadius="12dp"
-                    app:cardElevation="2dp"
                     app:strokeColor="#7A8BD5"
                     app:strokeWidth="1dp"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="2dp"
                     app:cardBackgroundColor="@color/cardBackground">
 
                     <LinearLayout

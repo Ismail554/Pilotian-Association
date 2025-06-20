@@ -17,7 +17,7 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.FulgaziPilotAssociation"
+        android:theme="@style/AppTheme"
         tools:targetApi="31">
         <activity
             android:name=".activity.ComplainActivity"
@@ -61,9 +61,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity
-            android:name=".admin.AdminDashboard"
-            android:exported="false" />
         <activity
             android:name=".activity.LoginActivity"
             android:exported="false" />

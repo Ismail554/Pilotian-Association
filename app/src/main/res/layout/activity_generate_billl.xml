@@ -9,20 +9,22 @@
     tools:context=".bill.GenerateBillls">
 
 
-    <com.google.android.material.appbar.MaterialToolbar
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="80dp"
         android:background="@color/toolbar"
         android:elevation="8dp"
-        android:paddingBottom="4dp"
-        app:title=" Generate a Bill"
-        android:theme="@style/ThemeOverlay.MaterialComponents.Dark.ActionBar"
-        app:popupTheme="@style/ThemeOverlay.MaterialComponents.Light" />
+        app:title="Generate a New Bill"
+        android:paddingTop="24dp"
+        app:popupTheme="@style/Theme.Material3.DayNight.NoActionBar"
+        android:titleTextColor="@color/white"/>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
+        android:layout_marginTop="22dp"
         android:padding="16dp"
         android:rotationX="1">
 

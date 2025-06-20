@@ -13,6 +13,7 @@ import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 
 import com.innovationIT.fulgazipilotassociation.activity.EditMember_Profile;
 import com.innovationIT.fulgazipilotassociation.api.ApiService;
@@ -46,6 +47,13 @@ public class MemberProfile extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_member_profile);
+
+        Toolbar toolbar = findViewById(R.id.toolbar);
+        setSupportActionBar(toolbar);
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+            getSupportActionBar().setDisplayShowHomeEnabled(true);
+        }
 
         // Initialize views
         initializeViews();
@@ -202,5 +210,10 @@ public class MemberProfile extends AppCompatActivity {
         userNameTV = findViewById(R.id.userNameTV);
         editBtn = findViewById(R.id.editBTN);
 
+    }
+    @Override
+    public boolean onSupportNavigateUp() {
+        onBackPressed();
+        return true;
     }
 }
