@@ -16,6 +16,7 @@ import androidx.cardview.widget.CardView;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
+import androidx.appcompat.widget.Toolbar;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.firebase.messaging.FirebaseMessaging;
@@ -40,6 +41,12 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
+        Toolbar toolbar = findViewById(R.id.toolbar);
+        setSupportActionBar(toolbar);
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+            getSupportActionBar().setDisplayShowHomeEnabled(true);
+        }
 
         setupBottomNavigation();
 
@@ -50,6 +57,10 @@ public class MainActivity extends AppCompatActivity {
         CardView memberCard = findViewById(R.id.member_card);
         CardView eventCard = findViewById(R.id.event_card);
         CardView invoiceCard = findViewById(R.id.invoice_card);
+        CardView waitingList = findViewById(R.id.waiting_mem_CV);
+        CardView noticeCard = findViewById(R.id.send_notice_CV);
+        CardView complainCard = findViewById(R.id.complain_CV);
+
 
         // Request notification permission if Android 13 or above (paste it inside onCreate method)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -96,8 +107,26 @@ public class MainActivity extends AppCompatActivity {
            Intent intent = new Intent(MainActivity.this, TransactionActivity.class);
            startActivity(intent);
            finish();
-
             Toast.makeText(this, "Your invoices here ", Toast.LENGTH_SHORT).show();
+        });
+
+        waitingList.setOnClickListener(v -> {
+           Intent intent = new Intent(MainActivity.this, Waiting_memberList.class);
+           startActivity(intent);
+           finish();
+            Toast.makeText(this, "Waiting members ", Toast.LENGTH_SHORT).show();
+        });
+        complainCard.setOnClickListener(v -> {
+           Intent intent = new Intent(MainActivity.this, TransactionActivity.class);
+           startActivity(intent);
+           finish();
+            Toast.makeText(this, "Make your complain.", Toast.LENGTH_SHORT).show();
+        });
+        noticeCard.setOnClickListener(v -> {
+           Intent intent = new Intent(MainActivity.this, NoticeActivity.class);
+           startActivity(intent);
+           finish();
+            Toast.makeText(this, "Notices", Toast.LENGTH_SHORT).show();
         });
 
         // Meeting links section
@@ -269,5 +298,11 @@ public class MainActivity extends AppCompatActivity {
                 });
 
 
+    }
+
+    @Override
+    public boolean onSupportNavigateUp() {
+        onBackPressed();
+        return true;
     }
 }

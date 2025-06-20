@@ -20,6 +20,12 @@
         android:theme="@style/Theme.FulgaziPilotAssociation"
         tools:targetApi="31">
         <activity
+            android:name=".activity.ComplainActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activity.NoticeActivity"
+            android:exported="false" />
+        <activity
             android:name=".activity.Waiting_memberList"
             android:exported="false" />
         <activity

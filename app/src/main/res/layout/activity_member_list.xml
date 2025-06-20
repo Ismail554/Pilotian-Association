@@ -8,16 +8,15 @@
     android:orientation="vertical"
     tools:context=".classess.member_list">
 
-    <com.google.android.material.appbar.MaterialToolbar
+    <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="80dp"
         android:background="@color/toolbar"
         android:elevation="8dp"
-        android:paddingBottom="4dp"
-        app:title=" Events"
-        android:theme="@style/ThemeOverlay.MaterialComponents.Dark.ActionBar"
-        app:popupTheme="@style/ThemeOverlay.MaterialComponents.Light" />
+        app:title="Member List"
+        android:titleMarginTop="12dp"
+        android:titleTextColor="@color/white"/>
 
     <EditText
         android:id="@+id/etSearchMember"

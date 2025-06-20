@@ -49,7 +49,8 @@
                             app:cardCornerRadius="20dp"
                             app:cardElevation="0dp"
                             app:strokeColor="@color/gray_200"
-                            app:strokeWidth="1dp">
+                            app:strokeWidth="1dp"
+                            app:cardBackgroundColor="@color/cardBackground">
 
                             <ImageView
                                 android:id="@+id/notificationIcon"
@@ -143,7 +144,8 @@
                     app:cardCornerRadius="5dp"
                     app:cardElevation="2dp"
                     app:strokeColor="@color/gray_200"
-                    app:strokeWidth="2dp">
+                    app:strokeWidth="2dp"
+                    app:cardBackgroundColor="@color/cardBackground">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -182,7 +184,8 @@
                     app:cardCornerRadius="5dp"
                     app:cardElevation="2dp"
                     app:strokeColor="@color/gray_200"
-                    app:strokeWidth="2dp">
+                    app:strokeWidth="2dp"
+                    app:cardBackgroundColor="@color/cardBackground">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -220,7 +223,8 @@
                     app:cardCornerRadius="5dp"
                     app:cardElevation="2dp"
                     app:strokeColor="@color/gray_200"
-                    app:strokeWidth="2dp">
+                    app:strokeWidth="2dp"
+                    app:cardBackgroundColor="@color/cardBackground">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -268,7 +272,8 @@
                     app:cardCornerRadius="5dp"
                     app:cardElevation="2dp"
                     app:strokeColor="@color/gray_200"
-                    app:strokeWidth="2dp">
+                    app:strokeWidth="2dp"
+                    app:cardBackgroundColor="@color/cardBackground">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -307,7 +312,8 @@
                     app:cardCornerRadius="5dp"
                     app:cardElevation="2dp"
                     app:strokeColor="@color/gray_200"
-                    app:strokeWidth="2dp">
+                    app:strokeWidth="2dp"
+                    app:cardBackgroundColor="@color/cardBackground">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -346,7 +352,8 @@
                     app:cardCornerRadius="5dp"
                     app:cardElevation="2dp"
                     app:strokeColor="@color/gray_200"
-                    app:strokeWidth="2dp">
+                    app:strokeWidth="2dp"
+                    app:cardBackgroundColor="@color/cardBackground">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -397,7 +404,8 @@
                     app:cardCornerRadius="5dp"
                     app:cardElevation="2dp"
                     app:strokeColor="@color/gray_200"
-                    app:strokeWidth="2dp">
+                    app:strokeWidth="2dp"
+                    app:cardBackgroundColor="@color/cardBackground">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -435,7 +443,8 @@
                     app:cardCornerRadius="5dp"
                     app:cardElevation="2dp"
                     app:strokeColor="@color/gray_200"
-                    app:strokeWidth="2dp">
+                    app:strokeWidth="2dp"
+                    app:cardBackgroundColor="@color/cardBackground">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -473,7 +482,8 @@
                     app:cardCornerRadius="5dp"
                     app:cardElevation="2dp"
                     app:strokeColor="@color/gray_200"
-                    app:strokeWidth="2dp">
+                    app:strokeWidth="2dp"
+                    app:cardBackgroundColor="@color/cardBackground">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -541,7 +551,8 @@
                     app:cardCornerRadius="12dp"
                     app:cardElevation="2dp"
                     app:strokeColor="@color/gray_200"
-                    app:strokeWidth="1dp">
+                    app:strokeWidth="1dp"
+                    app:cardBackgroundColor="@color/cardBackground">
 
                     <LinearLayout
                         android:id="@+id/g_meet"
@@ -576,7 +587,8 @@
                     app:cardCornerRadius="12dp"
                     app:cardElevation="2dp"
                     app:strokeColor="@color/gray_200"
-                    app:strokeWidth="1dp">
+                    app:strokeWidth="1dp"
+                    app:cardBackgroundColor="@color/cardBackground">
 
                     <LinearLayout
                         android:id="@+id/zoom"
@@ -611,7 +623,8 @@
                     app:cardCornerRadius="12dp"
                     app:cardElevation="2dp"
                     app:strokeColor="@color/gray_200"
-                    app:strokeWidth="1dp">
+                    app:strokeWidth="1dp"
+                    app:cardBackgroundColor="@color/cardBackground">
 
                     <LinearLayout
                         android:id="@+id/whatsApp"
@@ -646,7 +659,8 @@
                     app:cardCornerRadius="12dp"
                     app:cardElevation="2dp"
                     app:strokeColor="@color/gray_200"
-                    app:strokeWidth="1dp">
+                    app:strokeWidth="1dp"
+                    app:cardBackgroundColor="@color/cardBackground">
 
                     <LinearLayout
                         android:id="@+id/facebook"

@@ -22,10 +22,11 @@
     <!-- Status Colors -->
     <color name="colorOrange">#FF9900</color>
     <color name="colorGreen">#B0DB9C</color>
-    <color name="colorBlue">#000099</color>
+    <color name="colorBlue">#90CAF9</color>
     <color name="colorRed">#ff0015</color>
 
     <!-- Background Colors -->
-    <color name="backgroud">#CCECFAE5</color>
+    <color name="backgroud">#f6ffdb</color>
     <color name="dashboard_banner">#ECFAE5</color>
+    <color name="cardBackground">#e2e6f7</color>
 </resources>
