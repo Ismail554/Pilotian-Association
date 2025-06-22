@@ -1,6 +1,10 @@
 package com.innovationIT.fulgazipilotassociation.transaction;
 
 import android.os.Bundle;
+import android.widget.AutoCompleteTextView;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -12,15 +16,24 @@ import com.innovationIT.fulgazipilotassociation.R;
 
 public class NewTransaction extends AppCompatActivity {
 
+    TextView title;
+    EditText transaction, amount,note;
+    AutoCompleteTextView method, drORcr, account;
+    Button button;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_new_transaction);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
+
+
+        transaction = findViewById(R.id.transaction_et);
+        amount = findViewById(R.id.amount_et);
+        note = findViewById(R.id.note_et);
+        method = findViewById(R.id.etMethod);
+        drORcr = findViewById(R.id.DrOrCr);
+        account = findViewById(R.id.account_et);
+
     }
 }

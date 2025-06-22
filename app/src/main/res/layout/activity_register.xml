@@ -64,7 +64,6 @@
 
 
             <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
@@ -81,7 +80,7 @@
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
@@ -99,14 +98,14 @@
 
 
             <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:layout_marginBottom="8dp"
                 app:boxStrokeColor="?attr/colorPrimary"
+                android:paddingStart="8dp"
                 app:endIconMode="dropdown_menu"
-                android:hint="   Gender">
+                android:hint="Gender">
 
                 <AutoCompleteTextView
                     android:id="@+id/etGender"
@@ -114,7 +113,6 @@
                     android:layout_height="50dp"
                     android:clickable="true"
                     android:focusable="false"
-                    android:layout_marginStart="6dp"
                     android:importantForAutofill="yes"
                     android:inputType="none"
                     android:entries="@array/Gender"
@@ -149,7 +147,6 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnSelectPhoto"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"

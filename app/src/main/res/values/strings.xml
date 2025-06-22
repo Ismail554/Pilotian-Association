@@ -6,6 +6,11 @@
         <item> Female </item>
         <item> Other </item>
     </string-array>
+    <string-array name="Method">
+        <item> BKash </item>
+        <item> Nagad </item>
+        <item> Rocket </item>
+    </string-array>
 
 
     <string-array name="BloodGroup">
