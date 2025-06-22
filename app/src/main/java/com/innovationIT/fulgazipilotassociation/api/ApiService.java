@@ -169,6 +169,16 @@ public interface ApiService {
             @Part List<MultipartBody.Part> images
     );
 
+    @Multipart
+    @POST("event/update")
+    Call<LogoutResponse> editEvent(
+            @Header("Authorization") String token,
+            @Part("id") RequestBody id,
+            @Part("event_name") RequestBody eventName,
+            @Part("description") RequestBody description,
+            @Part List<MultipartBody.Part> images
+    );
+
     @FormUrlEncoded
     @POST("event/delete")
     Call<LogoutResponse> deleteEvent(@Header("Authorization") String token,

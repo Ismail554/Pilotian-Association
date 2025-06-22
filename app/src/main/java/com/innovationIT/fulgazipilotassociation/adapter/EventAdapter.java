@@ -3,6 +3,7 @@ package com.innovationIT.fulgazipilotassociation.adapter;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.DialogInterface;
+import android.content.Intent;
 import android.provider.CalendarContract;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -19,6 +20,8 @@ import com.bumptech.glide.Glide;
 import com.innovationIT.fulgazipilotassociation.R;
 import com.innovationIT.fulgazipilotassociation.RetroficClient;
 import com.innovationIT.fulgazipilotassociation.activity.AddEventActivity;
+import com.innovationIT.fulgazipilotassociation.activity.EditEventActivity;
+import com.innovationIT.fulgazipilotassociation.activity.EventActivity;
 import com.innovationIT.fulgazipilotassociation.api.ApiService;
 import com.innovationIT.fulgazipilotassociation.events.Datum;
 import com.innovationIT.fulgazipilotassociation.events.EventsResponse;
@@ -89,6 +92,15 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
                         })
                         .setIcon(android.R.drawable.ic_delete)
                         .show();
+            }
+        });
+
+        holder.editButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(context, EditEventActivity.class);
+                intent.putExtra("event",datum);
+                context.startActivity(intent);
             }
         });
 
