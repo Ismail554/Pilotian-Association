@@ -20,62 +20,51 @@
         app:popupTheme="@style/Theme.Material3.DayNight.NoActionBar"
         android:titleTextColor="@color/white"/>
 
-    <androidx.core.widget.NestedScrollView
+    <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginBottom="58dp">
+        >
 
-        <FrameLayout
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/eventsRV"
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            android:layout_height="match_parent"
+            android:elevation="6dp"
+            android:layout_margin="4dp"/>
 
-            <androidx.cardview.widget.CardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_margin="6dp"
-                android:elevation="12dp"
-                android:padding="4dp"
-                android:background="@color/blue_500">
-
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/eventsRV"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:elevation="6dp"
-                    android:layout_margin="4dp">
-                </androidx.recyclerview.widget.RecyclerView>
+        <ProgressBar
+            android:id="@+id/progressBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:visibility="gone"
+            android:indeterminateTint="@color/blue_800"
+            android:elevation="16dp"/>
 
 
-            </androidx.cardview.widget.CardView>
+        <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+            android:id="@+id/addEventFab"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="16dp"
+            android:text="Add Event"
+            android:icon="@drawable/ic_edit"
+            android:backgroundTint="@color/blue_800"
+            android:textColor="@android:color/white"
+            app:iconPadding="8dp"
+            app:iconTint="@android:color/white"
+            app:elevation="6dp"
+            android:layout_alignParentBottom="true"
+            android:layout_alignParentRight="true"
+            android:layout_marginBottom="35dp"/>
 
-            <ProgressBar
-                android:id="@+id/progressBar"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:visibility="gone"
-                android:indeterminateTint="@color/blue_800"
-                android:elevation="16dp"/>
-            <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
-                android:id="@+id/efab_generate_bill"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="bottom|end"
-                android:layout_margin="16dp"
-                android:text="Generate Bill"
-                android:icon="@drawable/ic_edit"
-                android:backgroundTint="@color/blue_800"
-                android:textColor="@android:color/white"
-                app:iconPadding="8dp"
-                app:iconTint="@android:color/white"
-                app:elevation="6dp" />
+    </RelativeLayout>
 
 
 
-        </FrameLayout>
 
-
-    </androidx.core.widget.NestedScrollView>
 
 
 </LinearLayout>
