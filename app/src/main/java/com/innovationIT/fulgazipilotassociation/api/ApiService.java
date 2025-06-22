@@ -15,6 +15,8 @@ import com.innovationIT.fulgazipilotassociation.member_model.MemberResponse;
 import com.innovationIT.fulgazipilotassociation.register.RegisterResponse;
 import com.innovationIT.fulgazipilotassociation.updateProfile.UpdateProfileResponse;
 
+import java.util.List;
+
 import okhttp3.MultipartBody;
 import okhttp3.RequestBody;
 import okhttp3.ResponseBody;
@@ -157,4 +159,13 @@ public interface ApiService {
                                     @Field("search") String search,
                                     @Field("from") String from,
                                     @Field("to") String to);
+
+    @Multipart
+    @POST("event/store")
+    Call<LogoutResponse> createEvent(
+            @Header("Authorization") String token,
+            @Part("event_name") RequestBody eventName,
+            @Part("description") RequestBody description,
+            @Part List<MultipartBody.Part> images
+    );
 }
