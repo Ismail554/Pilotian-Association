@@ -1,6 +1,7 @@
 package com.innovationIT.fulgazipilotassociation.adapter;
 
 import android.content.Context;
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -10,6 +11,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import com.google.android.material.imageview.ShapeableImageView;
 import com.innovationIT.fulgazipilotassociation.R;
+import com.innovationIT.fulgazipilotassociation.activity.EditMember_List;
 import com.innovationIT.fulgazipilotassociation.member_model.Datum;
 
 import java.util.List;
@@ -50,6 +52,16 @@ public class MemberAdapter extends RecyclerView.Adapter<MemberAdapter.MemberView
         else {
             holder.memberProfileImage.setImageResource(R.drawable.ic_profile);
         }
+
+        holder.itemView.setOnLongClickListener(new View.OnLongClickListener() {
+            @Override
+            public boolean onLongClick(View v) {
+                Intent intent = new Intent(context, EditMember_List.class);
+                intent.putExtra("data",member);
+                context.startActivity(intent);
+                return true;
+            }
+        });
     }
 
     @Override

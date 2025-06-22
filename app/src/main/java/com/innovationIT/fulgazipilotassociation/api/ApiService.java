@@ -4,6 +4,7 @@ package com.innovationIT.fulgazipilotassociation.api;
 import com.innovationIT.fulgazipilotassociation.accounts.AccountResponse;
 import com.innovationIT.fulgazipilotassociation.committee.CommitteeResponse;
 import com.innovationIT.fulgazipilotassociation.member_model.WaitingMemResponse;
+import com.innovationIT.fulgazipilotassociation.notice.NoticeResponse;
 import com.innovationIT.fulgazipilotassociation.showbill.ShowBillResponse;
 import com.innovationIT.fulgazipilotassociation.transaction.TransactionResponse;
 import com.innovationIT.fulgazipilotassociation.events.EventsResponse;
@@ -148,4 +149,12 @@ public interface ApiService {
     @FormUrlEncoded
     @POST("api/member/update_status")
     Call<WaitingMemResponse> updateMemberStatus(@Field("id") int id);
+
+
+    @FormUrlEncoded
+    @POST("notices")
+    Call<NoticeResponse> getNotices(@Header("Authorization") String token,
+                                    @Field("search") String search,
+                                    @Field("from") String from,
+                                    @Field("to") String to);
 }

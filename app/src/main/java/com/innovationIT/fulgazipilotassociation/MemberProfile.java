@@ -15,7 +15,7 @@ import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
-import com.innovationIT.fulgazipilotassociation.activity.EditMember_Profile;
+import com.innovationIT.fulgazipilotassociation.activity.EditMember_List;
 import com.innovationIT.fulgazipilotassociation.api.ApiService;
 import com.innovationIT.fulgazipilotassociation.memberProfile.Datum;
 import com.innovationIT.fulgazipilotassociation.memberProfile.MemberProfileResponse;
@@ -61,21 +61,21 @@ public class MemberProfile extends AppCompatActivity {
         editBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(MemberProfile.this, EditMember_Profile.class);
+                Intent intent = new Intent(MemberProfile.this, EditMember_List.class);
                 startActivity(intent);
             }
         });
 
         // Initialize SharedPreferences
         sharedPreferences = getSharedPreferences("Pilotian 2007 Association", MODE_PRIVATE);
-
         // Initialize SessionManager
         sessionManager = new SessionManager(this);
-
         // Load member profile data
         loadProfile();
 
         //loadProfileFromApi("13|s3f0JVjt0DopC3khoQWIP8wPkTfuK58GWmvGb2JFcb080251");
+
+
     }
 
 //    private void loadProfileFromApi(String s) {

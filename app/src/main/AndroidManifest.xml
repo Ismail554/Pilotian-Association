@@ -47,7 +47,7 @@
             android:name=".activity.AccountActivity"
             android:exported="false" />
         <activity
-            android:name=".activity.EditMember_Profile"
+            android:name=".activity.EditMember_List"
             android:exported="false" />
         <activity
             android:name=".activity.EventActivity"

@@ -5,6 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="vertical"
     tools:context=".activity.NoticeActivity">
 
 
@@ -18,6 +19,11 @@
         android:paddingTop="24dp"
         app:popupTheme="@style/Theme.Material3.DayNight.NoActionBar"
         android:titleTextColor="@color/white"/>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/noticRV"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
 
 
 </LinearLayout>

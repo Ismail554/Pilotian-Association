@@ -1,9 +1,11 @@
 package com.innovationIT.fulgazipilotassociation.activity;
 
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -15,18 +17,21 @@ import com.innovationIT.fulgazipilotassociation.R;
 import com.innovationIT.fulgazipilotassociation.api.ApiService;
 import com.innovationIT.fulgazipilotassociation.member_model.Datum;
 
-public class EditMember_Profile extends AppCompatActivity {
+public class EditMember_List extends AppCompatActivity {
     private ApiService apiService;
     private Datum datum;
-    EditMember_Profile binding;
+    EditMember_List binding;
     public static final String MyPREFERENCES = "MyPrefs";
     private String serviceIdTV, nameTV, fatherTV, motherTV, genderTV,
             presentAddressTV, permanentAddressTV, phoneTV, emergencyPhoneTV,
             emailTV, nidTV, bloodGroupTV, educationTV, companyNameTV, probashiTV,
             companyAddressTV, designationTV, nominiTV, relWithNominiTV, nominiNID,nominiPhoneTV;
+
+    private EditText serviceIdET,nameET,fatherET,motherET,genderET,presentAddressET,permanentAddressET,phoneET,emergencyPhoneET,emailET,nidET,bloodGroupET,educationET,
+            companyNameET,companyAddressET,designationET,probashiET,nomineeNameET,nomineeRelationET,nomineeNidET,nomineePhoneET;
+    private TextView dobTV;
     private String userNameTV;
     private ImageView profileIV;
-    private String dobTV;
     private SharedPreferences sharedPreferences;
 
     @Override
@@ -44,37 +49,52 @@ public class EditMember_Profile extends AppCompatActivity {
         loadProfile();
         initializeEditText();
 
+        Intent intent = getIntent();
+
+        if (intent != null && intent.hasExtra("data")) {
+            Datum member = (Datum) intent.getSerializableExtra("data");
+            serviceIdET.setText(member.getUserId());
+            nameET.setText(member.getName());
+            fatherET.setText(member.getFatherName());
+            motherET.setText(member.getMotherName());
+
+
+        }
+
+
+
+
     }
 
     private void initializeEditText() {
         // Personal Info
-        nameTV = ((EditText) findViewById(R.id.nameET)).getText().toString();
-        fatherTV = ((EditText) findViewById(R.id.fatherET)).getText().toString();
-        motherTV = ((EditText) findViewById(R.id.motherET)).getText().toString();
-        genderTV = ((EditText) findViewById(R.id.genderET)).getText().toString();
-        dobTV = ((android.widget.TextView) findViewById(R.id.dobET)).getText().toString();
-        bloodGroupTV = ((EditText) findViewById(R.id.bloodGroupET)).getText().toString();
-        emailTV = ((EditText) findViewById(R.id.emailET)).getText().toString();
-        phoneTV = ((EditText) findViewById(R.id.phoneET)).getText().toString();
-        emergencyPhoneTV = ((EditText) findViewById(R.id.emergencyPhoneET)).getText().toString();
+        nameET = findViewById(R.id.nameET);
+        fatherET = findViewById(R.id.fatherET);
+        motherET = findViewById(R.id.motherET);
+        genderET = findViewById(R.id.genderET);
+        dobTV = findViewById(R.id.dobTV);
+        bloodGroupET = findViewById(R.id.bloodGroupET);
+        emailET = findViewById(R.id.emailET);
+        phoneET = findViewById(R.id.phoneET);
+        emergencyPhoneET =findViewById(R.id.emergencyPhoneET);
 
         // Address
-        presentAddressTV = ((EditText) findViewById(R.id.presentAddressET)).getText().toString();
-        permanentAddressTV = ((EditText) findViewById(R.id.permanentAddressET)).getText().toString();
+        presentAddressET = findViewById(R.id.presentAddressET);
+        permanentAddressET = findViewById(R.id.permanentAddressET);
 
         // Education and Job
-        educationTV = ((EditText) findViewById(R.id.educationET)).getText().toString();
-        companyNameTV = ((EditText) findViewById(R.id.companyNameET)).getText().toString();
-        companyAddressTV = ((EditText) findViewById(R.id.companyAddressET)).getText().toString();
-        designationTV = ((EditText) findViewById(R.id.designationET)).getText().toString();
-        probashiTV = ((EditText) findViewById(R.id.probashiET)).getText().toString();
+        educationET =findViewById(R.id.educationET);
+        companyNameET = findViewById(R.id.companyNameET);
+        companyAddressET = findViewById(R.id.companyAddressET);
+        designationET = findViewById(R.id.designationET);
+        probashiET = findViewById(R.id.probashiET);
 
         // Nominee Info
-        nominiTV = ((EditText) findViewById(R.id.nomineeNameET)).getText().toString();
+        nomineeNameET = findViewById(R.id.nomineeNameET);
 
 
         // ID Field
-        serviceIdTV = ((EditText) findViewById(R.id.serviceIdET)).getText().toString();
+        serviceIdET = findViewById(R.id.serviceIdET);
     }
 
     private void loadProfile() {
