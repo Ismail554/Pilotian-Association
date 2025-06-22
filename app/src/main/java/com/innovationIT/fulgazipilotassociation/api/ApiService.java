@@ -168,4 +168,9 @@ public interface ApiService {
             @Part("description") RequestBody description,
             @Part List<MultipartBody.Part> images
     );
+
+    @FormUrlEncoded
+    @POST("event/delete")
+    Call<LogoutResponse> deleteEvent(@Header("Authorization") String token,
+                                    @Field("id") int id);
 }
