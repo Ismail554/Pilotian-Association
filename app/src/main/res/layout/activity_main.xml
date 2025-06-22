@@ -13,7 +13,7 @@
     <LinearLayout
         android:id="@+id/topBar"
         android:layout_width="match_parent"
-        android:layout_height="185dp"
+        android:layout_height="200dp"
         android:orientation="vertical"
         android:background="@drawable/cover"
         android:alpha="0.9">
@@ -21,7 +21,7 @@
             <androidx.appcompat.widget.Toolbar
                 android:id="@+id/toolbar"
                 android:layout_width="match_parent"
-                android:layout_height="80dp"
+                android:layout_height="100dp"
                 android:background="@color/toolbar"
                 android:elevation="8dp"
                 app:title=""
@@ -40,6 +40,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:gravity="end"
+                        android:layout_marginTop="22dp"
                         android:orientation="horizontal">
 
                         <com.google.android.material.card.MaterialCardView
@@ -90,7 +91,7 @@
         android:layout_width="100dp"
         android:layout_height="100dp"
         android:layout_centerHorizontal="true"
-        android:layout_marginTop="130dp"
+        android:layout_marginTop="152dp"
         android:src="@drawable/association_logo"
         android:tint="@color/primary"
         android:tintMode="src_over" />

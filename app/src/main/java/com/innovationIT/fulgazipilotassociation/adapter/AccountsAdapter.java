@@ -37,9 +37,9 @@ public class AccountsAdapter extends RecyclerView.Adapter<AccountsAdapter.Accoun
     public void onBindViewHolder(@NonNull AccountsAdapter.AccountsViewHolder holder, int position) {
         Datum accounts = account.get(position);
         holder.accountType_tv.setText(String.valueOf(accounts.getAccountName()));
-        holder.accountNum_tv.setText(String.valueOf(accounts.getPhone()));
-        holder.amount_tv.setText(String.valueOf(accounts.getAmount()));
-        holder.createdAt_tv.setText(String.valueOf(accounts.getCreatedAt()));
+        holder.accountNum_tv.setText("Phone: " +String.valueOf(accounts.getPhone()));
+        holder.amount_tv.setText("Amoount" + String.valueOf(accounts.getAmount()));
+        holder.createdAt_tv.setText("Generated at: "+ String.valueOf(accounts.getCreatedAt()));
     }
 
     @Override

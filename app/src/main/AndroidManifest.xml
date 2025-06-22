@@ -20,6 +20,9 @@
         android:theme="@style/AppTheme"
         tools:targetApi="31">
         <activity
+            android:name=".transaction.NewTransaction"
+            android:exported="false" />
+        <activity
             android:name=".activity.ComplainActivity"
             android:exported="false" />
         <activity
