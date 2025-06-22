@@ -6,6 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
+    android:layout_marginBottom="56dp"
     tools:context=".activity.Waiting_memberList">
 
     <com.google.android.material.appbar.MaterialToolbar
@@ -14,6 +15,7 @@
         android:layout_height="80dp"
         android:background="@color/toolbar"
         android:elevation="4dp"
+        android:paddingTop="24dp"
         app:title="Waiting Members"
         android:theme="@style/ThemeOverlay.MaterialComponents.Dark.ActionBar"
         app:popupTheme="@style/ThemeOverlay.MaterialComponents.Light" />
@@ -31,7 +33,7 @@
         android:layout_margin="8dp"/>
 
     <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rvMemberList"
+        android:id="@+id/waitingMem_rv"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"

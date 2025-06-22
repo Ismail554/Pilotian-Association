@@ -25,14 +25,22 @@
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <ImageView
-                android:id="@+id/memberImage"
-                android:layout_width="60dp"
-                android:layout_height="60dp"
-                android:layout_marginEnd="10dp"
-                android:background="@drawable/circle_background"
-                android:scaleType="centerCrop"
-                android:src="@drawable/ic_man" />
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <ImageView
+                    android:id="@+id/memberImage"
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:layout_marginEnd="10dp"
+                    android:background="@drawable/circle_background"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/ic_man" />
+
+            </LinearLayout>
+
+
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -46,13 +54,14 @@
                     android:layout_height="wrap_content"
                     android:text="Mohammad Ismail Hussain"
                     android:textSize="16sp"
+                    android:textColor="@color/black"
                     android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/phone_tv"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="01521713660"
+                    android:text="Phone: 01521713660"
                     android:textColor="#666"
                     android:textSize="14sp" />
             </LinearLayout>

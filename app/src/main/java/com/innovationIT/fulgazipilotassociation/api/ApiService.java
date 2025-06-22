@@ -3,6 +3,7 @@ package com.innovationIT.fulgazipilotassociation.api;
 
 import com.innovationIT.fulgazipilotassociation.accounts.AccountResponse;
 import com.innovationIT.fulgazipilotassociation.committee.CommitteeResponse;
+import com.innovationIT.fulgazipilotassociation.member_model.WaitingMemResponse;
 import com.innovationIT.fulgazipilotassociation.showbill.ShowBillResponse;
 import com.innovationIT.fulgazipilotassociation.transaction.TransactionResponse;
 import com.innovationIT.fulgazipilotassociation.events.EventsResponse;
@@ -15,6 +16,7 @@ import com.innovationIT.fulgazipilotassociation.updateProfile.UpdateProfileRespo
 
 import okhttp3.MultipartBody;
 import okhttp3.RequestBody;
+import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.http.Field;
 import retrofit2.http.FormUrlEncoded;
@@ -143,4 +145,7 @@ public interface ApiService {
                                         @Field("is_paid") int isPaid,
                                         @Field("search") String search);
 
+    @FormUrlEncoded
+    @POST("api/member/update_status")
+    Call<WaitingMemResponse> updateMemberStatus(@Field("id") int id);
 }

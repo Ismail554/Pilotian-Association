@@ -1,28 +1,29 @@
 package com.innovationIT.fulgazipilotassociation.activity;
 
+import android.animation.LayoutTransition;
+import android.annotation.SuppressLint;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.transition.AutoTransition;
+import android.transition.TransitionManager;
+import android.view.View;
+import android.view.ViewGroup;
 import android.widget.EditText;
-import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.google.android.material.appbar.MaterialToolbar;
 import com.innovationIT.fulgazipilotassociation.R;
 import com.innovationIT.fulgazipilotassociation.RetroficClient;
-import com.innovationIT.fulgazipilotassociation.adapter.MemberAdapter;
+import com.innovationIT.fulgazipilotassociation.adapter.WaitMem_Adapter;
 import com.innovationIT.fulgazipilotassociation.api.ApiService;
-import com.innovationIT.fulgazipilotassociation.classess.member_list;
 import com.innovationIT.fulgazipilotassociation.member_model.Datum;
 import com.innovationIT.fulgazipilotassociation.member_model.MemberResponse;
 
@@ -35,15 +36,14 @@ import retrofit2.Response;
 
 public class Waiting_memberList extends AppCompatActivity {
     private RecyclerView recyclerView;
-    private MemberAdapter adapter;
-    private List<Datum> memberList = new ArrayList<>();
-    TextView mem_name_tv, memberUserID, mem_mobile_tv;
-    ImageView profile_iv;
+    private WaitMem_Adapter adapter;
+    private List<Datum> waitMemberList = new ArrayList<>();
     EditText etSearchMember;
     TextWatcher textWatcher;
     ApiService apiService;
 
 
+    @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -59,12 +59,9 @@ public class Waiting_memberList extends AppCompatActivity {
 
 //        we need a new item card for the design
 
+        etSearchMember = findViewById(R.id.etSearchMember);
 
-//        mem_name_tv = findViewById(R.id.memberName);
-//        memberUserID = findViewById(R.id.memberUserId);
-//        mem_mobile_tv = findViewById(R.id.mem_mobile_tv);
-//        profile_iv = findViewById(R.id.mem_profile_iv);
-//        etSearchMember = findViewById(R.id.etSearchMember);
+
 
 
         etSearchMember.addTextChangedListener(new TextWatcher() {
@@ -90,16 +87,26 @@ public class Waiting_memberList extends AppCompatActivity {
         });
         fetchMembarList("");
     }
+    public void expand(View view){
+        LinearLayout middleLayout = view.findViewById(R.id.middle);
+        LinearLayout full_card = view.findViewById(R.id.fullCard_ll);
+        if (middleLayout != null) {
+            int v = (middleLayout.getVisibility() == View.GONE) ? View.VISIBLE : View.GONE;
+            TransitionManager.beginDelayedTransition((ViewGroup) view, new AutoTransition());
+            middleLayout.getLayoutTransition().enableTransitionType(LayoutTransition.CHANGING);
+            middleLayout.setVisibility(v);
+        }
+    }
     public void fetchMembarList(String search){
 
         apiService = RetroficClient.getRetrofit().create(ApiService.class);
-        apiService.fetchMembers(1,search).enqueue(new Callback<MemberResponse>() {
+        apiService.fetchMembers(0,search).enqueue(new Callback<MemberResponse>() {
             @Override
             public void onResponse(Call<MemberResponse> call, Response<MemberResponse> response) {
                 if(response.code()==200){
                     MemberResponse memberResponse = response.body();
-                    memberList = memberResponse.getData().getData();
-                    Toast.makeText(Waiting_memberList.this, memberResponse.getStatus(), Toast.LENGTH_SHORT).show();
+                    waitMemberList = memberResponse.getData().getData();
+//                    Toast.makeText(Waiting_memberList.this, memberResponse.getStatus(), Toast.LENGTH_SHORT).show();
                     setRecycler();
                 }
                 else {
@@ -115,9 +122,9 @@ public class Waiting_memberList extends AppCompatActivity {
     }
 
     private void setRecycler() {
-        recyclerView = findViewById(R.id.rvMemberList);
+        recyclerView = findViewById(R.id.waitingMem_rv);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        adapter = new MemberAdapter(memberList,Waiting_memberList.this);
+        adapter = new WaitMem_Adapter(waitMemberList,Waiting_memberList.this);
         recyclerView.setAdapter(adapter);
 
     }

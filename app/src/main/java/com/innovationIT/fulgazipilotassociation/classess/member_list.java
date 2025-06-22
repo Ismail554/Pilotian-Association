@@ -47,11 +47,6 @@ public class member_list extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_member_list);
-//        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-//            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-//            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-//            return insets;
-//        });
 
         mem_name_tv = findViewById(R.id.mem_name_tv);
         memberUserID = findViewById(R.id.memberUserId);
@@ -103,7 +98,7 @@ etSearchMember.addTextChangedListener(new TextWatcher() {
     public void fetchMembarList(String search){
 
         apiService = RetroficClient.getRetrofit().create(ApiService.class);
-        apiService.fetchMembers(0,search).enqueue(new Callback<MemberResponse>() {
+        apiService.fetchMembers(1,search).enqueue(new Callback<MemberResponse>() {
             @Override
             public void onResponse(Call<MemberResponse> call, Response<MemberResponse> response) {
                 if(response.code()==200){

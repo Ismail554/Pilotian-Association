@@ -75,8 +75,11 @@ public class TransactionActivity extends AppCompatActivity {
         recyclerView.setAdapter(invoiceAdapter);
     }
     @Override
-    public boolean onSupportNavigateUp() {
-        onBackPressed();
-        return true;
+    public boolean onOptionsItemSelected(android.view.MenuItem item) {
+        if (item.getItemId() == android.R.id.home) {
+            onBackPressed(); // or finish();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
     }
 }
