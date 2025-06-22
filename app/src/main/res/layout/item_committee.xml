@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_margin="8dp"
@@ -9,74 +8,96 @@
     app:cardElevation="4dp"
     app:cardBackgroundColor="@color/cardBackground">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="16dp">
+        android:orientation="horizontal"
+        android:elevation="4dp"
+        android:padding="14dp">
 
         <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/committeProfile"
             android:layout_width="70dp"
             android:layout_height="70dp"
+            android:layout_marginEnd="12dp"
             android:scaleType="centerCrop"
-            android:layout_marginEnd="4dp"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
             app:shapeAppearanceOverlay="@style/CircleImageView"
-            tools:src="@drawable/ic_profile" />
+            android:src="@drawable/ic_profile" />
 
-        <TextView
-            android:id="@+id/committeeName"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="4dp"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.0"
-            app:layout_constraintStart_toEndOf="@+id/committeProfile"
-            app:layout_constraintTop_toTopOf="parent"
-            tools:text="Commitee Name" />
-
-        <TextView
-            android:id="@+id/com_id_tv"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="User ID"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            android:textColor="@color/red_800"
-            android:gravity="end"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/committeeName"
-            app:layout_constraintBottom_toBottomOf="@+id/committeeName"
-            android:layout_marginEnd="12dp" />
-
-        <TextView
-            android:id="@+id/committeFather"
+        <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="4dp"
-            android:layout_marginTop="4dp"
-            android:textSize="14sp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="1.0"
-            app:layout_constraintStart_toEndOf="@+id/committeProfile"
-            app:layout_constraintTop_toBottomOf="@id/committeeName"
-            tools:text="father name" />
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
 
-        <TextView
-            android:id="@+id/committePhone"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:layout_marginStart="4dp"
-            android:textSize="14sp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@+id/committeProfile"
-            app:layout_constraintTop_toBottomOf="@id/committeFather"
-            tools:text="+8801234567890" />
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="3"
+                android:orientation="vertical">
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
+                <TextView
+                    android:id="@+id/committeeName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Committee Name"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/black" />
+
+                <TextView
+                    android:id="@+id/committeFather"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Father's Name"
+                    android:textSize="14sp"
+                    android:textColor="@color/black"
+                    android:layout_marginTop="6dp" />
+
+                <TextView
+                    android:id="@+id/committePhone"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="+8801234567890"
+                    android:textSize="14sp"
+                    android:textColor="@color/black"
+                    android:layout_marginTop="2dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:gravity="top|end"
+                android:layout_marginStart="8dp">
+
+                <TextView
+                    android:id="@+id/com_id_tv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:layout_marginEnd="6dp"
+                    android:text="User ID"
+                    android:textColor="@color/red_800"
+                    android:textSize="14sp" />
+
+                <Space
+                    android:layout_width="1dp"
+                    android:layout_height="4dp" />
+
+                <Button
+                    android:id="@+id/btnEdit"
+                    android:layout_width="80dp"
+                    android:layout_height="48dp"
+                    android:backgroundTint="@color/colorRed"
+                    android:hint="Edit"
+                    android:padding="4dp"
+                    android:textColor="@color/white"
+                    app:srcCompat="@drawable/ic_edit"
+                    app:tint="@color/black" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
 
 </com.google.android.material.card.MaterialCardView>

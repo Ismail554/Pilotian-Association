@@ -1,9 +1,11 @@
 package com.innovationIT.fulgazipilotassociation.adapter;
 
 import android.content.Context;
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -12,9 +14,8 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.innovationIT.fulgazipilotassociation.R;
-import com.innovationIT.fulgazipilotassociation.committee.Datum;
-import com.innovationIT.fulgazipilotassociation.committee.Image;
-import com.innovationIT.fulgazipilotassociation.model.Committee;
+import com.innovationIT.fulgazipilotassociation.committee.UpdateCommittee;
+import com.innovationIT.fulgazipilotassociation.model.committee.Datum;
 
 import java.util.List;
 
@@ -43,7 +44,7 @@ public class CommitteeAdapter extends RecyclerView.Adapter<CommitteeAdapter.Comm
         CommitteeViewHolder.committeName.setText(committee.getName());
         CommitteeViewHolder.committeeFather.setText(committee.getDesignation());
         CommitteeViewHolder.committeePhone.setText(committee.getPhone());
-        CommitteeViewHolder.committeeId.setText(committee.getId());
+        CommitteeViewHolder.committeeId.setText(committee.getId().toString());
 
         if (committee.getImage() != null) {
             Glide.with(context)
@@ -54,6 +55,16 @@ public class CommitteeAdapter extends RecyclerView.Adapter<CommitteeAdapter.Comm
         } else {
             CommitteeViewHolder.ivProfile.setImageResource(R.drawable.ic_profile);
         }
+
+        CommitteeViewHolder.btnEdit.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(context, UpdateCommittee.class);
+                intent.putExtra("committee",committee);
+                context.startActivity(intent);
+
+            }
+        });
     }
 
 
@@ -65,6 +76,7 @@ public class CommitteeAdapter extends RecyclerView.Adapter<CommitteeAdapter.Comm
     public static class CommitteeViewHolder extends RecyclerView.ViewHolder {
         private static ImageView ivProfile;
         private static TextView committeName, committeeFather, committeePhone, committeeId;
+        private static Button btnEdit;
         public CommitteeViewHolder(@NonNull View itemView) {
             super(itemView);
 
@@ -73,6 +85,7 @@ public class CommitteeAdapter extends RecyclerView.Adapter<CommitteeAdapter.Comm
             committeName = itemView.findViewById(R.id.committeeName);
             committeePhone = itemView.findViewById(R.id.committePhone);
             committeeId = itemView.findViewById(R.id.com_id_tv);
+            btnEdit = itemView.findViewById(R.id.btnEdit);
         }
     }
 }

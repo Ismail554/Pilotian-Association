@@ -1,9 +1,11 @@
-package com.innovationIT.fulgazipilotassociation.committee;
+package com.innovationIT.fulgazipilotassociation.model.committee;
 
 import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
 
-public class Datum {
+import java.io.Serializable;
+
+public class Datum implements Serializable {
     @SerializedName("id")
     @Expose
     private Integer id;

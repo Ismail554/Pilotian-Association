@@ -1,15 +1,15 @@
-package com.innovationIT.fulgazipilotassociation.committee;
+package com.innovationIT.fulgazipilotassociation.model.committee;
 
 import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
 
-public class CommitteeResponse {
+public class UpdateCommitteeResponse {
     @SerializedName("status")
     @Expose
     private String status;
-    @SerializedName("data")
+    @SerializedName("message")
     @Expose
-    private Data data;
+    private String message;
 
     public String getStatus() {
         return status;
@@ -19,11 +19,11 @@ public class CommitteeResponse {
         this.status = status;
     }
 
-    public Data getData() {
-        return data;
+    public String getMessage() {
+        return message;
     }
 
-    public void setData(Data data) {
-        this.data = data;
+    public void setMessage(String message) {
+        this.message = message;
     }
 }

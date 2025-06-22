@@ -2,8 +2,9 @@ package com.innovationIT.fulgazipilotassociation.api;
 
 
 import com.innovationIT.fulgazipilotassociation.accounts.AccountResponse;
-import com.innovationIT.fulgazipilotassociation.committee.CommitteeResponse;
+import com.innovationIT.fulgazipilotassociation.model.committee.CommitteeResponse;
 import com.innovationIT.fulgazipilotassociation.member_model.WaitingMemResponse;
+import com.innovationIT.fulgazipilotassociation.model.committee.UpdateCommitteeResponse;
 import com.innovationIT.fulgazipilotassociation.notice.NoticeResponse;
 import com.innovationIT.fulgazipilotassociation.showbill.ShowBillResponse;
 import com.innovationIT.fulgazipilotassociation.transaction.TransactionResponse;
@@ -17,7 +18,6 @@ import com.innovationIT.fulgazipilotassociation.updateProfile.UpdateProfileRespo
 
 import okhttp3.MultipartBody;
 import okhttp3.RequestBody;
-import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.http.Field;
 import retrofit2.http.FormUrlEncoded;
@@ -147,7 +147,7 @@ public interface ApiService {
                                         @Field("search") String search);
 
     @FormUrlEncoded
-    @POST("api/member/update_status")
+    @POST("member/update_status")
     Call<WaitingMemResponse> updateMemberStatus(@Field("id") int id);
 
 
@@ -157,4 +157,22 @@ public interface ApiService {
                                     @Field("search") String search,
                                     @Field("from") String from,
                                     @Field("to") String to);
+
+    @FormUrlEncoded
+    @Multipart
+    @POST("committee/update")
+    Call<UpdateCommitteeResponse> updateCommittee(
+            @Part("id") RequestBody id,
+            @Part("name") MultipartBody.Part name,
+            @Part("father_name") RequestBody father_name,
+            @Part("mother_name") RequestBody mother_name,
+            @Part("gender") RequestBody gender,
+            @Part("dob") RequestBody dob,
+            @Part("blood_group") RequestBody blood_group,
+            @Part("email") RequestBody email,
+            @Part("present_address") RequestBody present_address,
+            @Part("permanent_address") RequestBody permanent_address,
+            @Part("designation") RequestBody designation,
+            @Part("education") RequestBody education,
+            RequestBody requestBody, @Part MultipartBody.Part image);
 }

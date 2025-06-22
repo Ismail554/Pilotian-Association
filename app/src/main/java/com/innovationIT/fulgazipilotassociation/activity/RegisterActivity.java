@@ -69,8 +69,6 @@ public class RegisterActivity extends AppCompatActivity {
     private TextInputEditText etEducation;
     private AutoCompleteTextView spinnerBloodGroup; // Correctly declared as AutoCompleteTextView
     private AutoCompleteTextView etIsExpatriate; // Correctly declared as AutoCompleteTextView
-    private TextInputEditText etMaritalStatus;
-    private TextInputEditText etNationality;
 
     // Company/Business Information
     private TextInputEditText etBusinessName;
@@ -287,8 +285,6 @@ public class RegisterActivity extends AppCompatActivity {
         resetError(etNomineeNID);
         resetError(etNomineePhone);
         resetError(etEmail);
-        resetError(etMaritalStatus);
-        resetError(etNationality);
         resetError(etEducation);
         resetError(spinnerBloodGroup); // Using the AutoCompleteTextView overload
         resetError(etIsExpatriate); // Using the AutoCompleteTextView overload

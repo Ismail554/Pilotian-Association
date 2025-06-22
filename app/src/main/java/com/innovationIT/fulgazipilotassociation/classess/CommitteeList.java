@@ -9,9 +9,6 @@ import android.widget.Toast;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -19,8 +16,8 @@ import com.innovationIT.fulgazipilotassociation.R;
 import com.innovationIT.fulgazipilotassociation.RetroficClient;
 import com.innovationIT.fulgazipilotassociation.adapter.CommitteeAdapter;
 import com.innovationIT.fulgazipilotassociation.api.ApiService;
-import com.innovationIT.fulgazipilotassociation.committee.CommitteeResponse;
-import com.innovationIT.fulgazipilotassociation.committee.Datum;
+import com.innovationIT.fulgazipilotassociation.model.committee.CommitteeResponse;
+import com.innovationIT.fulgazipilotassociation.model.committee.Datum;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -64,9 +61,16 @@ public class CommitteeList extends AppCompatActivity {
             @Override
             public void onResponse(Call<CommitteeResponse> call, Response<CommitteeResponse> response) {
                 if(response.isSuccessful()){
-                    CommitteeResponse committeeResponse = response.body();
-                    committeeList = committeeResponse.getData().getData();
-                    setRecycler();
+
+                    if(response.code()==200){
+                        CommitteeResponse committeeResponse = response.body();
+                        committeeList = committeeResponse.getData().getData();
+                        setRecycler();
+                        Toast.makeText(CommitteeList.this, "success", Toast.LENGTH_SHORT).show();
+                    } else if (response.code()==204) {
+                        Toast.makeText(CommitteeList.this, "No Content", Toast.LENGTH_SHORT).show();
+                        
+                    }
                 }
                 else{
                     Toast.makeText(CommitteeList.this, "Failed to load the data.", Toast.LENGTH_SHORT).show();
