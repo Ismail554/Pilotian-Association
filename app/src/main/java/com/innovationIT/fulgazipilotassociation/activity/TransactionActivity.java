@@ -1,14 +1,15 @@
 package com.innovationIT.fulgazipilotassociation.activity;
 
 import android.os.Bundle;
+
+import android.view.MenuItem;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
+
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -74,10 +75,9 @@ public class TransactionActivity extends AppCompatActivity {
         invoiceAdapter = new TransactionAdapter(TransactionActivity.this,invoiceList);
         recyclerView.setAdapter(invoiceAdapter);
     }
-    @Override
-    public boolean onOptionsItemSelected(android.view.MenuItem item) {
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         if (item.getItemId() == android.R.id.home) {
-            onBackPressed(); // or finish();
+            finish();
             return true;
         }
         return super.onOptionsItemSelected(item);

@@ -16,6 +16,8 @@ import com.innovationIT.fulgazipilotassociation.member_model.MemberResponse;
 import com.innovationIT.fulgazipilotassociation.register.RegisterResponse;
 import com.innovationIT.fulgazipilotassociation.updateProfile.UpdateProfileResponse;
 
+import java.util.List;
+
 import okhttp3.MultipartBody;
 import okhttp3.RequestBody;
 import retrofit2.Call;
@@ -113,10 +115,10 @@ public interface ApiService {
             @Part("is_expatic") RequestBody is_expatic,
             @Part MultipartBody.Part image);
 
-    @GET("logout")
-    Call<LogoutResponse> logout(
-        @Header("Authorization") String token,
-        @Query("device_token") String deviceToken);
+//    @GET("logout")
+//    Call<LogoutResponse> logout(
+//        @Header("Authorization") String token,
+//        @Query("device_token") String deviceToken);
 
 
     @POST("accounts")
@@ -175,4 +177,28 @@ public interface ApiService {
             @Part("designation") RequestBody designation,
             @Part("education") RequestBody education,
             RequestBody requestBody, @Part MultipartBody.Part image);
+
+    @Multipart
+    @POST("event/store")
+    Call<LogoutResponse> createEvent(
+            @Header("Authorization") String token,
+            @Part("event_name") RequestBody eventName,
+            @Part("description") RequestBody description,
+            @Part List<MultipartBody.Part> images
+    );
+
+    @Multipart
+    @POST("event/update")
+    Call<LogoutResponse> editEvent(
+            @Header("Authorization") String token,
+            @Part("id") RequestBody id,
+            @Part("event_name") RequestBody eventName,
+            @Part("description") RequestBody description,
+            @Part List<MultipartBody.Part> images
+    );
+
+    @FormUrlEncoded
+    @POST("event/delete")
+    Call<LogoutResponse> deleteEvent(@Header("Authorization") String token,
+                                     @Field("id") int id);
 }

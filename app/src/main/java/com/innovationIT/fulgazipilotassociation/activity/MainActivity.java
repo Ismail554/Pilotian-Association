@@ -95,37 +95,29 @@ public class MainActivity extends AppCompatActivity {
         });
 
         eventCard.setOnClickListener(v -> {
-
             Intent intent = new Intent(MainActivity.this, EventActivity.class);
             startActivity(intent);
-            finish();
-
-
         });
 
         invoiceCard.setOnClickListener(v -> {
            Intent intent = new Intent(MainActivity.this, TransactionActivity.class);
            startActivity(intent);
-           finish();
             Toast.makeText(this, "Your invoices here ", Toast.LENGTH_SHORT).show();
         });
 
         waitingList.setOnClickListener(v -> {
            Intent intent = new Intent(MainActivity.this, Waiting_memberList.class);
            startActivity(intent);
-           finish();
             Toast.makeText(this, "Waiting members ", Toast.LENGTH_SHORT).show();
         });
         complainCard.setOnClickListener(v -> {
            Intent intent = new Intent(MainActivity.this, ComplainActivity.class);
            startActivity(intent);
-           finish();
             Toast.makeText(this, "Make your complain.", Toast.LENGTH_SHORT).show();
         });
         noticeCard.setOnClickListener(v -> {
            Intent intent = new Intent(MainActivity.this, NoticeActivity.class);
            startActivity(intent);
-           finish();
             Toast.makeText(this, "Notices", Toast.LENGTH_SHORT).show();
         });
 
