@@ -91,7 +91,7 @@ public class NoticeAdapter extends RecyclerView.Adapter<NoticeAdapter.NoticeView
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(context, EditNoticeActivity.class);
-                intent.putExtra("event",notice);
+                intent.putExtra("notice",notice);
                 context.startActivity(intent);
             }
         });

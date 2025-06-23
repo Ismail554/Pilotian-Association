@@ -212,6 +212,16 @@ public interface ApiService {
             @Part List<MultipartBody.Part> images
     );
 
+    @Multipart
+    @POST("notice/update")
+    Call<LogoutResponse> editNotice(
+            @Header("Authorization") String token,
+            @Part("id") RequestBody id,
+            @Part("title") RequestBody title,
+            @Part("description") RequestBody description,
+            @Part List<MultipartBody.Part> images
+    );
+
     @FormUrlEncoded
     @POST("notice/delete")
     Call<LogoutResponse> deleteNotice(@Header("Authorization") String token,
