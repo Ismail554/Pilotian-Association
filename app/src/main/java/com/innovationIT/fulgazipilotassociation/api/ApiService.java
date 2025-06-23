@@ -211,4 +211,9 @@ public interface ApiService {
             @Part("description") RequestBody description,
             @Part List<MultipartBody.Part> images
     );
+
+    @FormUrlEncoded
+    @POST("notice/delete")
+    Call<LogoutResponse> deleteNotice(@Header("Authorization") String token,
+                                     @Field("id") int id);
 }
