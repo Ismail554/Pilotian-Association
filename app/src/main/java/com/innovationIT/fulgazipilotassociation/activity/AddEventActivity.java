@@ -12,11 +12,13 @@ import android.provider.MediaStore;
 import android.view.MenuItem;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
@@ -46,23 +48,20 @@ public class AddEventActivity extends AppCompatActivity {
     private static final int STORAGE_PERMISSION_CODE = 101;
 
     private EditText etEventName, etDescription;
+    private ImageView event_iv;
     private Button btnSelectImages, btnSubmit;
     private List<Uri> selectedImageUris = new ArrayList<>();
     private SessionManager sessionManager;
+    private Toolbar toolbar;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_add_event);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
 
         // Setup toolbar
-        androidx.appcompat.widget.Toolbar toolbar = findViewById(R.id.toolbar);
+        toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
@@ -73,10 +72,12 @@ public class AddEventActivity extends AppCompatActivity {
         etDescription = findViewById(R.id.etDescription);
         btnSelectImages = findViewById(R.id.btnSelectImages);
         btnSubmit = findViewById(R.id.btnSubmit);
+        event_iv = findViewById(R.id.event_iv);
 
         btnSelectImages.setOnClickListener(v -> checkPermissionAndSelectImages());
         btnSubmit.setOnClickListener(v -> submitEvent());
     }
+
 
     private void checkPermissionAndSelectImages() {
         // For Android 10 (API 29) and above, we don't need READ_EXTERNAL_STORAGE for gallery access
@@ -152,6 +153,10 @@ public class AddEventActivity extends AppCompatActivity {
             } else if (data.getData() != null) {
                 // Single image selected
                 selectedImageUris.add(data.getData());
+            }
+            // Show first selected image in the ImageView
+            if (!selectedImageUris.isEmpty()) {
+                event_iv.setImageURI(selectedImageUris.get(0));
             }
             Toast.makeText(this, "Selected " + selectedImageUris.size() + " images", Toast.LENGTH_SHORT).show();
         }
