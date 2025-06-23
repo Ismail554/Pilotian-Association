@@ -6,6 +6,7 @@ import com.innovationIT.fulgazipilotassociation.accounts.AccountResponse;
 import com.innovationIT.fulgazipilotassociation.model.committee.CommitteeResponse;
 import com.innovationIT.fulgazipilotassociation.member_model.WaitingMemResponse;
 import com.innovationIT.fulgazipilotassociation.model.committee.UpdateCommitteeResponse;
+import com.innovationIT.fulgazipilotassociation.model.committeeprofile.CommitteeProfileResponse;
 import com.innovationIT.fulgazipilotassociation.notice.NoticeResponse;
 import com.innovationIT.fulgazipilotassociation.payment_method.PaymentMethodResponse;
 import com.innovationIT.fulgazipilotassociation.showbill.ShowBillResponse;
@@ -257,5 +258,9 @@ public interface ApiService {
     @POST("committee/delete")
     Call<LogoutResponse> deleteCommittee(@Header("Authorization") String token,
                                         @Field("id") int id);
+    
+    @GET("committee/profile")
+    Call<CommitteeProfileResponse> getCommitteeProfile();
+
 
 }

@@ -40,10 +40,7 @@ import retrofit2.Response;
 
 public class ProfileFragment extends Fragment {
     private ImageView ivProfile;
-    private TextView tvName;
-    private TextView tvEmail;
-    private TextView tvBalance;
-    private TextView tvDue;
+    private TextView tvName, tvEmail, tvBalance, tvDue;
     private Button btnEditProfile;
     private Button btnPaymentHistory;
     private Button btnSettings;
@@ -211,22 +208,42 @@ public class ProfileFragment extends Fragment {
         });
     }
 
+    String token = sessionManager.getToken();
     private void performLogout() {
-        // Clear session
-        sessionManager.clearSession();
-        
-        // Clear user preferences
-        requireActivity()
-                .getSharedPreferences("UserPrefs", 0)
-                .edit()
-                .clear()
-                .apply();
+        apiService =RetroficClient.getRetrofit().create(ApiService.class);
+        Call<LogoutResponse> call = apiService.logout(token);
+        call.enqueue(new Callback<LogoutResponse>() {
+            @Override
+            public void onResponse(Call<LogoutResponse> call, Response<LogoutResponse> response) {
+                if(response.isSuccessful()){
+                    sessionManager.clearSession();
+                    requireActivity().getSharedPreferences("UserPrefs", 0).edit().clear().apply();
+                    Intent intent = new Intent(getActivity(), LoginActivity.class);
+                    startActivity(intent);
+                    requireActivity().finish();
+                }
+            }
 
-        // Navigate to login screen
-        Intent intent = new Intent(getActivity(), LoginActivity.class);
-        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        startActivity(intent);
-        requireActivity().finish();
+            @Override
+            public void onFailure(Call<LogoutResponse> call, Throwable t) {
+
+            }
+        });
+
+
+        // Clear session
+//        sessionManager.clearSession();
+//        // Clear user preferences
+//        requireActivity()
+//                .getSharedPreferences("UserPrefs", 0)
+//                .edit()
+//                .clear()
+//                .apply();
+//        // Navigate to login screen
+//        Intent intent = new Intent(getActivity(), LoginActivity.class);
+//        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+//        startActivity(intent);
+//        requireActivity().finish();
     }
 
     private void saveProfilePicture(Bitmap bitmap) {

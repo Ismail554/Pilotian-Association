@@ -26,7 +26,7 @@
         android:layout_height="240dp"
         android:background="@drawable/top_bg"/>
     <TextView
-        android:id="@+id/nameTV"
+        android:id="@+id/userName_tv"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="User Name"
@@ -40,7 +40,7 @@
         android:id="@+id/designation_tv"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_below="@+id/nameTV"
+        android:layout_below="@+id/userName_tv"
         android:text="Designation"
         android:layout_marginBottom="6dp"
         android:textSize="18sp"
@@ -92,7 +92,7 @@
                     android:text="Name" />
 
                 <TextView
-                    android:id="@+id/nameTV"
+                    android:id="@+id/name_tv"
                     style="@style/ProfileValue"
                     tools:ignore="DuplicateIds" />
 
@@ -104,7 +104,7 @@
                     android:text="Father Name" />
 
                 <TextView
-                    android:id="@+id/fatherTV"
+                    android:id="@+id/father_tv"
                     style="@style/ProfileValue" />
 
                 <View style="@style/ProfileDivider" />
@@ -115,7 +115,7 @@
                     android:text="Mother Name" />
 
                 <TextView
-                    android:id="@+id/motherTV"
+                    android:id="@+id/mother_tv"
                     style="@style/ProfileValue" />
 
                 <View style="@style/ProfileDivider" />
@@ -126,7 +126,7 @@
                     android:text="Date of Birth" />
 
                 <TextView
-                    android:id="@+id/dobTV"
+                    android:id="@+id/dateOfBirth_tv"
                     style="@style/ProfileValue" />
 
                 <View style="@style/ProfileDivider" />
@@ -137,7 +137,7 @@
                     android:text="Gender" />
 
                 <TextView
-                    android:id="@+id/genderTV"
+                    android:id="@+id/gender_tv"
                     style="@style/ProfileValue" />
 
                 <View style="@style/ProfileDivider" />
@@ -148,7 +148,7 @@
                     android:text="Present Address" />
 
                 <TextView
-                    android:id="@+id/presentAddressTV"
+                    android:id="@+id/presentAddress_tv"
                     style="@style/ProfileValue" />
 
                 <View style="@style/ProfileDivider" />
@@ -159,7 +159,7 @@
                     android:text="Permanent Address" />
 
                 <TextView
-                    android:id="@+id/permanentAddressTV"
+                    android:id="@+id/permanentAddress_tv"
                     style="@style/ProfileValue" />
 
                 <View style="@style/ProfileDivider" />
@@ -170,7 +170,7 @@
                     android:text="Phone" />
 
                 <TextView
-                    android:id="@+id/phoneTV"
+                    android:id="@+id/phone_tv"
                     style="@style/ProfileValue" />
 
                 <View style="@style/ProfileDivider" />
@@ -183,7 +183,7 @@
                     android:text="Email" />
 
                 <TextView
-                    android:id="@+id/emailTV"
+                    android:id="@+id/email_tv"
                     style="@style/ProfileValue" />
 
                 <View style="@style/ProfileDivider" />
@@ -194,7 +194,7 @@
                     android:text="NID or Birth Certificate ID" />
 
                 <TextView
-                    android:id="@+id/nidTV"
+                    android:id="@+id/nid_tv"
                     style="@style/ProfileValue" />
 
                 <View style="@style/ProfileDivider" />
@@ -205,7 +205,7 @@
                     android:text="Blood Group" />
 
                 <TextView
-                    android:id="@+id/bloodGroupTV"
+                    android:id="@+id/bloodGroup_tv"
                     style="@style/ProfileValue" />
 
                 <View style="@style/ProfileDivider" />
@@ -216,7 +216,7 @@
                     android:text="Educational Qualification" />
 
                 <TextView
-                    android:id="@+id/educationTV"
+                    android:id="@+id/education_tv"
                     style="@style/ProfileValue" />
 
                 <View style="@style/ProfileDivider" />
