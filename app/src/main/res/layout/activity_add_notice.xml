@@ -9,7 +9,18 @@
     tools:context=".activity.AddNoticeActivity">
 
 
-    <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="90dp"
+        android:background="@color/toolbar"
+        android:paddingTop="28dp"
+        android:title="Create a Notice"
+        android:titleTextColor="@android:color/white"
+        android:elevation="4dp"
+        app:popupTheme="@style/Theme.Material3.DayNight.NoActionBar" />
+
+    <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:padding="16dp">
@@ -17,37 +28,80 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:paddingBottom="32dp"
+            android:gravity="center_horizontal">
 
-            <EditText
-                android:id="@+id/etTitle"
+            <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Title"
-                android:inputType="textCapWords" />
+                android:layout_marginBottom="12dp"
+                android:hint="Notice Title"
+                app:boxStrokeColor="@color/primary"
+                app:boxBackgroundMode="outline">
 
-            <EditText
-                android:id="@+id/etDescription"
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textCapWords" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
-                android:layout_height="150dp"
-                android:layout_marginTop="16dp"
-                android:gravity="top"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
                 android:hint="Description"
-                android:inputType="textMultiLine" />
+                app:boxStrokeColor="@color/primary"
+                app:boxBackgroundMode="outline">
 
-            <Button
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etDescription"
+                    android:layout_width="match_parent"
+                    android:layout_height="150dp"
+                    android:inputType="textMultiLine"
+                    android:gravity="top|start" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <ImageView
+                android:id="@+id/ev_image"
+                android:layout_width="100dp"
+                android:layout_height="100dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/circle_border"
+                android:contentDescription="Event Image"
+                android:scaleType="centerCrop"
+                android:src="@drawable/gallery_vec" />
+
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSelectImages"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="Select Images" />
+                android:backgroundTint="@color/primary_dark"
+                android:text="Select Images"
+                app:icon="@drawable/ic_select"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="8dp"
+                android:layout_marginStart="6dp"
+                app:iconSize="26dp"
+                android:layout_marginEnd="6dp"
+                app:cornerRadius="12dp"
+                app:iconGravity="textEnd"
+                android:layout_marginBottom="16dp" />
 
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSubmit"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="Submit Event" />
+                android:text="Submit Notice"
+                android:textSize="18sp"
+                app:iconGravity="textEnd"
+                app:icon="@drawable/ic_submit"
+                app:iconSize="40dp"
+                android:backgroundTint="#03CD0B"
+                android:paddingVertical="18dp"
+                app:cornerRadius="12dp" />
         </LinearLayout>
     </ScrollView>
 

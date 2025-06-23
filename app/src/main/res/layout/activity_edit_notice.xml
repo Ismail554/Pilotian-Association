@@ -8,9 +8,18 @@
     android:orientation="vertical"
     tools:context=".activity.EditNoticeActivity">
 
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="90dp"
+        android:background="@color/toolbar"
+        android:paddingTop="28dp"
+        android:title="Edit an Notice"
+        android:titleTextColor="@android:color/white"
+        android:elevation="4dp"
+        app:popupTheme="@style/Theme.Material3.DayNight.NoActionBar" />
 
-
-    <ScrollView
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:padding="16dp">
@@ -26,7 +35,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
-                android:hint="Title"
+                android:hint="Notice Title"
                 app:boxStrokeColor="@color/primary"
                 app:boxBackgroundMode="outline">
 
@@ -68,8 +77,16 @@
                 android:id="@+id/btnSelectImages"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:backgroundTint="@color/primary_dark"
                 android:text="Select Images"
+                app:icon="@drawable/ic_select"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="8dp"
+                android:layout_marginStart="6dp"
+                app:iconSize="26dp"
+                android:layout_marginEnd="6dp"
                 app:cornerRadius="12dp"
+                app:iconGravity="textEnd"
                 android:layout_marginBottom="16dp" />
 
             <com.google.android.material.button.MaterialButton
@@ -77,9 +94,14 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Submit Edit"
-                android:paddingVertical="12dp"
+                android:textSize="18sp"
+                app:iconGravity="textEnd"
+                app:icon="@drawable/ic_submit"
+                app:iconSize="40dp"
+                android:backgroundTint="#03CD0B"
+                android:paddingVertical="18dp"
                 app:cornerRadius="12dp" />
         </LinearLayout>
-    </ScrollView>
+    </androidx.core.widget.NestedScrollView>
 
 </LinearLayout>

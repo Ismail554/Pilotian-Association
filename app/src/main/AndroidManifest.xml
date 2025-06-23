@@ -24,6 +24,9 @@
             android:name=".activity.AddTransactionActivity"
             android:exported="false" />
         <activity
+            android:name=".activity.CommitteeProfileActivity"
+            android:exported="false" />
+        <activity
             android:name=".activity.EditNoticeActivity"
             android:exported="false" />
         <activity

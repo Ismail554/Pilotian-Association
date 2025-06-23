@@ -247,6 +247,8 @@ public class TransactionActivity extends AppCompatActivity {
         invoiceAdapter = new TransactionAdapter(TransactionActivity.this,invoiceList);
         recyclerView.setAdapter(invoiceAdapter);
     }
+
+
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         if (item.getItemId() == android.R.id.home) {
             finish();

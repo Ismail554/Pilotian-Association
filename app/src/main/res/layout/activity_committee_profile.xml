@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#c3cbee"
+    android:layout_marginBottom="56dp"
+    tools:context=".activity.CommitteeProfileActivity">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="90dp"
+        android:background="@android:color/transparent"
+        android:paddingTop="28dp"
+        android:title="Committee Profile"
+        android:titleTextColor="@color/green"
+        android:elevation="4dp"
+        app:popupTheme="@style/Theme.Material3.DayNight.NoActionBar" />
+    <ImageView
+        android:id="@+id/top_bg"
+        android:layout_width="match_parent"
+        android:layout_height="240dp"
+        android:background="@drawable/top_bg"/>
+    <TextView
+        android:id="@+id/nameTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="User Name"
+        android:fontFamily="@font/extrabolditalic"
+        android:textSize="26sp"
+        android:textColor="@color/white"
+        android:textStyle="bold"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="90dp"/>
+    <TextView
+        android:id="@+id/designation_tv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/nameTV"
+        android:text="Designation"
+        android:layout_marginBottom="6dp"
+        android:textSize="18sp"
+        android:textStyle="italic"
+        android:layout_centerHorizontal="true" />
+  <de.hdodenhof.circleimageview.CircleImageView
+      android:id="@+id/profile_iv"
+      android:layout_width="150dp"
+      android:layout_height="150dp"
+      android:src="@drawable/ic_mann"
+      android:layout_centerHorizontal="true"
+      android:layout_below="@+id/designation_tv"/>
+    <androidx.cardview.widget.CardView
+        android:id="@+id/infoCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/profile_iv"
+        android:layout_marginTop="32dp"
+        android:backgroundTint="@color/cardBackground"
+        android:layout_margin="6dp"
+        android:elevation="4dp"
+        android:padding="4dp">
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="10dp">
+
+
+                <!-- Service ID -->
+                <TextView
+                    style="@style/ProfileLabel"
+                    android:text="Service ID" />
+
+                <TextView
+                    android:id="@+id/id_tv"
+                    style="@style/ProfileValue" />
+
+                <View style="@style/ProfileDivider" />
+
+                <!-- Name -->
+                <TextView
+                    style="@style/ProfileLabel"
+                    android:text="Name" />
+
+                <TextView
+                    android:id="@+id/nameTV"
+                    style="@style/ProfileValue"
+                    tools:ignore="DuplicateIds" />
+
+                <View style="@style/ProfileDivider" />
+
+                <!-- Father Name -->
+                <TextView
+                    style="@style/ProfileLabel"
+                    android:text="Father Name" />
+
+                <TextView
+                    android:id="@+id/fatherTV"
+                    style="@style/ProfileValue" />
+
+                <View style="@style/ProfileDivider" />
+
+                <!-- Mother Name -->
+                <TextView
+                    style="@style/ProfileLabel"
+                    android:text="Mother Name" />
+
+                <TextView
+                    android:id="@+id/motherTV"
+                    style="@style/ProfileValue" />
+
+                <View style="@style/ProfileDivider" />
+
+                <!-- Date of Birth -->
+                <TextView
+                    style="@style/ProfileLabel"
+                    android:text="Date of Birth" />
+
+                <TextView
+                    android:id="@+id/dobTV"
+                    style="@style/ProfileValue" />
+
+                <View style="@style/ProfileDivider" />
+
+                <!-- Gender -->
+                <TextView
+                    style="@style/ProfileLabel"
+                    android:text="Gender" />
+
+                <TextView
+                    android:id="@+id/genderTV"
+                    style="@style/ProfileValue" />
+
+                <View style="@style/ProfileDivider" />
+
+                <!-- Present Address -->
+                <TextView
+                    style="@style/ProfileLabel"
+                    android:text="Present Address" />
+
+                <TextView
+                    android:id="@+id/presentAddressTV"
+                    style="@style/ProfileValue" />
+
+                <View style="@style/ProfileDivider" />
+
+                <!-- Permanent Address -->
+                <TextView
+                    style="@style/ProfileLabel"
+                    android:text="Permanent Address" />
+
+                <TextView
+                    android:id="@+id/permanentAddressTV"
+                    style="@style/ProfileValue" />
+
+                <View style="@style/ProfileDivider" />
+
+                <!-- Phone -->
+                <TextView
+                    style="@style/ProfileLabel"
+                    android:text="Phone" />
+
+                <TextView
+                    android:id="@+id/phoneTV"
+                    style="@style/ProfileValue" />
+
+                <View style="@style/ProfileDivider" />
+
+
+
+                <!-- Email -->
+                <TextView
+                    style="@style/ProfileLabel"
+                    android:text="Email" />
+
+                <TextView
+                    android:id="@+id/emailTV"
+                    style="@style/ProfileValue" />
+
+                <View style="@style/ProfileDivider" />
+
+                <!-- NID or Birth Certificate ID -->
+                <TextView
+                    style="@style/ProfileLabel"
+                    android:text="NID or Birth Certificate ID" />
+
+                <TextView
+                    android:id="@+id/nidTV"
+                    style="@style/ProfileValue" />
+
+                <View style="@style/ProfileDivider" />
+
+                <!-- Blood Group -->
+                <TextView
+                    style="@style/ProfileLabel"
+                    android:text="Blood Group" />
+
+                <TextView
+                    android:id="@+id/bloodGroupTV"
+                    style="@style/ProfileValue" />
+
+                <View style="@style/ProfileDivider" />
+
+                <!-- Educational Qualification -->
+                <TextView
+                    style="@style/ProfileLabel"
+                    android:text="Educational Qualification" />
+
+                <TextView
+                    android:id="@+id/educationTV"
+                    style="@style/ProfileValue" />
+
+                <View style="@style/ProfileDivider" />
+
+
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+    </androidx.cardview.widget.CardView>
+
+
+
+</RelativeLayout>
