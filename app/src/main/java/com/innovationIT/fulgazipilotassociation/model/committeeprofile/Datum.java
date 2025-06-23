@@ -153,7 +153,7 @@ public class Datum {
         this.phone = phone;
     }
 
-    public CharSequence getEmail() {
+    public Object getEmail() {
         return email;
     }
 
@@ -177,7 +177,7 @@ public class Datum {
         this.bloodGroup = bloodGroup;
     }
 
-    public CharSequence getEducation() {
+    public Object getEducation() {
         return education;
     }
 

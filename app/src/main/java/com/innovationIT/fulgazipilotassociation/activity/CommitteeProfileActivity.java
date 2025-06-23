@@ -71,8 +71,8 @@ public class CommitteeProfileActivity extends AppCompatActivity {
                             presentAddress.setText(committee.getPresentAddress());
                             permanetAddress.setText(committee.getPermanentAddress());
                             phone.setText(committee.getPhone());
-                            email.setText(committee.getEmail());
-                            education.setText(committee.getEducation());
+                            email.setText(String.valueOf(committee.getEmail()));
+                            education.setText(String.valueOf(committee.getEducation()));
 
                             // Handle image safely
                             if (committee.getImage() != null) {

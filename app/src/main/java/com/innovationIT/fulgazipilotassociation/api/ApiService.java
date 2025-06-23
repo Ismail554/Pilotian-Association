@@ -118,10 +118,9 @@ public interface ApiService {
             @Part("is_expatic") RequestBody is_expatic,
             @Part MultipartBody.Part image);
 
-//    @GET("logout")
-//    Call<LogoutResponse> logout(
-//        @Header("Authorization") String token,
-//        @Query("device_token") String deviceToken);
+    @GET("logout")
+    Call<LogoutResponse> logout(
+        @Header("Authorization") String token);
 
 
     @POST("accounts")
