@@ -28,7 +28,6 @@ import retrofit2.http.Header;
 import retrofit2.http.Multipart;
 import retrofit2.http.POST;
 import retrofit2.http.Part;
-import retrofit2.http.Query;
 
 public interface ApiService {
 
@@ -160,12 +159,12 @@ public interface ApiService {
                                     @Field("from") String from,
                                     @Field("to") String to);
 
-    @FormUrlEncoded
+
     @Multipart
     @POST("committee/update")
     Call<UpdateCommitteeResponse> updateCommittee(
             @Part("id") RequestBody id,
-            @Part("name") MultipartBody.Part name,
+            @Part("name") RequestBody name,
             @Part("father_name") RequestBody father_name,
             @Part("mother_name") RequestBody mother_name,
             @Part("gender") RequestBody gender,
@@ -176,7 +175,7 @@ public interface ApiService {
             @Part("permanent_address") RequestBody permanent_address,
             @Part("designation") RequestBody designation,
             @Part("education") RequestBody education,
-            RequestBody requestBody, @Part MultipartBody.Part image);
+            @Part MultipartBody.Part image);
 
     @Multipart
     @POST("event/store")

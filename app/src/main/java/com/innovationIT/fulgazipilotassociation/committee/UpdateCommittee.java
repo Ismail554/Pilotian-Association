@@ -66,6 +66,7 @@ public class UpdateCommittee extends AppCompatActivity {
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
             getSupportActionBar().setDisplayShowHomeEnabled(true);
+        }
 
             initViews();
             setupListeners();
@@ -93,7 +94,6 @@ public class UpdateCommittee extends AppCompatActivity {
             designationn_et.setText((committee.getDesignation()));
 
 
-        }
 
     }
 
@@ -162,6 +162,7 @@ public class UpdateCommittee extends AppCompatActivity {
     private void registerUser() {
         savebtn.setEnabled(false);
 
+        // Optional image handling
         MultipartBody.Part imagePart = null;
         if (selectedImageUri != null) {
             try {
@@ -176,7 +177,6 @@ public class UpdateCommittee extends AppCompatActivity {
                 fos.flush();
                 fos.close();
 
-
                 RequestBody requestFile = RequestBody.create(MediaType.parse("image/*"), file);
                 imagePart = MultipartBody.Part.createFormData("image", file.getName(), requestFile);
             } catch (IOException e) {
@@ -185,96 +185,75 @@ public class UpdateCommittee extends AppCompatActivity {
                 savebtn.setEnabled(true);
                 return;
             }
-        } else {
-            showToast("Profile image is missing.");
-            savebtn.setEnabled(true);
-            return;
         }
 
-        // Create RequestBody for each text field
-        // The value passed to createRequestBody should be from your UI elements.
-        // The parameter name in createFormData (e.g., "name") must EXACTLY match the @Part("name") in your ApiService.
-        RequestBody name = createRequestBody(Objects.requireNonNull(name_et.getText()).toString());
-        RequestBody id = createRequestBody(Objects.requireNonNull(name_et.getText()).toString());
+        // Required fields
+        RequestBody id = createRequestBody("ID_FROM_COMMITTEE_OBJECT"); // Replace with actual ID value
+        RequestBody name = createRequestBody(name_et.getText().toString().trim());
+        RequestBody father_name = createRequestBody(father_et.getText().toString().trim());
+        RequestBody mother_name = createRequestBody(mother_et.getText().toString().trim());
+        RequestBody gender = createRequestBody(gender_et.getText().toString().trim());
+        RequestBody dob = createRequestBody(dateOfBirth.getText().toString().trim());
+        RequestBody education = createRequestBody(education_et.getText().toString().trim());
+        RequestBody present_address = createRequestBody(presentAddress_et.getText().toString().trim());
+        RequestBody permanent_address = createRequestBody(permananetAddress_et.getText().toString().trim());
+        RequestBody designation = createRequestBody(designationn_et.getText().toString().trim());
 
-        RequestBody emergency_phone = createRequestBody(Objects.requireNonNull(emgPhone_et.getText()).toString());
-        RequestBody father_name = createRequestBody(Objects.requireNonNull(father_et.getText()).toString());
-        RequestBody mother_name = createRequestBody(Objects.requireNonNull(mother_et.getText()).toString());
-        RequestBody gender = createRequestBody(Objects.requireNonNull(gender_et.getText()).toString());
-        RequestBody dob = createRequestBody(Objects.requireNonNull(dateOfBirth.getText()).toString());
-        RequestBody blood_group = createRequestBody(bloodgroup.getText().toString());
+        // Optional fields
+        RequestBody email = null;
+        if (!TextUtils.isEmpty(email_et.getText())) {
+            email = createRequestBody(email_et.getText().toString().trim());
+        }
 
-        RequestBody present_address = createRequestBody(Objects.requireNonNull(presentAddress_et.getText()).toString());
-        RequestBody permanent_address = createRequestBody(Objects.requireNonNull(permananetAddress_et.getText()).toString());
-
-        RequestBody education = createRequestBody(Objects.requireNonNull(education_et.getText()).toString());
-        RequestBody designation = createRequestBody(Objects.requireNonNull(designationn_et.getText()).toString());
-        RequestBody email = createRequestBody(Objects.requireNonNull(email_et.getText()).toString());
-
+        RequestBody blood_group = null;
+        if (!TextUtils.isEmpty(bloodgroup.getText())) {
+            blood_group = createRequestBody(bloodgroup.getText().toString().trim());
+        }
 
         Call<UpdateCommitteeResponse> call = apiService.updateCommittee(
                 id,
-                imagePart,
                 name,
-                emergency_phone,
-
                 father_name,
                 mother_name,
                 gender,
                 dob,
-                blood_group,
-
+                education,
                 present_address,
                 permanent_address,
-
-                education,
+                designation,
+                blood_group,
                 email,
+                imagePart
 
-                MultipartBody.Part.create(designation)
         );
 
         call.enqueue(new Callback<UpdateCommitteeResponse>() {
             @Override
             public void onResponse(Call<UpdateCommitteeResponse> call, Response<UpdateCommitteeResponse> response) {
-
                 savebtn.setEnabled(true);
-
                 if (response.isSuccessful() && response.body() != null) {
-                    UpdateCommitteeResponse updateCommitteeResponse = response.body();
-                    if (response.code()==200) {
-                        showToast(updateCommitteeResponse.getMessage());
-                        Intent intent = new Intent(UpdateCommittee.this, MainActivity.class);
-                        startActivity(intent);
-                        finish();
-                    } else if(response.code()==404){
-                        showToast("Committee Member not found");
-                    } else if (response.code()==422) {
-                        showToast(updateCommitteeResponse.getMessage());
-                        
-                    } else {
-                        showToast("Update failed. Please try again.");
-                    }
+                    showToast(response.body().getMessage());
+                    startActivity(new Intent(UpdateCommittee.this, MainActivity.class));
+                    finish();
                 } else {
                     try {
-                        String errorBody = response.errorBody() != null ? response.errorBody().string() : "Unknown error";
-                        showToast("API Error: " + response.code() + " - " + errorBody);
+                        String error = response.errorBody() != null ? response.errorBody().string() : "Unknown error";
+                        showToast("Error: " + response.code() + " - " + error);
                     } catch (IOException e) {
                         e.printStackTrace();
-                        showToast("API Error: " + response.code());
+                        showToast("API Error");
                     }
                 }
             }
 
-
-
             @Override
             public void onFailure(Call<UpdateCommitteeResponse> call, Throwable t) {
                 savebtn.setEnabled(true);
-                showToast("Network Error: " + t.getMessage());
-                t.printStackTrace();
+                showToast("Network error: " + t.getMessage());
             }
         });
     }
+
 
     private void showToast(String message) {
         Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
@@ -360,7 +339,7 @@ public class UpdateCommittee extends AppCompatActivity {
         permananetAddress_et = findViewById(R.id.permanetAddress_et);
         designationn_et = findViewById(R.id.designation_et);
         education_et = findViewById(R.id.educaiton_et);
-        dateOfBirth = findViewById(R.id.etDateOfBirth);
+        dateOfBirth = findViewById(R.id.dob_et);
         email_et = findViewById(R.id.email_et);
 
         profile_iv = findViewById(R.id.profileIV);
