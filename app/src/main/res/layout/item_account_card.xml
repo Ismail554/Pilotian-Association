@@ -14,7 +14,10 @@
         android:orientation="vertical"
         android:layout_marginStart="4dp"
         android:layout_marginEnd="4dp"
-        android:padding="16dp">
+        android:paddingTop="12dp"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:paddingBottom="4dp">
 
         <!-- Account Type Indicator -->
         <TextView
@@ -22,6 +25,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Accout type"
+            android:textStyle="italic"
             android:background="@drawable/badge_bg"
             android:alpha="0.7"
             android:padding="4dp"
@@ -78,7 +82,7 @@
                 android:layout_weight="1"
                 android:text="01521713660"
                 android:textColor="@color/black"
-                android:textSize="14sp"
+                android:textSize="17sp"
                 android:visibility="visible" />
 
             <View
@@ -86,18 +90,22 @@
                 android:layout_height="1dp"
                 android:layout_weight="1" />
 
-            <!-- Date -->
-            <TextView
-                android:id="@+id/createdAt_tv"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="18/06/2025"
-                android:layout_marginEnd="6dp"
-                android:textColor="@color/black"
-                android:textSize="14sp" />
+
 
         </LinearLayout>
+        <!-- Date -->
+        <TextView
+            android:id="@+id/createdAt_tv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="6dp"
+            android:layout_gravity="right"
+            android:layout_marginTop="6dp"
+            android:layout_weight="1"
+            android:lineBreakStyle="loose"
+            android:text="18/06/2025"
+            android:textColor="@color/black"
+            android:textSize="14sp" />
         <!-- Phone (for personal accounts) -->
     </LinearLayout>
 </androidx.cardview.widget.CardView>

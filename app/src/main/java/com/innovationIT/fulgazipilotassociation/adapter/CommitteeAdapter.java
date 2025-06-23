@@ -1,5 +1,6 @@
 package com.innovationIT.fulgazipilotassociation.adapter;
 
+import android.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
 import android.view.LayoutInflater;
@@ -8,6 +9,7 @@ import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
@@ -44,7 +46,6 @@ public class CommitteeAdapter extends RecyclerView.Adapter<CommitteeAdapter.Comm
         CommitteeViewHolder.committeName.setText(committee.getName());
         CommitteeViewHolder.committeeFather.setText(committee.getDesignation());
         CommitteeViewHolder.committeePhone.setText(committee.getPhone());
-        CommitteeViewHolder.committeeId.setText(committee.getId().toString());
 
         if (committee.getImage() != null) {
             Glide.with(context)
@@ -65,6 +66,26 @@ public class CommitteeAdapter extends RecyclerView.Adapter<CommitteeAdapter.Comm
 
             }
         });
+        CommitteeViewHolder.btnDelete.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                new AlertDialog.Builder(context)
+                        .setTitle("Confirmation")
+                        .setMessage("Are you sure you want to delete this committee member?")
+                        .setPositiveButton("YES", (dialog, which) -> {
+
+
+                            Toast.makeText(context, "baki kaj api er", Toast.LENGTH_SHORT).show();
+
+//                          delete committee api
+
+                        })
+                        .setNegativeButton("NO", (dialog, which) -> dialog.dismiss())
+                        .setCancelable(false)
+                        .show();
+
+            }
+        });
     }
 
 
@@ -76,7 +97,7 @@ public class CommitteeAdapter extends RecyclerView.Adapter<CommitteeAdapter.Comm
     public static class CommitteeViewHolder extends RecyclerView.ViewHolder {
         private static ImageView ivProfile;
         private static TextView committeName, committeeFather, committeePhone, committeeId;
-        private static Button btnEdit;
+        private static Button btnEdit, btnDelete;
         public CommitteeViewHolder(@NonNull View itemView) {
             super(itemView);
 
@@ -84,8 +105,8 @@ public class CommitteeAdapter extends RecyclerView.Adapter<CommitteeAdapter.Comm
             committeeFather = itemView.findViewById(R.id.committeFather);
             committeName = itemView.findViewById(R.id.committeeName);
             committeePhone = itemView.findViewById(R.id.committePhone);
-            committeeId = itemView.findViewById(R.id.com_id_tv);
             btnEdit = itemView.findViewById(R.id.btnEdit);
+            btnDelete = itemView.findViewById(R.id.btnDelete);
         }
     }
 }

@@ -13,9 +13,9 @@
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="90dp"
+        android:layout_height="85dp"
         android:background="@color/toolbar"
-        android:paddingTop="22dp"
+        android:paddingTop="24dp"
         android:title="Add New Event"
         android:titleTextColor="@android:color/white"
         android:elevation="4dp"

@@ -21,7 +21,11 @@
         android:theme="@style/AppTheme"
         tools:targetApi="31">
         <activity
+<<<<<<< Updated upstream
             android:name=".activity.AddTransactionActivity"
+=======
+            android:name=".activity.CommitteeProfileActivity"
+>>>>>>> Stashed changes
             android:exported="false" />
         <activity
             android:name=".activity.EditNoticeActivity"

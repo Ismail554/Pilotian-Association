@@ -62,7 +62,6 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Paid"
-
                 android:textSize="14sp"
                 android:textStyle="bold"
                 android:textColor="#4CAF50"/>

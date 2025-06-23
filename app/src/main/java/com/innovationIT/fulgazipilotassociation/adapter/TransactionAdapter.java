@@ -7,6 +7,7 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.innovationIT.fulgazipilotassociation.R;
@@ -41,8 +42,10 @@ public class TransactionAdapter extends RecyclerView.Adapter<TransactionAdapter.
         holder.date_tv.setText(String.valueOf(invoices.getCreatedAtFormatted()));
         if (invoices.getDrOrCr()==1){
             holder.type_tv.setText("Paid");
+            holder.type_tv.setTextColor(ContextCompat.getColor(context, R.color.green));
         }else {
             holder.type_tv.setText("Unpaid");
+            holder.type_tv.setTextColor(ContextCompat.getColor(context, R.color.red_800));
         }
    }
 

@@ -21,7 +21,8 @@ import androidx.appcompat.widget.Toolbar;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.firebase.messaging.FirebaseMessaging;
 import com.innovationIT.fulgazipilotassociation.MemberProfile;
-import com.innovationIT.fulgazipilotassociation.SessionManager;
+import com.innovationIT.fulgazipilotassociation.utils.SessionManager;
+import com.innovationIT.fulgazipilotassociation.api.ApiService;
 import com.innovationIT.fulgazipilotassociation.classess.CommitteeList;
 import com.innovationIT.fulgazipilotassociation.R;
 import com.innovationIT.fulgazipilotassociation.classess.member_list;
@@ -48,6 +49,9 @@ public class MainActivity extends AppCompatActivity {
             getSupportActionBar().setDisplayShowHomeEnabled(true);
         }
 
+        // Initialize sessionManager with correct context
+        sessionManager = new SessionManager(this);
+
         setupBottomNavigation();
 
         // Initialize all card views
@@ -73,9 +77,16 @@ public class MainActivity extends AppCompatActivity {
 
         // Set click listeners for dashboard cards
         profileCard.setOnClickListener(v -> {
-            Intent intent = new Intent(MainActivity.this, MemberProfile.class);
-            startActivity(intent);
-           // Toast.makeText(this, "Your Profile card", Toast.LENGTH_SHORT).show();
+            int userType = sessionManager.getUserType();
+            if (userType == 1 || userType == 2) {
+                Intent intent = new Intent(MainActivity.this, CommitteeProfileActivity.class);
+                startActivity(intent);
+            } else if (userType == 3) {
+                Intent intent = new Intent(MainActivity.this, MemberProfile.class);
+                startActivity(intent);
+            } else {
+                Toast.makeText(this, "Unknown user type", Toast.LENGTH_SHORT).show();
+            }
         });
 
         accountCard.setOnClickListener(v -> {
