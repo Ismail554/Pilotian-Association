@@ -1,11 +1,13 @@
 package com.innovationIT.fulgazipilotassociation.api;
 
 
+import com.innovationIT.fulgazipilotassociation.account_dropdown.AccountDropDownResponse;
 import com.innovationIT.fulgazipilotassociation.accounts.AccountResponse;
 import com.innovationIT.fulgazipilotassociation.model.committee.CommitteeResponse;
 import com.innovationIT.fulgazipilotassociation.member_model.WaitingMemResponse;
 import com.innovationIT.fulgazipilotassociation.model.committee.UpdateCommitteeResponse;
 import com.innovationIT.fulgazipilotassociation.notice.NoticeResponse;
+import com.innovationIT.fulgazipilotassociation.payment_method.PaymentMethodResponse;
 import com.innovationIT.fulgazipilotassociation.showbill.ShowBillResponse;
 import com.innovationIT.fulgazipilotassociation.transaction.TransactionResponse;
 import com.innovationIT.fulgazipilotassociation.events.EventsResponse;
@@ -226,4 +228,22 @@ public interface ApiService {
     @POST("notice/delete")
     Call<LogoutResponse> deleteNotice(@Header("Authorization") String token,
                                      @Field("id") int id);
+
+    @FormUrlEncoded
+    @POST("transaction/store")
+    Call<LogoutResponse> createTransaction(
+            @Header("Authorization") String token,
+            @Field("title") String title,
+            @Field("method") int method,
+            @Field("amount") double amount,
+            @Field("dr_or_cr") int drOrCr,
+            @Field("account_id") int accountId);
+
+    @GET("payment_method")
+    Call<PaymentMethodResponse> PaymentMethod();
+
+    @GET("account_dropDownList")
+    Call<AccountDropDownResponse> AccountDropDown();
+
+
 }
