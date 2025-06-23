@@ -73,7 +73,6 @@ public class EditEventActivity extends AppCompatActivity {
         ev_image = findViewById(R.id.ev_image);
 
         Intent intent = getIntent();
-
         if (intent != null && intent.hasExtra("event")) {
             Datum events = (Datum) intent.getSerializableExtra("event");
             id = events.getId();

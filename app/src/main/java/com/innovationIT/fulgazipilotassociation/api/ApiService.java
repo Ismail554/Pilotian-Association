@@ -201,4 +201,14 @@ public interface ApiService {
     @POST("event/delete")
     Call<LogoutResponse> deleteEvent(@Header("Authorization") String token,
                                      @Field("id") int id);
+
+
+    @Multipart
+    @POST("notice/store")
+    Call<LogoutResponse> createNotice(
+            @Header("Authorization") String token,
+            @Part("title") RequestBody title,
+            @Part("description") RequestBody description,
+            @Part List<MultipartBody.Part> images
+    );
 }

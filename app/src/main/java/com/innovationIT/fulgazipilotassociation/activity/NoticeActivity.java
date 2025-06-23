@@ -1,7 +1,9 @@
 package com.innovationIT.fulgazipilotassociation.activity;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.MenuItem;
+import android.view.View;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -99,5 +101,9 @@ public class NoticeActivity extends AppCompatActivity {
             return true;
         }
         return super.onOptionsItemSelected(item);
+    }
+
+    public void addNotice(View view) {
+        startActivity(new Intent(NoticeActivity.this,AddNoticeActivity.class));
     }
 }
