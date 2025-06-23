@@ -252,4 +252,10 @@ public interface ApiService {
             @Field("from") String from,
             @Field("to") String to);
 
+
+    @FormUrlEncoded
+    @POST("committee/delete")
+    Call<LogoutResponse> deleteCommittee(@Header("Authorization") String token,
+                                        @Field("id") int id);
+
 }

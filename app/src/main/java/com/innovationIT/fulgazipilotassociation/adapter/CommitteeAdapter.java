@@ -16,15 +16,23 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.innovationIT.fulgazipilotassociation.R;
+import com.innovationIT.fulgazipilotassociation.RetroficClient;
+import com.innovationIT.fulgazipilotassociation.api.ApiService;
 import com.innovationIT.fulgazipilotassociation.committee.UpdateCommittee;
+import com.innovationIT.fulgazipilotassociation.login.LogoutResponse;
 import com.innovationIT.fulgazipilotassociation.model.committee.Datum;
+import com.innovationIT.fulgazipilotassociation.utils.SessionManager;
 
 import java.util.List;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 public class CommitteeAdapter extends RecyclerView.Adapter<CommitteeAdapter.CommitteeViewHolder> {
     Context context;
     List<Datum> committees;
-
+    SessionManager sessionManager;
     public CommitteeAdapter(Context context, List<Datum> committees) {
         this.context = context;
         this.committees = committees;
@@ -73,12 +81,7 @@ public class CommitteeAdapter extends RecyclerView.Adapter<CommitteeAdapter.Comm
                         .setTitle("Confirmation")
                         .setMessage("Are you sure you want to delete this committee member?")
                         .setPositiveButton("YES", (dialog, which) -> {
-
-
-                            Toast.makeText(context, "baki kaj api er", Toast.LENGTH_SHORT).show();
-
-//                          delete committee api
-
+                            deleteCommittee(committee.getId());
                         })
                         .setNegativeButton("NO", (dialog, which) -> dialog.dismiss())
                         .setCancelable(false)
@@ -87,6 +90,32 @@ public class CommitteeAdapter extends RecyclerView.Adapter<CommitteeAdapter.Comm
             }
         });
     }
+
+    private void deleteCommittee(Integer id) {
+            sessionManager = new SessionManager(context);
+            String savedToken = sessionManager.getToken();
+            ApiService apiService = RetroficClient.getRetrofit().create(ApiService.class);
+            apiService.deleteCommittee("Bearer " +savedToken,id).enqueue(new Callback<LogoutResponse>() {
+                @Override
+                public void onResponse(Call<LogoutResponse> call, Response<LogoutResponse> response) {
+                    if (response.isSuccessful() && response.body() != null) {
+                        LogoutResponse eventResponse = response.body();
+                        if (eventResponse.getStatus().equals("success")) {
+                            Toast.makeText(context, "Deleted successfully", Toast.LENGTH_SHORT).show();
+                        } else {
+                            Toast.makeText(context, "Failed: " + eventResponse.getMessage(), Toast.LENGTH_SHORT).show();
+                        }
+                    } else {
+                        Toast.makeText(context, "Failed to Delete", Toast.LENGTH_SHORT).show();
+                    }
+                }
+
+                @Override
+                public void onFailure(Call<LogoutResponse> call, Throwable t) {
+                    Toast.makeText(context, "Error: " + t.getMessage(), Toast.LENGTH_SHORT).show();
+                }
+            });
+        }
 
 
     @Override
