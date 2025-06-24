@@ -257,7 +257,7 @@ public interface ApiService {
     @POST("committee/delete")
     Call<LogoutResponse> deleteCommittee(@Header("Authorization") String token,
                                         @Field("id") int id);
-    
+
     @GET("committee/profile")
     Call<CommitteeProfileResponse> getCommitteeProfile();
 

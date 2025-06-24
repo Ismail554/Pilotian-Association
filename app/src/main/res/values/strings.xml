@@ -12,6 +12,11 @@
         <item> Rocket </item>
     </string-array>
 
+    <string-array name="DrCr">
+        <item> Debit </item>
+        <item> Credit </item>
+    </string-array>
+
 
     <string-array name="BloodGroup">
         <item> A+ </item>

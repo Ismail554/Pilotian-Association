@@ -39,7 +39,7 @@ import retrofit2.Response;
 public class AddTransactionActivity extends AppCompatActivity {
 
     private EditText etTitle, etAmount;
-    private Spinner spMethod, spDrCr;
+    private AutoCompleteTextView spMethod, spDrCr;
     private AutoCompleteTextView actAccount;
     private Button btnSubmit;
     private ProgressDialog progressDialog;
@@ -80,16 +80,11 @@ public class AddTransactionActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_add_transaction);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
 
         etTitle = findViewById(R.id.etTitle);
         etAmount = findViewById(R.id.etAmount);
-        spMethod = findViewById(R.id.spMethod);
-        spDrCr = findViewById(R.id.spDrCr);
+        spMethod = findViewById(R.id.etMethod);
+        spDrCr = findViewById(R.id.DrOrCr);
         actAccount = findViewById(R.id.actAccount);
         btnSubmit = findViewById(R.id.btnSubmit);
 
