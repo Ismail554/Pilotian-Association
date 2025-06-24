@@ -1,6 +1,17 @@
 package com.innovationIT.fulgazipilotassociation.activity;
 
+import android.annotation.SuppressLint;
+import android.app.Dialog;
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.Button;
+import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.widget.Toolbar;
 
@@ -13,12 +24,16 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
+import com.google.android.material.textfield.TextInputEditText;
 import com.innovationIT.fulgazipilotassociation.accounts.AccountResponse;
 import com.innovationIT.fulgazipilotassociation.accounts.Datum;
 import com.innovationIT.fulgazipilotassociation.R;
 import com.innovationIT.fulgazipilotassociation.RetroficClient;
 import com.innovationIT.fulgazipilotassociation.adapter.AccountsAdapter;
 import com.innovationIT.fulgazipilotassociation.api.ApiService;
+import com.innovationIT.fulgazipilotassociation.login.LogoutResponse;
 import com.innovationIT.fulgazipilotassociation.utils.SessionManager;
 
 import java.util.ArrayList;
@@ -35,6 +50,8 @@ public class AccountActivity extends AppCompatActivity {
     private static AccountsAdapter accountAdapter;
     private static List<Datum> accountList = new ArrayList<>();
     private SessionManager sessionManager;
+    private ExtendedFloatingActionButton addAccountFab;
+    @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -42,6 +59,7 @@ public class AccountActivity extends AppCompatActivity {
         setContentView(R.layout.activity_account);
 
         Toolbar toolbar = findViewById(R.id.toolbar);
+        addAccountFab = findViewById(R.id.addAccountFab);
         setSupportActionBar(toolbar);
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
@@ -49,6 +67,40 @@ public class AccountActivity extends AppCompatActivity {
         }
 
 
+        addAccountFab.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                Dialog dialog = new Dialog(AccountActivity.this);
+                dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+                dialog.setContentView(R.layout.add_account_dialog_layout);
+                TextInputEditText accountNameEditText;
+                MaterialButton submitButton;
+                accountNameEditText = dialog.findViewById(R.id.accountNameEditText);
+                submitButton = dialog.findViewById(R.id.submitButton);
+
+                Window window = dialog.getWindow();
+                if (window != null) {
+                    window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                    window.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+
+                    WindowManager.LayoutParams layoutParams = window.getAttributes();
+                    layoutParams.gravity = Gravity.TOP;
+                    layoutParams.y = 0; // Exactly from top
+                    window.setAttributes(layoutParams);
+
+                }
+                dialog.show();
+
+                submitButton.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        createNewAccount(accountNameEditText.getText().toString().trim());
+                    }
+                });
+
+            }
+        });
 
         // Initialize SessionManager
         sessionManager = new SessionManager(this);
@@ -70,6 +122,34 @@ public class AccountActivity extends AppCompatActivity {
             @Override
             public void onFailure(Call<AccountResponse> call, Throwable t) {
                 Toast.makeText(AccountActivity.this, "Failed!", Toast.LENGTH_SHORT).show();
+            }
+        });
+
+    }
+
+    private void createNewAccount(String account) {
+        sessionManager = new SessionManager(this);
+        String savedToken = sessionManager.getToken();
+        apiService = RetroficClient.getRetrofit().create(ApiService.class);
+        apiService.createAccount("Bearer "+savedToken,account).enqueue(new Callback<LogoutResponse>() {
+            @Override
+            public void onResponse(Call<LogoutResponse> call, Response<LogoutResponse> response) {
+                if (response.isSuccessful() && response.body() != null) {
+                    LogoutResponse eventResponse = response.body();
+                    if (eventResponse.getStatus().equals("success")) {
+                        Toast.makeText(AccountActivity.this, "Account created successfully", Toast.LENGTH_SHORT).show();
+                    } else {
+                        Toast.makeText(AccountActivity.this,
+                                "Failed: " + eventResponse.getMessage(), Toast.LENGTH_SHORT).show();
+                    }
+                } else {
+                    Toast.makeText(AccountActivity.this, "Failed to create account", Toast.LENGTH_SHORT).show();
+                }
+            }
+
+            @Override
+            public void onFailure(Call<LogoutResponse> call, Throwable t) {
+                Toast.makeText(AccountActivity.this, "Error!", Toast.LENGTH_SHORT).show();
             }
         });
 

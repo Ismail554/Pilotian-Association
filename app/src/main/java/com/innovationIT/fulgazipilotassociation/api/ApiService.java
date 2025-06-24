@@ -262,4 +262,9 @@ public interface ApiService {
     Call<CommitteeProfileResponse> getCommitteeProfile();
 
 
+    @FormUrlEncoded
+    @POST("account_store")
+    Call<LogoutResponse> createAccount(@Header("Authorization") String token,
+                                       @Field("name") String name);
+
 }
