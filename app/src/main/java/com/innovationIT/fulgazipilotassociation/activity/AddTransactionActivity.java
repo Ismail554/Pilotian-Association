@@ -15,6 +15,7 @@ import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -39,7 +40,7 @@ import retrofit2.Response;
 public class AddTransactionActivity extends AppCompatActivity {
 
     private EditText etTitle, etAmount;
-    private AutoCompleteTextView spMethod, spDrCr;
+    private Spinner spMethod, spDrCr;
     private AutoCompleteTextView actAccount;
     private Button btnSubmit;
     private ProgressDialog progressDialog;
@@ -80,6 +81,13 @@ public class AddTransactionActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_add_transaction);
+
+        Toolbar toolbar = findViewById(R.id.toolbar);
+        setSupportActionBar(toolbar);
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+            getSupportActionBar().setDisplayShowHomeEnabled(true);
+        }
 
         etTitle = findViewById(R.id.etTitle);
         etAmount = findViewById(R.id.etAmount);
@@ -276,5 +284,11 @@ public class AddTransactionActivity extends AppCompatActivity {
                         "Error: " + t.getMessage(), Toast.LENGTH_SHORT).show();
             }
         });
+    }
+
+    @Override
+    public boolean onSupportNavigateUp() {
+        onBackPressed();
+        return true;
     }
 }
