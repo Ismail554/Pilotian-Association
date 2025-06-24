@@ -2,6 +2,7 @@ package com.innovationIT.fulgazipilotassociation.adapter;
 
 import android.app.Dialog;
 import android.content.Context;
+import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.view.Gravity;
@@ -26,6 +27,8 @@ import com.google.android.material.textfield.TextInputEditText;
 import com.innovationIT.fulgazipilotassociation.R;
 import com.innovationIT.fulgazipilotassociation.RetroficClient;
 import com.innovationIT.fulgazipilotassociation.activity.AddTransactionActivity;
+import com.innovationIT.fulgazipilotassociation.activity.EditBillAcitivity;
+import com.innovationIT.fulgazipilotassociation.activity.EditEventActivity;
 import com.innovationIT.fulgazipilotassociation.api.ApiService;
 import com.innovationIT.fulgazipilotassociation.login.LogoutResponse;
 import com.innovationIT.fulgazipilotassociation.payment_method.PaymentMethodResponse;
@@ -86,7 +89,9 @@ public class Bill_unpaid_adapter extends RecyclerView.Adapter<Bill_unpaid_adapte
         holder.update.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-
+                Intent intent = new Intent(context, EditBillAcitivity.class);
+                intent.putExtra("bill",data);
+                context.startActivity(intent);
             }
         });
         holder.collectin.setOnClickListener(new View.OnClickListener() {

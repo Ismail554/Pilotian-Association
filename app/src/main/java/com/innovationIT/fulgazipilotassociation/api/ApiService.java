@@ -143,6 +143,16 @@ public interface ApiService {
                                       @Field("mark") String mark);
 
 
+    @FormUrlEncoded
+    @POST("bill/update")
+    Call<LogoutResponse> updateBill(@Header("Authorization") String token,
+                                      @Field("id") int id,
+                                      @Field("last_date") String last_date,
+                                      @Field("month") String month,
+                                      @Field("year") String year,
+                                      @Field("mark") String mark);
+
+
 
     @FormUrlEncoded
     @POST("bills")
