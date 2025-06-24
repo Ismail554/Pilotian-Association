@@ -267,4 +267,19 @@ public interface ApiService {
     Call<LogoutResponse> createAccount(@Header("Authorization") String token,
                                        @Field("name") String name);
 
+
+    @FormUrlEncoded
+    @POST("billPrint")
+    Call<ResponseBody> bill_print(
+            @Header("Authorization") String token,
+            @Field("bill_id") int bill_id);
+
+
+    @FormUrlEncoded
+    @POST("bill/payment")
+    Call<LogoutResponse> createNewCollection(
+            @Header("Authorization") String token,
+            @Field("id") int id,
+            @Field("payment_method") int payment_method,
+            @Field("note") String note);
 }

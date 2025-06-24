@@ -1,27 +1,49 @@
 package com.innovationIT.fulgazipilotassociation.adapter;
 
+import android.app.Dialog;
 import android.content.Context;
-import android.content.Intent;
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
+import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
 import android.widget.ImageView;
+import android.widget.Spinner;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.bumptech.glide.Glide;
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.textfield.TextInputEditText;
 import com.innovationIT.fulgazipilotassociation.R;
+import com.innovationIT.fulgazipilotassociation.RetroficClient;
+import com.innovationIT.fulgazipilotassociation.activity.AddTransactionActivity;
+import com.innovationIT.fulgazipilotassociation.api.ApiService;
+import com.innovationIT.fulgazipilotassociation.login.LogoutResponse;
+import com.innovationIT.fulgazipilotassociation.payment_method.PaymentMethodResponse;
 import com.innovationIT.fulgazipilotassociation.showbill.Datum;
+import com.innovationIT.fulgazipilotassociation.utils.SessionManager;
 
+import java.util.ArrayList;
 import java.util.List;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 public class Bill_unpaid_adapter extends RecyclerView.Adapter<Bill_unpaid_adapter.UnpaidViewHolder> {
     Context context;
     List<Datum> billData;
+    private List<com.innovationIT.fulgazipilotassociation.payment_method.Datum> paymentMethods = new ArrayList<>();
+    private int selectedMethodId = 0;
+    SessionManager sessionManager;
     public Bill_unpaid_adapter(Context context, List<Datum> billData) {
         this.context = context;
         this.billData = billData;
@@ -45,20 +67,20 @@ public class Bill_unpaid_adapter extends RecyclerView.Adapter<Bill_unpaid_adapte
         holder.month_tv.setText(String.valueOf("Month: "+data.getMonth()));
         holder.year_tv.setText(String.valueOf("Year: "+data.getYear()));
         holder.phone_tv.setText(String.valueOf("Phone: "+data.getPhone()));
-        holder.payDate_tv.setText(String.valueOf("Payment at:  "+data.getPaymentDate()));
+       // holder.payDate_tv.setText("Payment at:  "+String.valueOf(data.getPaymentDate()));
 
 
         // Load image using Glide
-        if (data.getImage() != null) {
-            Glide.with(context)
-                    .load(data.getImage())
-                    .placeholder(R.drawable.ic_profile)
-                    .error(R.drawable.ic_profile)
-                    .into(holder.member_IV);
-        }
-        else {
-            holder.member_IV.setImageResource(R.drawable.ic_profile);
-        }
+//        if (data.getImage() != null) {
+//            Glide.with(context)
+//                    .load(data.getImage())
+//                    .placeholder(R.drawable.ic_profile)
+//                    .error(R.drawable.ic_profile)
+//                    .into(holder.member_IV);
+//        }
+//        else {
+//            holder.member_IV.setImageResource(R.drawable.ic_profile);
+//        }
 
         holder.update.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -66,10 +88,10 @@ public class Bill_unpaid_adapter extends RecyclerView.Adapter<Bill_unpaid_adapte
 
             }
         });
-        holder.update.setOnClickListener(new View.OnClickListener() {
+        holder.collectin.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-
+                billCollection(data.getId());
             }
         });
 
@@ -77,11 +99,115 @@ public class Bill_unpaid_adapter extends RecyclerView.Adapter<Bill_unpaid_adapte
 
     }
 
+    private void billCollection(Integer id) {
+        Dialog dialog = new Dialog(context);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setContentView(R.layout.collection_dialog_layout);
+        Spinner paymentMethodSpinner;
+        TextInputEditText noteEditText;
+        MaterialButton collectionButton;
+        paymentMethodSpinner = dialog.findViewById(R.id.paymentMethodSpinner);
+        noteEditText = dialog.findViewById(R.id.noteEditText);
+        collectionButton = dialog.findViewById(R.id.collectionButton);
+        fetchPaymentMethod(paymentMethodSpinner);
+        Window window = dialog.getWindow();
+        if (window != null) {
+            window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            window.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+
+            WindowManager.LayoutParams layoutParams = window.getAttributes();
+            layoutParams.gravity = Gravity.TOP;
+            layoutParams.y = 0; // Exactly from top
+            window.setAttributes(layoutParams);
+
+        }
+        dialog.show();
+
+        collectionButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                createNewCollection(id,noteEditText.getText().toString().trim());
+            }
+        });
+
+    }
+
+    private void createNewCollection(Integer id, String note) {
+        sessionManager = new SessionManager(context);
+        String savedToken = sessionManager.getToken();
+        ApiService apiService = RetroficClient.getRetrofit().create(ApiService.class);
+        apiService.createNewCollection("Bearer "+savedToken,id,selectedMethodId,note).enqueue(new Callback<LogoutResponse>() {
+            @Override
+            public void onResponse(Call<LogoutResponse> call, Response<LogoutResponse> response) {
+                if (response.isSuccessful() && response.body() != null) {
+                    LogoutResponse transactionResponse = response.body();
+                    if ("success".equals(transactionResponse.getStatus())) {
+                        Toast.makeText(context,
+                                "Payment successfull", Toast.LENGTH_SHORT).show();
+                    } else {
+                        Toast.makeText(context,
+                                transactionResponse.getMessage(), Toast.LENGTH_SHORT).show();
+                    }
+                } else {
+                    Toast.makeText(context,
+                            "Failed to payment", Toast.LENGTH_SHORT).show();
+                }
+            }
+
+            @Override
+            public void onFailure(Call<LogoutResponse> call, Throwable t) {
+                Toast.makeText(context,
+                        "Error!", Toast.LENGTH_SHORT).show();
+            }
+        });
+
+    }
+
+    private void fetchPaymentMethod(Spinner paymentMethodSpinner) {
+        ApiService apiService = RetroficClient.getRetrofit().create(ApiService.class);
+        Call<PaymentMethodResponse> call = apiService.PaymentMethod();
+
+        call.enqueue(new Callback<PaymentMethodResponse>() {
+            @Override
+            public void onResponse(Call<PaymentMethodResponse> call, Response<PaymentMethodResponse> response) {
+                if (response.isSuccessful() && response.body() != null) {
+                    paymentMethods = response.body().getData(); // save full list here
+
+                    List<String> methodNames = new ArrayList<>();
+                    for (com.innovationIT.fulgazipilotassociation.payment_method.Datum m : paymentMethods) methodNames.add(m.getName());
+
+                    ArrayAdapter<String> adapter = new ArrayAdapter<>(
+                            context,
+                            android.R.layout.simple_spinner_item,
+                            methodNames);
+                    adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+                    paymentMethodSpinner.setAdapter(adapter);
+
+                    paymentMethodSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+                        @Override
+                        public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                            selectedMethodId = paymentMethods.get(position).getId();
+                        }
+
+                        @Override
+                        public void onNothingSelected(AdapterView<?> parent) {
+                            selectedMethodId = 0;
+                        }
+                    });
+                }
+            }
+
+            @Override
+            public void onFailure(Call<PaymentMethodResponse> call, Throwable t) {
+                Toast.makeText(context, "Failed to load payment methods", Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
 
 
     @Override
     public int getItemCount() {
-        return 0;
+        return billData.size();
     }
 
     public class UnpaidViewHolder extends RecyclerView.ViewHolder {
@@ -98,7 +224,6 @@ public class Bill_unpaid_adapter extends RecyclerView.Adapter<Bill_unpaid_adapte
             member_IV = itemView.findViewById(R.id.member_iv);
             phone_tv = itemView.findViewById(R.id.phone_tv);
             payDate_tv = itemView.findViewById(R.id.payDate_tv);
-
             update = itemView.findViewById(R.id.btnUpdate);
             collectin = itemView.findViewById(R.id.btnCollection);
         }

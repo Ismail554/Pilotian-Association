@@ -13,6 +13,7 @@ import android.widget.Toast;
 
 import com.innovationIT.fulgazipilotassociation.R;
 import com.innovationIT.fulgazipilotassociation.RetroficClient;
+import com.innovationIT.fulgazipilotassociation.adapter.Bill_unpaid_adapter;
 import com.innovationIT.fulgazipilotassociation.adapter.Show_bill_adapter;
 import com.innovationIT.fulgazipilotassociation.api.ApiService;
 import com.innovationIT.fulgazipilotassociation.showbill.Datum;
@@ -29,7 +30,7 @@ import retrofit2.Response;
 public class UnpaidFragment extends Fragment {
 
     private RecyclerView recyclerView;
-    private Show_bill_adapter adapter;
+    private Bill_unpaid_adapter adapter;
     private List<Datum> billList = new ArrayList<>();
     private SessionManager sessionManager;
 
@@ -83,7 +84,7 @@ public class UnpaidFragment extends Fragment {
 
     private void setRecycler() {
         recyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
-        adapter = new Show_bill_adapter(requireContext(), billList);
+        adapter = new Bill_unpaid_adapter(requireContext(), billList);
         recyclerView.setAdapter(adapter);
     }
 
