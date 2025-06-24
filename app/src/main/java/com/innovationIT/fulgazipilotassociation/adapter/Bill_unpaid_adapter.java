@@ -12,6 +12,7 @@ import android.view.Window;
 import android.view.WindowManager;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
+import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.Spinner;
 import android.widget.TextView;
@@ -103,12 +104,14 @@ public class Bill_unpaid_adapter extends RecyclerView.Adapter<Bill_unpaid_adapte
         Dialog dialog = new Dialog(context);
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
         dialog.setContentView(R.layout.collection_dialog_layout);
+        ImageButton closeButton;
         Spinner paymentMethodSpinner;
         TextInputEditText noteEditText;
         MaterialButton collectionButton;
         paymentMethodSpinner = dialog.findViewById(R.id.paymentMethodSpinner);
         noteEditText = dialog.findViewById(R.id.noteEditText);
         collectionButton = dialog.findViewById(R.id.collectionButton);
+        closeButton = dialog.findViewById(R.id.closeButton);
         fetchPaymentMethod(paymentMethodSpinner);
         Window window = dialog.getWindow();
         if (window != null) {
@@ -122,6 +125,13 @@ public class Bill_unpaid_adapter extends RecyclerView.Adapter<Bill_unpaid_adapte
 
         }
         dialog.show();
+
+        closeButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                dialog.dismiss();
+            }
+        });
 
         collectionButton.setOnClickListener(new View.OnClickListener() {
             @Override

@@ -269,7 +269,7 @@ public interface ApiService {
 
 
     @FormUrlEncoded
-    @POST("billPrint")
+    @POST("bill_print")
     Call<ResponseBody> bill_print(
             @Header("Authorization") String token,
             @Field("bill_id") int bill_id);

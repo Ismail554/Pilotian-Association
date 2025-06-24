@@ -11,6 +11,7 @@ import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.Button;
+import android.widget.ImageButton;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.widget.Toolbar;
@@ -76,8 +77,10 @@ public class AccountActivity extends AppCompatActivity {
                 dialog.setContentView(R.layout.add_account_dialog_layout);
                 TextInputEditText accountNameEditText;
                 MaterialButton submitButton;
+                ImageButton closeButton;
                 accountNameEditText = dialog.findViewById(R.id.accountNameEditText);
                 submitButton = dialog.findViewById(R.id.submitButton);
+                closeButton = dialog.findViewById(R.id.closeButton);
 
                 Window window = dialog.getWindow();
                 if (window != null) {
@@ -91,6 +94,13 @@ public class AccountActivity extends AppCompatActivity {
 
                 }
                 dialog.show();
+
+                closeButton.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        dialog.dismiss();
+                    }
+                });
 
                 submitButton.setOnClickListener(new View.OnClickListener() {
                     @Override

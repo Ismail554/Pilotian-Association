@@ -36,9 +36,6 @@
             android:name=".committee.UpdateCommittee"
             android:exported="false" />
         <activity
-            android:name=".transaction.NewTransaction"
-            android:exported="false" />
-        <activity
             android:name=".activity.ComplainActivity"
             android:exported="false" />
         <activity
