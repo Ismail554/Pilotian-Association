@@ -30,7 +30,7 @@ public class Show_bill_adapter extends RecyclerView.Adapter<Show_bill_adapter.Bi
     @NonNull
     @Override
     public Show_bill_adapter.Bill_ShowViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.showbills, parent, false);
+        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_paid_bills, parent, false);
         return new Bill_ShowViewHolder(view);
     }
 
@@ -43,6 +43,9 @@ public class Show_bill_adapter extends RecyclerView.Adapter<Show_bill_adapter.Bi
         holder.lastDate_tv.setText(String.valueOf("Last Date: "+data.getLastDate()));
         holder.month_tv.setText(String.valueOf("Month: "+data.getMonth()));
         holder.year_tv.setText(String.valueOf("Year: "+data.getYear()));
+        holder.phone_tv.setText(String.valueOf("Phone: "+data.getPhone()));
+        holder.payDate_tv.setText(String.valueOf("Payment at:  "+data.getPaymentDate()));
+
 
         // Load image using Glide
         if (data.getImage() != null) {
@@ -95,8 +98,8 @@ public class Show_bill_adapter extends RecyclerView.Adapter<Show_bill_adapter.Bi
     }
 
     public class Bill_ShowViewHolder extends RecyclerView.ViewHolder {
-        TextView id_name_tv, amount_tv, lastDate_tv, month_tv, year_tv;
-        ImageView member_IV;
+        TextView id_name_tv, amount_tv, lastDate_tv, month_tv, year_tv, phone_tv, payDate_tv;
+        ImageView member_IV, print;
         public Bill_ShowViewHolder(@NonNull View itemView) {
             super(itemView);
             id_name_tv = itemView.findViewById(R.id.id_name_tv);
@@ -105,6 +108,9 @@ public class Show_bill_adapter extends RecyclerView.Adapter<Show_bill_adapter.Bi
             month_tv = itemView.findViewById(R.id.month_tv);
             year_tv = itemView.findViewById(R.id.year_tv);
             member_IV = itemView.findViewById(R.id.member_iv);
+            phone_tv = itemView.findViewById(R.id.phone_tv);
+            payDate_tv = itemView.findViewById(R.id.payDate_tv);
+            print = itemView.findViewById(R.id.billPrint);
         }
     }
 }

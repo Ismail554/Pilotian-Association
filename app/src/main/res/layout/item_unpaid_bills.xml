@@ -146,6 +146,37 @@
                 android:textSize="14sp"
                 android:background="@drawable/edittext_bg"
                 android:textStyle="italic" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="horizontal"
+                android:visibility="visible">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnUpdate"
+                    android:layout_width="12dp"
+                    android:paddingHorizontal="18dp"
+                    android:layout_height="wrap_content"
+                    android:text="Update"
+                    app:icon="@drawable/ic_update"
+                    app:iconSize="24dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="@color/green"
+                    android:textColor="@android:color/white"
+                    android:layout_marginEnd="8dp"/>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnCollection"
+                    android:layout_width="42dp"
+                    android:layout_height="wrap_content"
+                    android:text="Collection"
+                    app:icon="@drawable/ic_collectiin"
+                    app:iconSize="24dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="#ffae1a"
+                    android:textColor="@android:color/white" />
+            </LinearLayout>
 
 
         </LinearLayout>
