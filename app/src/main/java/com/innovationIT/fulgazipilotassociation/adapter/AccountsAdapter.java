@@ -40,6 +40,7 @@ public class AccountsAdapter extends RecyclerView.Adapter<AccountsAdapter.Accoun
         holder.accountNum_tv.setText("Phone: +88" +String.valueOf(accounts.getPhone()));
         holder.amount_tv.setText("Amount: " + String.valueOf(accounts.getAmount()));
         holder.createdAt_tv.setText("Generated at: "+ String.valueOf(accounts.getCreatedAt()));
+        holder.accountHolder.setText("Name:"+ String.valueOf(accounts.getName()));
     }
 
     @Override
@@ -48,7 +49,7 @@ public class AccountsAdapter extends RecyclerView.Adapter<AccountsAdapter.Accoun
     }
 
     public class AccountsViewHolder extends RecyclerView.ViewHolder {
-        private TextView account_type_badge, accountType_tv, accountNum_tv,amount_tv,createdAt_tv;
+        private TextView account_type_badge, accountType_tv, accountNum_tv,amount_tv,createdAt_tv, accountHolder;
         public AccountsViewHolder(@NonNull View itemView) {
             super(itemView);
             account_type_badge = itemView.findViewById(R.id.account_type_badge);
@@ -56,6 +57,7 @@ public class AccountsAdapter extends RecyclerView.Adapter<AccountsAdapter.Accoun
             accountNum_tv = itemView.findViewById(R.id.accountNum_tv);
             amount_tv = itemView.findViewById(R.id.amount_tv);
             createdAt_tv = itemView.findViewById(R.id.createdAt_tv);
+            accountHolder = itemView.findViewById(R.id.accountHolder_tv);
         }
     }
 }

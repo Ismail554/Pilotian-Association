@@ -19,19 +19,34 @@
         android:paddingEnd="8dp"
         android:paddingBottom="4dp">
 
-        <!-- Account Type Indicator -->
-        <TextView
-            android:id="@+id/account_type_badge"
-            android:layout_width="wrap_content"
+
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Accout type"
-            android:textStyle="italic"
-            android:background="@drawable/badge_bg"
-            android:alpha="0.7"
-            android:padding="4dp"
-            android:textColor="@color/white"
-            android:textSize="12sp"
-            android:visibility="visible"/>
+            android:orientation="horizontal">
+            <TextView
+                android:id="@+id/account_type_badge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Accout type"
+                android:textStyle="italic"
+                android:background="@drawable/badge_bg"
+                android:alpha="0.7"
+                android:padding="4dp"
+                android:textColor="@color/white"
+                android:textSize="12sp"
+                android:visibility="visible"/>
+            <TextView
+                android:id="@+id/accountType_tv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Bkash"
+                android:layout_marginStart="4dp"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="@color/colorGreen"/>
+        </LinearLayout>
+
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -39,14 +54,14 @@
             android:orientation="horizontal">
             <!-- Name/Account Name -->
             <TextView
-                android:id="@+id/accountType_tv"
+                android:id="@+id/accountHolder_tv"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Bkash"
+                android:text="Md Ismail hussaian"
                 android:layout_marginStart="4dp"
                 android:textSize="18sp"
-                android:textStyle="bold"
-                android:textColor="@color/colorRed"/>
+                android:textStyle="bold|italic"
+                android:textColor="#A9FF0015"/>
             <View
                 android:layout_width="0dp"
                 android:layout_height="1dp"

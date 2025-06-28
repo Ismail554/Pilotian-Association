@@ -120,10 +120,7 @@ public class AddTransactionActivity extends AppCompatActivity {
                     List<String> methodNames = new ArrayList<>();
                     for (Datum m : paymentMethods) methodNames.add(m.getName());
 
-                    ArrayAdapter<String> adapter = new ArrayAdapter<>(
-                            AddTransactionActivity.this,
-                            android.R.layout.simple_spinner_item,
-                            methodNames);
+                    ArrayAdapter<String> adapter = new ArrayAdapter<>(AddTransactionActivity.this, android.R.layout.simple_spinner_item, methodNames);
                     adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
                     spMethod.setAdapter(adapter);
 

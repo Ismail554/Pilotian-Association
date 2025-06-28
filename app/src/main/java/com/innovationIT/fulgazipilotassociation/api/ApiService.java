@@ -118,13 +118,14 @@ public interface ApiService {
             @Part("is_expatic") RequestBody is_expatic,
             @Part MultipartBody.Part image);
 
-    @GET("logout")
+    @POST("logout")
     Call<LogoutResponse> logout(
-        @Header("Authorization") String token);
+            @Header("Authorization") String token);
 
 
     @POST("accounts")
-    Call<AccountResponse> getAccount(@Header("Authorization") String token);
+    Call<AccountResponse> getAccount(
+            @Header("Authorization") String token);
 
     @FormUrlEncoded
     @POST("transactions")
@@ -269,7 +270,7 @@ public interface ApiService {
                                         @Field("id") int id);
 
     @GET("committee/profile")
-    Call<CommitteeProfileResponse> getCommitteeProfile();
+    Call<CommitteeProfileResponse> getCommitteeProfile(@Header("Authorization") String token);
 
 
     @FormUrlEncoded

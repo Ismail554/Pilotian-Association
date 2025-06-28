@@ -6,7 +6,7 @@
     android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#c3cbee"
+    android:background="#f0f3f5"
     android:layout_marginBottom="56dp"
     tools:context=".activity.CommitteeProfileActivity">
 
@@ -33,7 +33,6 @@
         android:fontFamily="@font/extrabolditalic"
         android:textSize="26sp"
         android:textColor="@color/white"
-        android:textStyle="bold"
         android:layout_centerHorizontal="true"
         android:layout_marginTop="90dp"/>
     <TextView
@@ -53,13 +52,15 @@
       android:src="@drawable/ic_mann"
       android:layout_centerHorizontal="true"
       android:layout_below="@+id/designation_tv"/>
+
     <androidx.cardview.widget.CardView
         android:id="@+id/infoCard"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@+id/profile_iv"
         android:layout_marginTop="32dp"
-        android:backgroundTint="@color/cardBackground"
+        app:cardCornerRadius="8dp"
+        android:backgroundTint="#f0f3f5"
         android:layout_margin="6dp"
         android:elevation="4dp"
         android:padding="4dp">
@@ -71,6 +72,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
                 android:orientation="vertical"
                 android:padding="10dp">
 
@@ -82,7 +84,8 @@
 
                 <TextView
                     android:id="@+id/id_tv"
-                    style="@style/ProfileValue" />
+                    style="@style/ProfileValue"
+                    android:layout_marginBottom="8dp"/>
 
                 <View style="@style/ProfileDivider" />
 

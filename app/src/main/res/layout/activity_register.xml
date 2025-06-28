@@ -68,14 +68,15 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:layout_marginBottom="8dp"
-                app:boxStrokeColor="?attr/colorPrimary"
-                android:hint="আপনার নাম (ইংরেজি)">
+                >
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etNameEnglish"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:background="@drawable/edittext_background"
                     android:inputType="textPersonName"
+                    android:hint="আপনার নাম (ইংরেজি)"
                     android:importantForAutofill="yes" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -99,21 +100,22 @@
 
             <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_height="52dp"
                 android:layout_marginTop="8dp"
                 android:layout_marginBottom="8dp"
-                app:boxStrokeColor="?attr/colorPrimary"
                 android:paddingStart="8dp"
-                app:endIconMode="dropdown_menu"
-                android:hint="Gender">
+                app:endIconMode="dropdown_menu">
 
                 <AutoCompleteTextView
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     android:id="@+id/etGender"
                     android:layout_width="match_parent"
-                    android:layout_height="50dp"
+                    android:layout_height="match_parent"
                     android:clickable="true"
-                    android:focusable="false"
-                    android:importantForAutofill="yes"
+                    android:paddingStart="8dp"
+                    android:hint="Gender"
+                    android:importantForAutofill="no"
                     android:inputType="none"
                     android:entries="@array/Gender"
                     tools:ignore="SpeakableTextPresentCheck" />
@@ -355,20 +357,22 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:layout_marginBottom="8dp"
+                android:hint="রক্তের গ্রুপ"
                 app:boxStrokeColor="?attr/colorPrimary"
-                app:endIconMode="dropdown_menu"
-                android:hint="   রক্তের গ্রুপ ">
+                app:endIconMode="dropdown_menu">
 
                 <AutoCompleteTextView
                     android:id="@+id/spinnerBloodGroup"
                     android:layout_width="match_parent"
-                    android:layout_height="50dp"
-                    android:clickable="true"
-                    android:focusable="false"
-                    android:importantForAutofill="yes"
+                    android:layout_height="wrap_content"
                     android:inputType="none"
+                    android:focusable="false"
+                    android:clickable="true"
+                    android:importantForAutofill="yes"
+                    android:paddingStart="8dp"
                     tools:ignore="SpeakableTextPresentCheck" />
             </com.google.android.material.textfield.TextInputLayout>
+
 
 
             <!-- Company/Business Name -->
@@ -442,8 +446,9 @@
                 <AutoCompleteTextView
                     android:id="@+id/etIsExpatriate"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="match_parent"
                     android:inputType="none"
+                    android:paddingStart="8dp"
                     android:importantForAutofill="no"
                     android:entries="@array/yes_no_options" />
             </com.google.android.material.textfield.TextInputLayout>

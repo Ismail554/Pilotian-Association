@@ -31,6 +31,7 @@ import com.innovationIT.fulgazipilotassociation.adapter.EventAdapter;
 import com.innovationIT.fulgazipilotassociation.api.ApiService;
 import com.innovationIT.fulgazipilotassociation.events.Datum;
 import com.innovationIT.fulgazipilotassociation.events.EventsResponse;
+import com.innovationIT.fulgazipilotassociation.utils.SessionManager;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -44,9 +45,7 @@ public class EventActivity extends AppCompatActivity {
     private EventAdapter adapter;
     private List<Datum> eventList = new ArrayList<>();
     private ProgressBar progressBar;
-
-    TextView eventID_tv, evTitle_tv, evDes_tv;
-    ImageView evImg_iv;
+    SessionManager sessionManager;
     ApiService apiService;
 
     private ExtendedFloatingActionButton addEventFab;
@@ -56,6 +55,7 @@ public class EventActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_event);
+
         addEventFab = findViewById(R.id.addEventFab);
 
         Toolbar toolbar = findViewById(R.id.toolbar);
@@ -71,59 +71,66 @@ public class EventActivity extends AppCompatActivity {
         addEventFab.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                startActivity(new Intent(EventActivity.this,AddEventActivity.class));
+                Intent intent = new Intent(EventActivity.this, AddEventActivity.class);
+                startActivity(intent);
             }
         });
 
         loadEvents();
-
-        //loadDataFromApi();
     }
 
-    private void loadDataFromApi() {
-        ApiService apiService = RetroficClient.getRetrofit().create(ApiService.class);
-        apiService.fetchEvents().enqueue(new Callback<EventsResponse>() {
-            @Override
-            public void onResponse(Call<EventsResponse> call, Response<EventsResponse> response) {
-                if (response.isSuccessful()){
-                    Toast.makeText(EventActivity.this, "Success", Toast.LENGTH_SHORT).show();
-                }else {
-                    Toast.makeText(EventActivity.this, "Response Error", Toast.LENGTH_SHORT).show();
-                }
-            }
-
-            @Override
-            public void onFailure(Call<EventsResponse> call, Throwable t) {
-                Log.d(TAG, "onFailure: "+t.getMessage());
-                Toast.makeText(EventActivity.this, "Server Error!", Toast.LENGTH_SHORT).show();
-            }
-        });
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Refresh events when returning from add/edit activities
+        loadEvents();
     }
 
     private void loadEvents() {
         showLoading(true);
+        Log.d("EventActivity", "Loading events from API...");
+        
         Call<EventsResponse> call = apiService.fetchEvents();
         call.enqueue(new Callback<EventsResponse>() {
             @Override
             public void onResponse(Call<EventsResponse> call, Response<EventsResponse> response) {
                 showLoading(false);
+                Log.d("EventActivity", "Response received - Code: " + response.code() + ", Success: " + response.isSuccessful());
+                
                 if (response.isSuccessful() && response.body() != null) {
                     EventsResponse eventsResponse = response.body();
+                    Log.d("EventActivity", "Response body received - Status: " + eventsResponse.getStatus());
+                    
                     if (response.code() == 200) {
                         eventList = eventsResponse.getData();
-                        setRecycler();
-                        Toast.makeText(EventActivity.this, "Success", Toast.LENGTH_SHORT).show();
-
+                        Log.d("EventActivity", "Events loaded: " + (eventList != null ? eventList.size() : 0) + " events");
+                        
                         if (eventList != null && !eventList.isEmpty()) {
+                            setRecycler();
+                            Toast.makeText(EventActivity.this, "Events loaded successfully", Toast.LENGTH_SHORT).show();
+                            
+                            // Log event details for debugging
+                            for (int i = 0; i < Math.min(eventList.size(), 3); i++) {
+                                Datum event = eventList.get(i);
+                                int imageCount = event.getImage() != null ? event.getImage().size() : 0;
+                                Log.d("EventActivity", "Event " + (i + 1) + ": " + event.getEventName() + 
+                                      " - Images: " + imageCount);
+                                
+                                // Log first image URL for debugging
+                                if (imageCount > 0 && event.getImage().get(0).getUrl() != null) {
+                                    Log.d("EventActivity", "  First image URL: " + event.getImage().get(0).getUrl());
+                                }
+                            }
                         } else {
+                            Log.w("EventActivity", "No events found in response");
                             showError("No events found");
                         }
-
-
                     } else {
+                        Log.e("EventActivity", "Server returned error code: " + response.code());
                         showError("Server returned code: " + response.code());
                     }
                 } else {
+                    Log.e("EventActivity", "Failed to get response from server - Code: " + response.code());
                     showError("Failed to get response from server");
                 }
             }
@@ -131,9 +138,12 @@ public class EventActivity extends AppCompatActivity {
             @Override
             public void onFailure(Call<EventsResponse> call, Throwable t) {
                 showLoading(false);
+                Log.e("EventActivity", "Network error: " + t.getMessage());
+                t.printStackTrace();
+                
                 String errorMessage = t.getMessage();
                 if (errorMessage != null && !errorMessage.isEmpty()) {
-                    showError("Error: ");
+                    showError("Network error: " + errorMessage);
                 } else {
                     showError("Network error occurred. Please check your connection.");
                 }

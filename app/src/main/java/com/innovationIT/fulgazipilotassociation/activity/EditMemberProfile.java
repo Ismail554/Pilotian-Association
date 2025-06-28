@@ -15,38 +15,23 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.innovationIT.fulgazipilotassociation.R;
-import com.innovationIT.fulgazipilotassociation.api.ApiService;
-import com.innovationIT.fulgazipilotassociation.member_model.Datum;
+import com.innovationIT.fulgazipilotassociation.memberProfile.Datum;
 
-public class EditMember_List extends AppCompatActivity {
-    private ApiService apiService;
-    private Datum datum;
-    EditMember_List binding;
-    public static final String MyPREFERENCES = "MyPrefs";
-    private String serviceIdTV, nameTV, fatherTV, motherTV, genderTV,
-            presentAddressTV, permanentAddressTV, phoneTV, emergencyPhoneTV,
-            emailTV, nidTV, bloodGroupTV, educationTV, companyNameTV, probashiTV,
-            companyAddressTV, designationTV, nominiTV, relWithNominiTV, nominiNID,nominiPhoneTV;
-
+public class EditMemberProfile extends AppCompatActivity {
     private EditText serviceIdET,nameET,fatherET,motherET,genderET,presentAddressET,permanentAddressET,phoneET,emergencyPhoneET,emailET,nidET,bloodGroupET,educationET,
             companyNameET,companyAddressET,designationET,probashiET,nomineeNameET,nomineeRelationET,nomineeNidET,nomineePhoneET;
     private TextView dobTV;
     private String userNameTV;
     private ImageView profileIV;
+    private Datum memberProfile;
     private SharedPreferences sharedPreferences;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_edit_member_profile);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
-
-        // Setup toolbar
         androidx.appcompat.widget.Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         if (getSupportActionBar() != null) {
@@ -54,29 +39,60 @@ public class EditMember_List extends AppCompatActivity {
             getSupportActionBar().setDisplayShowHomeEnabled(true);
         }
 
+        initializeViews();
         getProfileData();
-        loadProfile();
-        initializeEditText();
-
-        Intent intent = getIntent();
-
-        if (intent != null && intent.hasExtra("data")) {
-            Datum member = (Datum) intent.getSerializableExtra("data");
-            serviceIdET.setText(member.getUserId());
-            nameET.setText(member.getName());
-            fatherET.setText(member.getFatherName());
-            motherET.setText(member.getMotherName());
-
-
-        }
-
-
-
+        populateFields();
 
     }
 
-    private void initializeEditText() {
+    private void getProfileData() {
+        Intent intent = getIntent();
+        memberProfile = (Datum) intent.getSerializableExtra("profile");
+        if (memberProfile == null) {
+            // Handle case where no profile data is passed
+            finish();
+        }
+    }
+
+    private void populateFields() {
+        if (memberProfile != null) {
+            // Personal Info
+            serviceIdET.setText(String.valueOf(memberProfile.getId()));
+            nameET.setText(memberProfile.getName());
+            fatherET.setText(memberProfile.getFatherName());
+            motherET.setText(memberProfile.getMotherName());
+            genderET.setText(memberProfile.getGender());
+            dobTV.setText(memberProfile.getDob());
+            bloodGroupET.setText(memberProfile.getBloodGroup() != null ? memberProfile.getBloodGroup().toString() : "");
+            emailET.setText(memberProfile.getEmail() != null ? memberProfile.getEmail().toString() : "");
+            phoneET.setText(memberProfile.getPhone());
+            emergencyPhoneET.setText(memberProfile.getEmergencyPhone());
+
+            // Address
+            presentAddressET.setText(memberProfile.getPresentAddress());
+            permanentAddressET.setText(memberProfile.getPermanentAddress());
+
+            // Education and Job
+            educationET.setText(memberProfile.getEducation() != null ? memberProfile.getEducation().toString() : "");
+            companyNameET.setText(memberProfile.getCompanyOrBusinessName());
+            companyAddressET.setText(memberProfile.getCompanyOrBusinessAddress());
+            designationET.setText(memberProfile.getDesignation());
+            probashiET.setText(memberProfile.getIsExpatic() != null ? (memberProfile.getIsExpatic() == 1 ? "Yes" : "No") : "");
+
+            // Nominee Info
+            nomineeNameET.setText(memberProfile.getNominiName());
+            nomineeRelationET.setText(memberProfile.getRelWithNomini());
+            nomineeNidET.setText(memberProfile.getNominiIdentityNo());
+            nomineePhoneET.setText(memberProfile.getNominiPhone());
+
+            // NID
+            nidET.setText(memberProfile.getNidOrBirthOrPassNo());
+        }
+    }
+
+    private void initializeViews() {
         // Personal Info
+        serviceIdET = findViewById(R.id.serviceIdET);
         nameET = findViewById(R.id.nameET);
         fatherET = findViewById(R.id.fatherET);
         motherET = findViewById(R.id.motherET);
@@ -100,20 +116,15 @@ public class EditMember_List extends AppCompatActivity {
 
         // Nominee Info
         nomineeNameET = findViewById(R.id.nomineeNameET);
+        nomineeRelationET = findViewById(R.id.nomineeRelationET);
+        nomineeNidET = findViewById(R.id.nomineeNidET);
+        nomineePhoneET = findViewById(R.id.nomineePhoneET);
 
+        // NID
+        nidET = findViewById(R.id.nidET);
 
-        // ID Field
-        serviceIdET = findViewById(R.id.serviceIdET);
-    }
-
-    private void loadProfile() {
-    }
-
-    private void getProfileData() {
-
-
-
-
+        // Profile Image
+        profileIV = findViewById(R.id.profileIV);
     }
 
     @Override

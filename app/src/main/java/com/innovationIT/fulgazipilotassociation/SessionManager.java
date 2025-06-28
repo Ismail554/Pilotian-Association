@@ -6,6 +6,7 @@ import android.content.SharedPreferences;
 public class SessionManager {
     private static final String PREF_NAME = "user_session";
     private static final String KEY_TOKEN = "access_token";
+
     private final SharedPreferences sharedPreferences;
     private final SharedPreferences.Editor editor;
 

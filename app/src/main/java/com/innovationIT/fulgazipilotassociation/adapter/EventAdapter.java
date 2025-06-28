@@ -4,7 +4,9 @@ import android.app.AlertDialog;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.graphics.drawable.Drawable;
 import android.provider.CalendarContract;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -14,9 +16,10 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.viewpager2.widget.ViewPager2;
 
-import com.bumptech.glide.Glide;
 import com.innovationIT.fulgazipilotassociation.R;
 import com.innovationIT.fulgazipilotassociation.RetroficClient;
 import com.innovationIT.fulgazipilotassociation.activity.AddEventActivity;
@@ -25,8 +28,10 @@ import com.innovationIT.fulgazipilotassociation.activity.EventActivity;
 import com.innovationIT.fulgazipilotassociation.api.ApiService;
 import com.innovationIT.fulgazipilotassociation.events.Datum;
 import com.innovationIT.fulgazipilotassociation.events.EventsResponse;
+import com.innovationIT.fulgazipilotassociation.events.Image;
 import com.innovationIT.fulgazipilotassociation.login.LogoutResponse;
 import com.innovationIT.fulgazipilotassociation.utils.SessionManager;
+import com.squareup.picasso.Picasso;
 
 import java.util.List;
 
@@ -55,22 +60,20 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
     @Override
     public void onBindViewHolder(@NonNull EventAdapter.EventViewHolder holder, int position) {
         Datum datum = events.get(position);
-
         holder.eventID_TV.setText("Event ID: " + datum.getId());
         holder.eventTitle_TV.setText(datum.getEventName());
         holder.evDes_TV.setText(datum.getDescription());
 
-        //Glide.with(context).load(datum.getImage()).into(holder.evImg_IV);
-
-        if (datum.getImage() != null) {
-            Glide.with(context)
-                    .load(datum.getImage())
-                    .placeholder(R.drawable.ic_profile)
-                    .error(R.drawable.gallery_vec)
-                    .into(holder.evImg_IV);
+        List<Image> imageList = datum.getImage();
+        if (imageList != null && !imageList.isEmpty()) {
+            EventImageSliderAdapter sliderAdapter = new EventImageSliderAdapter(context, imageList);
+            holder.imageSlider.setAdapter(sliderAdapter);
         } else {
-            holder.evImg_IV.setImageResource(R.drawable.gallery_vec);
+            holder.imageCountBadge.setText("0");
         }
+
+
+
 
         holder.deleteButton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -103,6 +106,31 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
                 context.startActivity(intent);
             }
         });
+//        ViewPager2 imageSlider = holder.itemView.findViewById(R.id.eventImg_IV);
+//        List<Image> imageList = datum.getImage();
+//        if (imageList != null && !imageList.isEmpty()) {
+//            EventImageSliderAdapter sliderAdapter = new EventImageSliderAdapter(context, imageList);
+//            imageSlider.setAdapter(sliderAdapter);
+//        }
+
+//        holder.evImg_IV.setOnClickListener(new View.OnClickListener() {
+//            @Override
+//            public void onClick(View v) {
+//                int imageCount = datum.getImage() != null ? datum.getImage().size() : 0;
+//                String message = "Event: " + datum.getEventName() + "\n";
+//                message += "Total Images: " + imageCount + "\n";
+//
+//                if (imageCount > 0) {
+//                    message += "First Image: " + datum.getImage().get(0).getUrl();
+//                    if (imageCount > 1) {
+//                        message += "\n(+" + (imageCount - 1) + " more images)";
+//                    }
+//                }
+//
+//                Toast.makeText(context, message, Toast.LENGTH_LONG).show();
+//                Log.d("EventAdapter", "Image clicked for event: " + datum.getEventName() + " with " + imageCount + " images");
+//            }
+//        });
 
     }
 
@@ -137,19 +165,26 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
         return events.size();
     }
 
+    public void updateEvents(List<Datum> newEvents) {
+        this.events = newEvents;
+        notifyDataSetChanged();
+        Log.d("EventAdapter", "Events list updated with " + newEvents.size() + " events");
+    }
+
     public static class EventViewHolder extends RecyclerView.ViewHolder {
-        public TextView eventID_TV, eventTitle_TV, evDes_TV;
-        public  ImageView evImg_IV;
+        public TextView eventID_TV, eventTitle_TV, evDes_TV, imageCountBadge;
         public ImageButton deleteButton,editButton;
+        public ViewPager2 imageSlider;
         public EventViewHolder(@NonNull View itemView) {
             super(itemView);
 
-            evImg_IV = itemView.findViewById(R.id.eventImg_IV);
             eventID_TV = itemView.findViewById(R.id.eventsID_tv);
             eventTitle_TV = itemView.findViewById(R.id.eventTitle_tv);
             evDes_TV = itemView.findViewById(R.id.eventDescription_tv);
             deleteButton = itemView.findViewById(R.id.deleteButton);
             editButton = itemView.findViewById(R.id.editButton);
+            imageCountBadge = itemView.findViewById(R.id.imageCountBadge);
+            imageSlider = itemView.findViewById(R.id.eventImg_IV);
         }
     }
 }

@@ -1,21 +1,22 @@
 package com.innovationIT.fulgazipilotassociation.activity;
 
+import static com.innovationIT.fulgazipilotassociation.activity.MainActivity.sessionManager;
+
 import android.os.Bundle;
+import android.util.Log;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 import com.innovationIT.fulgazipilotassociation.R;
 import com.innovationIT.fulgazipilotassociation.RetroficClient;
 import com.innovationIT.fulgazipilotassociation.api.ApiService;
 import com.innovationIT.fulgazipilotassociation.model.committeeprofile.CommitteeProfileResponse;
 import com.innovationIT.fulgazipilotassociation.model.committeeprofile.Datum;
+import com.innovationIT.fulgazipilotassociation.model.committeeprofile.Image;
 import com.squareup.picasso.Picasso;
 
 import java.util.ArrayList;
@@ -27,7 +28,10 @@ import retrofit2.Callback;
 import retrofit2.Response;
 
 public class CommitteeProfileActivity extends AppCompatActivity {
-    TextView name, id, fatherName, motherName, dob, gender,designation, presentAddress, permanetAddress, phone, email, nid, bloodGroup, education;
+
+    TextView name, id, fatherName, motherName, dob, gender, designation,
+            presentAddress, permanetAddress, phone, email, nid,
+            bloodGroup, education, userName, topDesignation;
     CircleImageView profile;
     ApiService apiService;
     List<Datum> profileData = new ArrayList<>();
@@ -37,80 +41,106 @@ public class CommitteeProfileActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_committee_profile);
+
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-            getSupportActionBar().setDisplayShowHomeEnabled(false);
+        }
+
+        int userType = sessionManager.getUserType();
+        if (userType != 2) {
+            Toast.makeText(this, "Only committee members can access this profile", Toast.LENGTH_LONG).show();
+            finish();
+            return;
         }
 
         initializeViews();
-        loadProfie();
-
-
+        loadProfile();
     }
 
-    private void loadProfie() {
+    private void loadProfile() {
+        String token = sessionManager.getToken();
+
+        if (token == null || token.isEmpty()) {
+            Toast.makeText(this, "No valid session found", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
         apiService = RetroficClient.getRetrofit().create(ApiService.class);
-        Call<CommitteeProfileResponse> call = apiService.getCommitteeProfile();
+        Call<CommitteeProfileResponse> call = apiService.getCommitteeProfile("Bearer " + token);
         call.enqueue(new Callback<CommitteeProfileResponse>() {
             @Override
             public void onResponse(Call<CommitteeProfileResponse> call, Response<CommitteeProfileResponse> response) {
-                if (response.isSuccessful() && response.body() !=null) {
-                    CommitteeProfileResponse committeeProfileResponse = response.body();
-                    if (response.code() == 200) {
-                        profileData = committeeProfileResponse.getData();
-                        for (Datum committee : profileData) {
-                            id.setText(String.valueOf(committee.getId()));
-                            name.setText(committee.getName());
-                            fatherName.setText(committee.getFatherName());
-                            motherName.setText(committee.getMotherName());
-                            dob.setText(committee.getDob());
-                            gender.setText(committee.getGender());
-                            designation.setText(committee.getDesignation());
-                            presentAddress.setText(committee.getPresentAddress());
-                            permanetAddress.setText(committee.getPermanentAddress());
-                            phone.setText(committee.getPhone());
-                            email.setText(String.valueOf(committee.getEmail()));
-                            education.setText(String.valueOf(committee.getEducation()));
-
-                            // Handle image safely
-                            if (committee.getImage() != null) {
-                                Object imageObj = committee.getImage();
-                                if (imageObj instanceof String) {
-                                    String imageUrl = (String) imageObj;
-                                    Picasso.get()
-                                            .load(imageUrl)
-                                            .placeholder(R.drawable.ic_profile)
-                                            .error(R.drawable.ic_profile)
-                                            .into(profile);
-                                }
-                            } else {
-                                profile.setImageResource(R.drawable.ic_profile);
-                            }
-                        }
+                if (response.isSuccessful() && response.body() != null && response.body().getData() != null) {
+                    profileData = response.body().getData();
+                    if (!profileData.isEmpty()) {
+                        populateProfileData(profileData.get(0));
+                    } else {
+                        Toast.makeText(CommitteeProfileActivity.this, "No profile data found", Toast.LENGTH_SHORT).show();
                     }
                 } else {
-                    String erroMessage = "Failed to load profile";
-                    if(response.code() == 400)
-                        erroMessage = "Not for admin";
+                    Toast.makeText(CommitteeProfileActivity.this, "Failed to load profile", Toast.LENGTH_LONG).show();
+                    Log.e("CommitteeProfile", "Response Error: " + response.code());
                 }
-                }
+            }
 
             @Override
             public void onFailure(Call<CommitteeProfileResponse> call, Throwable t) {
-                        Toast.makeText(CommitteeProfileActivity.this, "Check your internet", Toast.LENGTH_SHORT).show();
-                    }
+                Toast.makeText(CommitteeProfileActivity.this, "Check your internet connection", Toast.LENGTH_SHORT).show();
+                t.printStackTrace();
+            }
         });
+    }
 
+    private void populateProfileData(Datum committee) {
+        try {
+            userName.setText(safeString(committee.getName()));
+            topDesignation.setText(safeString(committee.getDesignation()));
+            id.setText(safeString(committee.getId()));
+            name.setText(safeString(committee.getName()));
+            fatherName.setText(safeString(committee.getFatherName()));
+            motherName.setText(safeString(committee.getMotherName()));
+            dob.setText(safeString(committee.getDob()));
+            gender.setText(safeString(committee.getGender()));
+            designation.setText(safeString(committee.getDesignation()));
+            presentAddress.setText(safeString(committee.getPresentAddress()));
+            permanetAddress.setText(safeString(committee.getPermanentAddress()));
+            phone.setText(safeString(committee.getPhone()));
+            email.setText(committee.getEmail() != null ? committee.getEmail().toString() : "N/A");
+            nid.setText(safeString(committee.getNidOrBirthOrPassNo()));
+            bloodGroup.setText(committee.getBloodGroup() != null ? committee.getBloodGroup().toString() : "N/A");
+            education.setText(committee.getEducation() != null ? committee.getEducation().toString() : "N/A");
 
+            // Handle profile image
+            List<Image> imageList = committee.getImage();
+            if (imageList != null && !imageList.isEmpty() && imageList.get(0).getUrl() != null) {
+                Picasso.get()
+                        .load(imageList.get(0).getUrl())
+                        .placeholder(R.drawable.ic_profile)
+                        .error(R.drawable.ic_profile)
+                        .into(profile);
+            } else {
+                profile.setImageResource(R.drawable.ic_profile);
+            }
+
+            Toast.makeText(this, "Profile loaded successfully", Toast.LENGTH_SHORT).show();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            Toast.makeText(this, "Error loading profile data", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private String safeString(Object value) {
+        return value != null ? value.toString() : "N/A";
     }
 
     private void initializeViews() {
-        name = findViewById(R.id.name_et);
+        name = findViewById(R.id.name_tv);
         id = findViewById(R.id.id_tv);
         fatherName = findViewById(R.id.father_tv);
-        motherName= findViewById(R.id.mother_tv);
+        motherName = findViewById(R.id.mother_tv);
         dob = findViewById(R.id.dateOfBirth_tv);
         gender = findViewById(R.id.gender_tv);
         designation = findViewById(R.id.designation_tv);
@@ -121,7 +151,14 @@ public class CommitteeProfileActivity extends AppCompatActivity {
         nid = findViewById(R.id.nid_tv);
         bloodGroup = findViewById(R.id.bloodGroup_tv);
         education = findViewById(R.id.education_tv);
+        profile = findViewById(R.id.profile_iv);
+        userName = findViewById(R.id.userName_tv);
+        topDesignation = findViewById(R.id.designation_tv);
+    }
 
-
+    @Override
+    public boolean onSupportNavigateUp() {
+        onBackPressed();
+        return true;
     }
 }

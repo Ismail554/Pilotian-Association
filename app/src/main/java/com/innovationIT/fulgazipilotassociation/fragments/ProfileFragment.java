@@ -208,42 +208,63 @@ public class ProfileFragment extends Fragment {
         });
     }
 
-    String token = sessionManager.getToken();
+
     private void performLogout() {
-        apiService =RetroficClient.getRetrofit().create(ApiService.class);
-        Call<LogoutResponse> call = apiService.logout(token);
+        String token = sessionManager.getToken();
+        
+        // Check if token exists
+        if (token == null || token.isEmpty()) {
+            Toast.makeText(getContext(), "No valid session found", Toast.LENGTH_SHORT).show();
+            // Still clear local data and redirect to login
+            clearLocalDataAndRedirect();
+            return;
+        }
+        
+        // Add Bearer prefix to token
+        String bearerToken = "Bearer " + token;
+        
+        apiService = RetroficClient.getRetrofit().create(ApiService.class);
+        Call<LogoutResponse> call = apiService.logout(bearerToken);
+        
         call.enqueue(new Callback<LogoutResponse>() {
             @Override
             public void onResponse(Call<LogoutResponse> call, Response<LogoutResponse> response) {
-                if(response.isSuccessful()){
-                    sessionManager.clearSession();
-                    requireActivity().getSharedPreferences("UserPrefs", 0).edit().clear().apply();
-                    Intent intent = new Intent(getActivity(), LoginActivity.class);
-                    startActivity(intent);
-                    requireActivity().finish();
+                if (response.isSuccessful() && response.body() != null) {
+                    LogoutResponse logoutResponse = response.body();
+                    Toast.makeText(getContext(), "Logged out successfully", Toast.LENGTH_SHORT).show();
+                } else {
+                    // Even if API call fails, we should still logout locally
+                    Toast.makeText(getContext(), "Logout completed", Toast.LENGTH_SHORT).show();
                 }
+                
+                // Always clear local data and redirect regardless of API response
+                clearLocalDataAndRedirect();
             }
 
             @Override
             public void onFailure(Call<LogoutResponse> call, Throwable t) {
-
+                // Log the error for debugging
+                Log.e("LogoutError", "Logout failed: " + t.getMessage());
+                
+                // Even if API call fails, we should still logout locally
+                Toast.makeText(getContext(), "Logout completed", Toast.LENGTH_SHORT).show();
+                clearLocalDataAndRedirect();
             }
         });
-
-
+    }
+    
+    private void clearLocalDataAndRedirect() {
         // Clear session
-//        sessionManager.clearSession();
-//        // Clear user preferences
-//        requireActivity()
-//                .getSharedPreferences("UserPrefs", 0)
-//                .edit()
-//                .clear()
-//                .apply();
-//        // Navigate to login screen
-//        Intent intent = new Intent(getActivity(), LoginActivity.class);
-//        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-//        startActivity(intent);
-//        requireActivity().finish();
+        sessionManager.clearSession();
+        
+        // Clear user preferences
+        requireActivity().getSharedPreferences("UserPrefs", 0).edit().clear().apply();
+        
+        // Navigate to login screen
+        Intent intent = new Intent(getActivity(), LoginActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        requireActivity().finish();
     }
 
     private void saveProfilePicture(Bitmap bitmap) {

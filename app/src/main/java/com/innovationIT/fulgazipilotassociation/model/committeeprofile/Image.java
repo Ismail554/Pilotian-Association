@@ -7,9 +7,6 @@ public class Image {
     @SerializedName("url")
     @Expose
     private String url;
-    @SerializedName("file_name")
-    @Expose
-    private String fileName;
 
     public String getUrl() {
         return url;
@@ -18,14 +15,4 @@ public class Image {
     public void setUrl(String url) {
         this.url = url;
     }
-
-    public String getFileName() {
-        return fileName;
-    }
-
-    public void setFileName(String fileName) {
-        this.fileName = fileName;
-    }
-
-
 }

@@ -3,6 +3,8 @@ package com.innovationIT.fulgazipilotassociation.model.committeeprofile;
 import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
 
+import java.util.List;
+
 public class Datum {
     @SerializedName("id")
     @Expose
@@ -51,13 +53,22 @@ public class Datum {
     private Object education;
     @SerializedName("image")
     @Expose
-    private Image image;
+    private List<Image> image;
     @SerializedName("created_by_ip")
     @Expose
     private String createdByIp;
+    @SerializedName("facebook_url")
+    @Expose
+    private Object facebookUrl;
+    @SerializedName("instagram_url")
+    @Expose
+    private Object instagramUrl;
+    @SerializedName("twitter_url")
+    @Expose
+    private Object twitterUrl;
     @SerializedName("updated_by_ip")
     @Expose
-    private String updatedByIp;
+    private Object updatedByIp;
     @SerializedName("created_at")
     @Expose
     private String createdAt;
@@ -184,12 +195,11 @@ public class Datum {
     public void setEducation(Object education) {
         this.education = education;
     }
-
-    public Image getImage() {
+    public List<Image> getImage() {
         return image;
     }
 
-    public void setImage(Image image) {
+    public void setImage(List<Image> image) {
         this.image = image;
     }
 
@@ -201,11 +211,35 @@ public class Datum {
         this.createdByIp = createdByIp;
     }
 
-    public String getUpdatedByIp() {
+    public Object getFacebookUrl() {
+        return facebookUrl;
+    }
+
+    public void setFacebookUrl(Object facebookUrl) {
+        this.facebookUrl = facebookUrl;
+    }
+
+    public Object getInstagramUrl() {
+        return instagramUrl;
+    }
+
+    public void setInstagramUrl(Object instagramUrl) {
+        this.instagramUrl = instagramUrl;
+    }
+
+    public Object getTwitterUrl() {
+        return twitterUrl;
+    }
+
+    public void setTwitterUrl(Object twitterUrl) {
+        this.twitterUrl = twitterUrl;
+    }
+
+    public Object getUpdatedByIp() {
         return updatedByIp;
     }
 
-    public void setUpdatedByIp(String updatedByIp) {
+    public void setUpdatedByIp(Object updatedByIp) {
         this.updatedByIp = updatedByIp;
     }
 
@@ -224,4 +258,5 @@ public class Datum {
     public void setUpdatedAt(String updatedAt) {
         this.updatedAt = updatedAt;
     }
+
 }

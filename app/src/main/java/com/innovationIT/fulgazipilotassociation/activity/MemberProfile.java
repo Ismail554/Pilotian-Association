@@ -1,10 +1,11 @@
-package com.innovationIT.fulgazipilotassociation;
+package com.innovationIT.fulgazipilotassociation.activity;
 
 import static android.content.ContentValues.TAG;
 
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.provider.ContactsContract;
 import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
@@ -15,7 +16,9 @@ import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
-import com.innovationIT.fulgazipilotassociation.activity.EditMember_List;
+import com.innovationIT.fulgazipilotassociation.R;
+import com.innovationIT.fulgazipilotassociation.RetroficClient;
+import com.innovationIT.fulgazipilotassociation.activity.EditMemberProfile;
 import com.innovationIT.fulgazipilotassociation.api.ApiService;
 import com.innovationIT.fulgazipilotassociation.memberProfile.Datum;
 import com.innovationIT.fulgazipilotassociation.memberProfile.MemberProfileResponse;
@@ -41,6 +44,7 @@ public class MemberProfile extends AppCompatActivity {
     private SharedPreferences sharedPreferences;
     private List<Datum> profileData= new ArrayList<>();
     private SessionManager sessionManager;
+    private Datum currentMemberProfile; // Store the current member profile
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -61,8 +65,13 @@ public class MemberProfile extends AppCompatActivity {
         editBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(MemberProfile.this, EditMember_List.class);
-                startActivity(intent);
+                if (currentMemberProfile != null) {
+                    Intent intent = new Intent(MemberProfile.this, EditMemberProfile.class);
+                    intent.putExtra("profile", currentMemberProfile);
+                    startActivity(intent);
+                } else {
+                    Toast.makeText(MemberProfile.this, "Profile data not loaded yet", Toast.LENGTH_SHORT).show();
+                }
             }
         });
 
@@ -115,6 +124,11 @@ public class MemberProfile extends AppCompatActivity {
 
 
                             for (Datum member: profileData) {
+                                // Store the first member profile for editing
+                                if (currentMemberProfile == null) {
+                                    currentMemberProfile = member;
+                                }
+                                
                                 // Set values to TextViews
                                 serviceIdTV.setText(String.valueOf(member.getId()));
                                 nameTV.setText(member.getName());

@@ -73,6 +73,7 @@ public class SessionManager {
     }
 
     public int getUserType() {
+
         return pref.getInt(KEY_USER_TYPE, 0);
     }
 

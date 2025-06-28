@@ -12,6 +12,7 @@
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="90dp"
+        android:paddingTop="24dp"
         android:background="@color/toolbar"
         app:title="New Transaction"
         app:titleTextColor="@android:color/white"
@@ -82,25 +83,16 @@
                         android:textColor="@color/black"
                         android:layout_marginBottom="4dp" />
 
-                    <com.google.android.material.textfield.TextInputLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        app:boxStrokeWidth="1dp"
-                        app:boxStrokeColor="@color/red_800"
-                        android:background="@drawable/edittext_background"
-                        android:hint="Debit/Credit"
-                        app:endIconMode="dropdown_menu">
+
                         <Spinner
                             android:id="@+id/DrOrCr"
                             android:layout_width="match_parent"
                             android:layout_height="48dp"
                             android:inputType="none"
-                            android:backgroundTint="@android:color/transparent"
-                            android:importantForAutofill="yes"
-
+                            android:autofillHints="Select Type"
+                            android:background="@drawable/edittext_background"
                             android:paddingStart="8dp"
                             android:paddingEnd="8dp" />
-                    </com.google.android.material.textfield.TextInputLayout>
                 </LinearLayout>
             </LinearLayout>
 
@@ -125,23 +117,18 @@
                         android:textColor="@color/black"
                         android:layout_marginBottom="4dp" />
 
-                    <com.google.android.material.textfield.TextInputLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:hint="Select Method"
-                        android:background="@drawable/edittext_background"
-                        app:endIconMode="dropdown_menu">
+
                         <Spinner
                             android:id="@+id/etMethod"
                             android:layout_width="match_parent"
                             android:layout_height="48dp"
                             android:inputType="none"
-                            android:backgroundTint="@android:color/transparent"
-                            android:importantForAutofill="yes"
-                            android:background="@null"
+                            android:dropDownSelector="@drawable/ic_print"
+                            android:importantForAutofill="auto"
+                            android:background="@drawable/edittext_background"
                             android:paddingStart="8dp"
                             android:paddingEnd="8dp" />
-                    </com.google.android.material.textfield.TextInputLayout>
+
                 </LinearLayout>
 
                 <Space
@@ -189,6 +176,7 @@
                 android:layout_height="48dp"
                 android:hint="Type member name/number"
                 android:paddingStart="8dp"
+                android:maxLines="1"
                 android:textSize="14sp"
                 android:background="@drawable/edittext_background"
                 android:textColor="@color/black"
