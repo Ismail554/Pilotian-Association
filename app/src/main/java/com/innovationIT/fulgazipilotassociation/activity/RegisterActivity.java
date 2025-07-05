@@ -49,59 +49,24 @@ public class RegisterActivity extends AppCompatActivity {
 
     private ApiService apiService;
 
-    // Personal Information
-    private TextInputEditText etNameEnglish, etNameBangla, etFatherName, etMotherName;
+    private TextInputEditText etNameEnglish, etNameBangla, etFatherName, etMotherName,
+            etDateOfBirth, etNationalID, etEducation,
+            etMobileNumber, etEmergencyMobile, etEmail,
+            etPresentAddress, etPermanentAddress,
+            etBusinessName, etBusinessAddress, etDesignation,
+            etNomineeNameEnglish, etNomineeNameBangla, etNomineeRelation, etNomineeNID, etNomineePhone,
+            etPassword;
+    private AutoCompleteTextView etGender, spinnerBloodGroup, etIsExpatriate;
     private ImageView ivProfilePhoto;
-    private AutoCompleteTextView etGender;
-    private MaterialButton btnSelectPhoto;
-
-    // Contact Information
-    private TextInputEditText etMobileNumber, etEmergencyMobile, etEmail;
-
-
-    // Address Information
-    private TextInputEditText etPresentAddress;
-    private TextInputEditText etPermanentAddress;
-
-    // Additional Information
-    private TextInputEditText etDateOfBirth;
-    private TextInputEditText etNationalID;
-    private TextInputEditText etEducation;
-    private AutoCompleteTextView spinnerBloodGroup; // Correctly declared as AutoCompleteTextView
-    private AutoCompleteTextView etIsExpatriate; // Correctly declared as AutoCompleteTextView
-
-    // Company/Business Information
-    private TextInputEditText etBusinessName;
-    private TextInputEditText etBusinessAddress;
-    private TextInputEditText etDesignation;
-
-    // Nominee Information
-    private TextInputEditText etNomineeNameEnglish;
-    private TextInputEditText etNomineeNameBangla;
-    private TextInputEditText etNomineeRelation;
-    private TextInputEditText etNomineeNID;
-    private TextInputEditText etNomineePhone;
-
-    // Other UI elements
-    private MaterialButton btnSubmit;
-
-    // For image selection
-    private ActivityResultLauncher<Intent> pickImageLauncher;
+    private MaterialButton btnSelectPhoto, btnSubmit;
     private Uri selectedImageUri;
-
-    // For password field
-    private TextInputEditText etPassword;
+    private ActivityResultLauncher<Intent> pickImageLauncher;
 
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_register);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
 
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
@@ -409,10 +374,6 @@ public class RegisterActivity extends AppCompatActivity {
                 btnSubmit.setEnabled(true);
                 return;
             }
-        } else {
-            showToast("Profile image is missing.");
-            btnSubmit.setEnabled(true);
-            return;
         }
 
         // Create RequestBody for each text field

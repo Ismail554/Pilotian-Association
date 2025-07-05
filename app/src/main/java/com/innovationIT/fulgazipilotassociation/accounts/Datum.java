@@ -16,6 +16,9 @@ public class Datum {
     @SerializedName("name")
     @Expose
     private String name;
+    @SerializedName("member_id")
+    @Expose
+    private Object memberId;
     @SerializedName("phone")
     @Expose
     private String phone;
@@ -51,14 +54,22 @@ public class Datum {
     }
 
     public String getName() {
+
         return name;
     }
 
     public void setName(String name) {
         this.name = name;
     }
+    public Object getMemberId() {
+        return memberId;
+    }
+    public void setMemberId(Object memberId) {
+        this.memberId = memberId;
+    }
 
     public String getPhone() {
+
         return phone;
     }
 

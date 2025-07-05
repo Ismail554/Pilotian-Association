@@ -20,6 +20,7 @@ import androidx.appcompat.widget.Toolbar;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.firebase.messaging.FirebaseMessaging;
+import com.innovationIT.fulgazipilotassociation.fragments.Role_assign;
 import com.innovationIT.fulgazipilotassociation.utils.SessionManager;
 import com.innovationIT.fulgazipilotassociation.classess.CommitteeList;
 import com.innovationIT.fulgazipilotassociation.R;
@@ -76,8 +77,8 @@ public class MainActivity extends AppCompatActivity {
         // Set click listeners for dashboard cards
         profileCard.setOnClickListener(v -> {
             int userType = sessionManager.getUserType();
-            if (userType == 2) {  // Only Committee users (type 2) can access committee profile
-                Intent intent = new Intent(MainActivity.this, CommitteeProfileActivity.class);
+            if (userType == 2 && userType == 3) {
+                Intent intent = new Intent(MainActivity.this, MemberProfile.class);
                 startActivity(intent);
             } else if (userType == 1) {  // Admin users (type 1) - show general profile fragment
                 // Admin users don't have a specific profile API, so show the general profile fragment
@@ -88,9 +89,7 @@ public class MainActivity extends AppCompatActivity {
                         .replace(R.id.mainFragment, new ProfileFragment())
                         .commit();
                 bottomNav.setSelectedItemId(R.id.nav_profile);
-            } else if (userType == 3) {  // Regular members (type 3)
-                Intent intent = new Intent(MainActivity.this, MemberProfile.class);
-                startActivity(intent);
+
             } else {
                 Toast.makeText(this, "Unknown user type", Toast.LENGTH_SHORT).show();
             }
@@ -129,7 +128,7 @@ public class MainActivity extends AppCompatActivity {
             Toast.makeText(this, "Waiting members ", Toast.LENGTH_SHORT).show();
         });
         complainCard.setOnClickListener(v -> {
-           Intent intent = new Intent(MainActivity.this, ComplainActivity.class);
+           Intent intent = new Intent(MainActivity.this, NewCommittee.class);
            startActivity(intent);
             Toast.makeText(this, "Make your complain.", Toast.LENGTH_SHORT).show();
         });
@@ -149,7 +148,7 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 String meetLink = "https://meet.google.com";
-                openLink(meetLink);
+                Goto(meetLink);
             }
         });
 
@@ -157,7 +156,7 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 String zoomLink = "https://zoom.us/join";
-                openLink(zoomLink);
+                Goto(zoomLink);
             }
         });
 
@@ -165,7 +164,7 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 String whatsappLink = "https://wa.me/+8801823396739";
-                openLink(whatsappLink);
+                Goto(whatsappLink);
             }
         });
 
@@ -173,11 +172,13 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 String facebookLink = "https://www.facebook.com/groups/pilotian2007";
-                openLink(facebookLink);
+                Goto(facebookLink);
             }
         });
 
-        // Web links section
+
+
+        // Web links section 
         View nidServiceCard = findViewById(R.id.nidService);
         View govWebsiteCard = findViewById(R.id.govService);
         View emergencyCard = findViewById(R.id.hopitalService);
@@ -185,7 +186,7 @@ public class MainActivity extends AppCompatActivity {
         View memberListCard = findViewById(R.id.serviceTab);
 
         nidServiceCard.setOnClickListener(v -> {
-            String nidLink = "https://nidw.gov.bd/";
+            String nidLink = "https://services.nidw.gov.bd/nid-pub/";
             openLink(nidLink);
         });
 
@@ -200,7 +201,7 @@ public class MainActivity extends AppCompatActivity {
         });
 
         fireServiceCard.setOnClickListener(v -> {
-            String fireServiceLink = "https://www.fireservice.gov.bd/";
+            String fireServiceLink = "http://fireservice.fulgazi.feni.gov.bd/";
             openLink(fireServiceLink);
         });
 
@@ -210,10 +211,19 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
-    private void openLink(String url) {
+    private void Goto(String url) {
         try {
             Intent intent = new Intent(Intent.ACTION_VIEW);
             intent.setData(Uri.parse(url));
+            startActivity(intent);
+        } catch (Exception e) {
+            Toast.makeText(this, "Could not open link", Toast.LENGTH_SHORT).show();
+        }
+    }
+    private void openLink(String url) {
+        try {
+            Intent intent = new Intent(this, WebViewActivity.class);
+            intent.putExtra("url", url);
             startActivity(intent);
         } catch (Exception e) {
             Toast.makeText(this, "Could not open link", Toast.LENGTH_SHORT).show();
@@ -283,9 +293,12 @@ public class MainActivity extends AppCompatActivity {
                         .replace(R.id.mainFragment, new BillFragment())
                         .commit();
                 return true;
-            } else if (itemId == R.id.nav_status) {
-                // TODO: Implement status functionality
-                Toast.makeText(this, "Status clicked", Toast.LENGTH_SHORT).show();
+            } else if (itemId == R.id.nav_role) {
+                homeContent.setVisibility(View.GONE);
+                mainFragment.setVisibility(View.VISIBLE);
+                getSupportFragmentManager().beginTransaction()
+                        .replace(R.id.mainFragment, new Role_assign())
+                        .commit();
                 return true;
             }
             return false;

@@ -5,19 +5,18 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:fitsSystemWindows="true"
     tools:context=".activity.RegisterActivity">
 
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="80dp"
+        android:layout_height="85dp"
         android:background="@color/toolbar"
         android:elevation="8dp"
-        app:title="Register as a Member"
         android:paddingTop="24dp"
-        app:popupTheme="@style/Theme.AppCompat.Light.NoActionBar"
-        android:titleTextColor="@color/white"/>
+        app:title="Member Registration"
+        android:titleTextColor="@color/white"
+        app:popupTheme="@style/Theme.Material3.DayNight.NoActionBar"/>
 
     <androidx.core.widget.NestedScrollView
         android:id="@+id/main"
@@ -91,6 +90,7 @@
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etNameBangla"
+                    android:background="@drawable/edittext_background"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="textPersonName"
@@ -167,6 +167,7 @@
                     android:id="@+id/etFatherName"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:background="@drawable/edittext_background"
                     android:inputType="textPersonName"
                     android:importantForAutofill="yes" />
             </com.google.android.material.textfield.TextInputLayout>
@@ -184,6 +185,7 @@
                     android:id="@+id/etMotherName"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:background="@drawable/edittext_background"
                     android:inputType="textPersonName"
                     android:importantForAutofill="yes" />
             </com.google.android.material.textfield.TextInputLayout>
@@ -212,6 +214,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="phone"
+                    android:background="@drawable/edittext_background"
                     android:digits="0123456789+"
                     android:importantForAutofill="yes" />
             </com.google.android.material.textfield.TextInputLayout>
@@ -229,6 +232,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="phone"
+                    android:background="@drawable/edittext_background"
                     android:digits="0123456789+"
                     android:importantForAutofill="yes" />
             </com.google.android.material.textfield.TextInputLayout>
@@ -246,7 +250,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="textEmailAddress"
-                    android:importantForAutofill="yes" />
+                    android:background="@drawable/edittext_background"
+                    android:importantForAutofill="auto" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <!-- Address Information Section -->
@@ -273,6 +278,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="textPostalAddress"
+                    android:background="@drawable/edittext_background"
                     android:importantForAutofill="yes" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -281,6 +287,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:layout_marginBottom="8dp"
+                android:background="@drawable/edittext_background"
                 app:boxStrokeColor="?attr/colorPrimary"
                 android:hint="স্থায়ী ঠিকানা">
 
@@ -288,6 +295,7 @@
                     android:id="@+id/etPermanentAddress"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:background="@drawable/edittext_background"
                     android:inputType="textPostalAddress"
                     android:importantForAutofill="yes" />
             </com.google.android.material.textfield.TextInputLayout>
@@ -317,6 +325,7 @@
                     android:layout_height="wrap_content"
                     android:clickable="true"
                     android:focusable="false"
+                    android:background="@drawable/edittext_background"
                     android:inputType="none"
                     android:importantForAutofill="yes" />
             </com.google.android.material.textfield.TextInputLayout>
@@ -332,6 +341,7 @@
                     android:id="@+id/etEducation"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:background="@drawable/edittext_background"
                     android:inputType="text"
                     android:importantForAutofill="yes" />
             </com.google.android.material.textfield.TextInputLayout>
@@ -348,26 +358,29 @@
                     android:id="@+id/etNationalID"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:background="@drawable/edittext_background"
                     android:inputType="text"
                     android:importantForAutofill="yes" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="48dp"
                 android:layout_marginTop="8dp"
                 android:layout_marginBottom="8dp"
                 android:hint="রক্তের গ্রুপ"
+                android:clipToPadding="true"
                 app:boxStrokeColor="?attr/colorPrimary"
                 app:endIconMode="dropdown_menu">
 
                 <AutoCompleteTextView
                     android:id="@+id/spinnerBloodGroup"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="match_parent"
                     android:inputType="none"
                     android:focusable="false"
                     android:clickable="true"
+                    android:background="@drawable/edittext_background"
                     android:importantForAutofill="yes"
                     android:paddingStart="8dp"
                     tools:ignore="SpeakableTextPresentCheck" />
@@ -399,6 +412,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="text"
+                    android:background="@drawable/edittext_background"
                     android:importantForAutofill="yes" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -408,6 +422,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:layout_marginBottom="8dp"
+                android:background="@drawable/edittext_background"
                 app:boxStrokeColor="?attr/colorPrimary"
                 android:hint="প্রতিষ্ঠানের ঠিকানা">
 
@@ -415,6 +430,7 @@
                     android:id="@+id/etBusinessAddress"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:background="@drawable/edittext_background"
                     android:inputType="textPostalAddress"
                     android:importantForAutofill="yes" />
             </com.google.android.material.textfield.TextInputLayout>
@@ -423,6 +439,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:layout_marginBottom="8dp"
+
                 app:boxStrokeColor="?attr/colorPrimary"
                 android:hint="পদবী ">
 
@@ -430,6 +447,7 @@
                     android:id="@+id/etDesignation"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:background="@drawable/edittext_background"
                     android:inputType="textPostalAddress"
                     android:importantForAutofill="yes" />
             </com.google.android.material.textfield.TextInputLayout>
@@ -448,7 +466,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:inputType="none"
-                    android:paddingStart="8dp"
+                    android:background="@drawable/edittext_background"
+                    android:paddingStart="18dp"
                     android:importantForAutofill="no"
                     android:entries="@array/yes_no_options" />
             </com.google.android.material.textfield.TextInputLayout>
@@ -477,6 +496,7 @@
                     android:id="@+id/etNomineeNameEnglish"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:background="@drawable/edittext_background"
                     android:inputType="textPersonName"
                     android:importantForAutofill="yes" />
             </com.google.android.material.textfield.TextInputLayout>
@@ -494,6 +514,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="textPersonName"
+                    android:background="@drawable/edittext_background"
                     android:importantForAutofill="yes" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -511,6 +532,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="text"
+                    android:background="@drawable/edittext_background"
                     android:importantForAutofill="yes" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -526,6 +548,7 @@
                     android:id="@+id/etNomineeNID"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:background="@drawable/edittext_background"
                     android:inputType="text"
                     android:importantForAutofill="yes" />
             </com.google.android.material.textfield.TextInputLayout>
@@ -543,6 +566,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="text"
+                    android:background="@drawable/edittext_background"
                     android:importantForAutofill="yes" />
             </com.google.android.material.textfield.TextInputLayout>
             <View
@@ -564,6 +588,7 @@
                     android:id="@+id/etPassword"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:background="@drawable/edittext_background"
                     android:inputType="textPassword" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -572,11 +597,14 @@
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSubmit"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="56dp"
+                android:text="Register Now"
+                android:capitalize="none"
+                android:textSize="18sp"
+                app:cornerRadius="12dp"
                 android:layout_marginTop="24dp"
-                android:layout_marginBottom="16dp"
-                android:text="Register now"
-                app:backgroundTint="?attr/colorPrimary" />
+                android:backgroundTint="#12C319"
+                android:textColor="#FFFFFF" />
 
         </LinearLayout>
 

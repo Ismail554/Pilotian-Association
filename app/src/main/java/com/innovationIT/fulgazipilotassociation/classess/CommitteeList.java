@@ -1,7 +1,9 @@
 package com.innovationIT.fulgazipilotassociation.classess;
 
 import android.annotation.SuppressLint;
+import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -14,8 +16,11 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.innovationIT.fulgazipilotassociation.R;
 import com.innovationIT.fulgazipilotassociation.RetroficClient;
+import com.innovationIT.fulgazipilotassociation.activity.AddTransactionActivity;
+import com.innovationIT.fulgazipilotassociation.activity.TransactionActivity;
 import com.innovationIT.fulgazipilotassociation.adapter.CommitteeAdapter;
 import com.innovationIT.fulgazipilotassociation.api.ApiService;
+import com.innovationIT.fulgazipilotassociation.committee.UpdateCommittee;
 import com.innovationIT.fulgazipilotassociation.model.committee.CommitteeResponse;
 import com.innovationIT.fulgazipilotassociation.model.committee.Datum;
 
@@ -43,6 +48,7 @@ public class CommitteeList extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_committee_list);
+
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         if (getSupportActionBar() != null) {
@@ -85,6 +91,9 @@ public class CommitteeList extends AppCompatActivity {
                 Toast.makeText(CommitteeList.this, "Server error.", Toast.LENGTH_SHORT).show();
             }
         });
+    }
+    public void addCommittee(View view) {
+        startActivity(new Intent(CommitteeList.this, UpdateCommittee.class));
     }
 
     private void setRecycler() {

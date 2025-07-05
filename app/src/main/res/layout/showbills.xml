@@ -24,14 +24,14 @@
             android:layout_marginEnd="4dp"
             android:layout_marginTop="4dp">
 
-            <ImageView
-                android:id="@+id/member_iv"
-                android:layout_width="60dp"
-                android:layout_height="60dp"
-                android:layout_marginEnd="10dp"
-                android:background="@drawable/circle_background"
-                android:scaleType="centerCrop"
-                android:src="@drawable/ic_man" />
+<!--            <ImageView-->
+<!--                android:id="@+id/member_iv"-->
+<!--                android:layout_width="60dp"-->
+<!--                android:layout_height="60dp"-->
+<!--                android:layout_marginEnd="10dp"-->
+<!--                android:background="@drawable/circle_background"-->
+<!--                android:scaleType="centerCrop"-->
+<!--                android:src="@drawable/ic_man" />-->
 
             <LinearLayout
                 android:layout_width="0dp"

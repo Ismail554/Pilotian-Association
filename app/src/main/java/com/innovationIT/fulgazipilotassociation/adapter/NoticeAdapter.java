@@ -53,7 +53,7 @@ public class NoticeAdapter extends RecyclerView.Adapter<NoticeAdapter.NoticeView
 
         holder.title.setText(notice.getTitle());
         holder.description.setText(notice.getDescription());
-        holder.date.setText(notice.getCreatedAtFormatted());
+        holder.date.setText("Published at: "+ notice.getCreatedAtFormatted());
 
         if (notice.getImage() != null && !notice.getImage().isEmpty()) {
             Glide.with(context)

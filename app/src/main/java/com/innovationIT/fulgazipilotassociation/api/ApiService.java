@@ -1,12 +1,15 @@
 package com.innovationIT.fulgazipilotassociation.api;
 
 
+import android.util.Log;
+
 import com.innovationIT.fulgazipilotassociation.account_dropdown.AccountDropDownResponse;
 import com.innovationIT.fulgazipilotassociation.accounts.AccountResponse;
 import com.innovationIT.fulgazipilotassociation.model.committee.CommitteeResponse;
 import com.innovationIT.fulgazipilotassociation.member_model.WaitingMemResponse;
 import com.innovationIT.fulgazipilotassociation.model.committee.UpdateCommitteeResponse;
 import com.innovationIT.fulgazipilotassociation.model.committeeprofile.CommitteeProfileResponse;
+import com.innovationIT.fulgazipilotassociation.model.role_list.RoleListResponse;
 import com.innovationIT.fulgazipilotassociation.notice.NoticeResponse;
 import com.innovationIT.fulgazipilotassociation.payment_method.PaymentMethodResponse;
 import com.innovationIT.fulgazipilotassociation.showbill.ShowBillResponse;
@@ -18,6 +21,7 @@ import com.innovationIT.fulgazipilotassociation.memberProfile.MemberProfileRespo
 import com.innovationIT.fulgazipilotassociation.member_model.MemberResponse;
 import com.innovationIT.fulgazipilotassociation.register.RegisterResponse;
 import com.innovationIT.fulgazipilotassociation.updateProfile.UpdateProfileResponse;
+import com.innovationIT.fulgazipilotassociation.user_dropdown.UserDropdownResponse;
 
 import java.util.List;
 
@@ -32,19 +36,22 @@ import retrofit2.http.Header;
 import retrofit2.http.Multipart;
 import retrofit2.http.POST;
 import retrofit2.http.Part;
+import retrofit2.http.Query;
+import retrofit2.http.Headers;
 
 public interface ApiService {
 
+//    Fetch all Member (active = 0 , waiting = 1)
     @FormUrlEncoded
     @POST("members")
     Call<MemberResponse> fetchMembers(@Field("is_active") int is_active,
                                       @Field("search") String search);
 
-
+//    Fetch all Committee
     @POST("committee")
     Call<CommitteeResponse> fetchCommitee();
 
-
+//    login
     @FormUrlEncoded
     @POST("login")
     Call<LoginResponse> loginUser(@Field("phone") String phone,
@@ -81,22 +88,18 @@ public interface ApiService {
             @Part("password") RequestBody password
     );
 
-
+//    Member Profile
     @GET("member/profile")
     Call<MemberProfileResponse> getMemberProfile(@Header("Authorization") String token);
-
+//    fetch All events
     @GET("events")
     Call<EventsResponse> fetchEvents();
-
-
-    @GET("committee")
-    Call<CommitteeResponse> fetchCommittee();
 
 
     //Update member profile
     @FormUrlEncoded
     @Multipart
-    @POST("members/update")
+    @POST("member/update")
     Call<UpdateProfileResponse> updateProfile(
             @Part("id") RequestBody id,
             @Part("name") RequestBody name,
@@ -122,18 +125,19 @@ public interface ApiService {
     Call<LogoutResponse> logout(
             @Header("Authorization") String token);
 
-
+    //Fetch all account
     @POST("accounts")
     Call<AccountResponse> getAccount(
             @Header("Authorization") String token);
 
+    //fetch all transaction
     @FormUrlEncoded
     @POST("transactions")
     Call<TransactionResponse> getTransactions(@Header("Authorization") String token,
                                           @Field("from") String from,
                                           @Field("to") String to);
 
-
+    //Generate a bill
     @FormUrlEncoded
     @POST("bill/store")
     Call<LogoutResponse> generateBill(@Header("Authorization") String token,
@@ -143,7 +147,7 @@ public interface ApiService {
                                       @Field("year") String year,
                                       @Field("mark") String mark);
 
-
+    //update a bill
     @FormUrlEncoded
     @POST("bill/update")
     Call<LogoutResponse> updateBill(@Header("Authorization") String token,
@@ -154,18 +158,23 @@ public interface ApiService {
                                       @Field("mark") String mark);
 
 
-
+    //fetch all bill (paid = 1 && unpaid = 0)
     @FormUrlEncoded
     @POST("bills")
     Call<ShowBillResponse> fetchAllBill(@Header("Authorization") String token,
                                         @Field("is_paid") int isPaid,
                                         @Field("search") String search);
-
+    //Update member status (active a waiting member)
     @FormUrlEncoded
     @POST("member/update_status")
-    Call<WaitingMemResponse> updateMemberStatus(@Field("id") int id);
+    Call<WaitingMemResponse> updateMemberStatus(@Header("Authorization") String token,
+                                               @Field("id") int id);
 
+    @FormUrlEncoded
+    @POST("member/delete")
+    Call<LogoutResponse> deleteMember(@Header("Authorization") String token, @Field("id") int id);
 
+    //fetch all notice
     @FormUrlEncoded
     @POST("notices")
     Call<NoticeResponse> getNotices(@Header("Authorization") String token,
@@ -173,7 +182,7 @@ public interface ApiService {
                                     @Field("from") String from,
                                     @Field("to") String to);
 
-
+    //Update a committee
     @Multipart
     @POST("committee/update")
     Call<UpdateCommitteeResponse> updateCommittee(
@@ -293,4 +302,41 @@ public interface ApiService {
             @Field("id") int id,
             @Field("payment_method") int payment_method,
             @Field("note") String note);
+
+    @FormUrlEncoded
+    @POST("event/delete_image")
+    Call<DeleteImageResponse> deleteEventImages(
+        @Header("Authorization") String bearerToken,
+        @Field("id") int eventId,
+        @Field("image_file_name[]") List<String> imageFileNames
+    );
+
+
+    @Multipart
+    @POST("committee/register")
+    Call<LogoutResponse> storeCommittee(
+            @Header("Authorization") String token,
+            @Part("member_id") RequestBody member_id,
+            @Part("designation_id") RequestBody designation_id,
+            @Part("year") RequestBody year,
+            @Part("facebook_url") RequestBody facebook_url,
+            @Part("instagram_url") RequestBody instagram_url,
+            @Part("twitter_url") RequestBody twitter_url);
+
+
+
+    @FormUrlEncoded
+    @POST("ownership_transer")
+    Call<LogoutResponse> transferOwnership( @Header("Authorization") String token,
+                                             @Field("account_id") int account_id,
+                                             @Field("ex_owner") int ex_owner,
+                                             @Field("current_owner") int current_owner);
+
+
+    @GET("dropDownList")
+    Call<UserDropdownResponse> UserDropdown();
+
+    @FormUrlEncoded
+    @POST("assigned_role")
+    Call<RoleListResponse> fetchAssignedRole(@Field("search") String search);
 }

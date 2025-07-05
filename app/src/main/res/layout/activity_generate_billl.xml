@@ -12,13 +12,13 @@
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="80dp"
+        android:layout_height="85dp"
         android:background="@color/toolbar"
         android:elevation="8dp"
-        app:title="Generate a New Bill"
         android:paddingTop="24dp"
-        app:popupTheme="@style/Theme.Material3.DayNight.NoActionBar"
-        android:titleTextColor="@color/white"/>
+        app:title="Generate a New Bill"
+        android:titleTextColor="@color/white"
+        app:popupTheme="@style/Theme.Material3.DayNight.NoActionBar"/>
 
     <LinearLayout
         android:layout_width="match_parent"

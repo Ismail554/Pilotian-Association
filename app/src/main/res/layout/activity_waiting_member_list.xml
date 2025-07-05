@@ -9,16 +9,16 @@
     android:layout_marginBottom="56dp"
     tools:context=".activity.Waiting_memberList">
 
-    <com.google.android.material.appbar.MaterialToolbar
+    <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="80dp"
+        android:layout_height="85dp"
         android:background="@color/toolbar"
-        android:elevation="4dp"
+        android:elevation="8dp"
         android:paddingTop="24dp"
         app:title="Waiting Members"
-        android:theme="@style/ThemeOverlay.MaterialComponents.Dark.ActionBar"
-        app:popupTheme="@style/ThemeOverlay.MaterialComponents.Light" />
+        android:titleTextColor="@color/white"
+        app:popupTheme="@style/Theme.Material3.DayNight.NoActionBar" />
 
     <EditText
         android:id="@+id/etSearchMember"
@@ -32,12 +32,31 @@
         android:padding="12dp"
         android:layout_margin="8dp"/>
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/waitingMem_rv"
+    <RelativeLayout
+        android:id="@+id/parent"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:clipToPadding="false"
-        android:layout_marginStart="4dp"
-        android:padding="8dp" />
+        android:layout_height="match_parent">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/waitingMem_rv"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:layout_marginStart="4dp"
+            android:padding="8dp"/>
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:onClick="newRegistration"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_alignParentBottom="true"
+            android:layout_alignParentRight="true"
+            android:layout_marginBottom="16dp"
+            android:layout_marginRight="16dp"
+            android:src="@drawable/baseline_add_24"
+            app:tint="@color/white"
+            app:backgroundTint="@color/toolbar"/>
+    </RelativeLayout>
+
 </LinearLayout>

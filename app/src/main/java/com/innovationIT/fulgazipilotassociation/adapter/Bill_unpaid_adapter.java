@@ -22,6 +22,7 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.bumptech.glide.Glide;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
 import com.innovationIT.fulgazipilotassociation.R;
@@ -71,21 +72,20 @@ public class Bill_unpaid_adapter extends RecyclerView.Adapter<Bill_unpaid_adapte
         holder.month_tv.setText(String.valueOf("Month: "+data.getMonth()));
         holder.year_tv.setText(String.valueOf("Year: "+data.getYear()));
         holder.phone_tv.setText(String.valueOf("Phone: "+data.getPhone()));
+        holder.remark.setText(String.valueOf(" "+data.getMark()));
        // holder.payDate_tv.setText("Payment at:  "+String.valueOf(data.getPaymentDate()));
 
 
         // Load image using Glide
-//        if (data.getImage() != null) {
-//            Glide.with(context)
-//                    .load(data.getImage())
-//                    .placeholder(R.drawable.ic_profile)
-//                    .error(R.drawable.ic_profile)
-//                    .into(holder.member_IV);
-//        }
-//        else {
-//            holder.member_IV.setImageResource(R.drawable.ic_profile);
-//        }
-
+        if (data.getImage() != null && data.getImage().getUrl() != null && !data.getImage().getUrl().isEmpty()) {
+            Glide.with(context)
+                    .load(data.getImage().getUrl())
+                    .placeholder(R.drawable.ic_profile)
+                    .error(R.drawable.ic_profile)
+                    .into(holder.member_IV);
+        } else {
+            holder.member_IV.setImageResource(R.drawable.ic_profile);
+        }
         holder.update.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -226,7 +226,7 @@ public class Bill_unpaid_adapter extends RecyclerView.Adapter<Bill_unpaid_adapte
     }
 
     public class UnpaidViewHolder extends RecyclerView.ViewHolder {
-        TextView id_name_tv, amount_tv, lastDate_tv, month_tv, year_tv, phone_tv, payDate_tv;
+        TextView id_name_tv, amount_tv, lastDate_tv, month_tv, year_tv, phone_tv, payDate_tv, remark;
         ImageView member_IV;
         MaterialButton update, collectin;
         public UnpaidViewHolder(@NonNull View itemView) {
@@ -236,11 +236,12 @@ public class Bill_unpaid_adapter extends RecyclerView.Adapter<Bill_unpaid_adapte
             lastDate_tv = itemView.findViewById(R.id.lastDate_tv);
             month_tv = itemView.findViewById(R.id.month_tv);
             year_tv = itemView.findViewById(R.id.year_tv);
-            member_IV = itemView.findViewById(R.id.member_iv);
+            member_IV = itemView.findViewById(R.id.memberImage);
             phone_tv = itemView.findViewById(R.id.phone_tv);
             payDate_tv = itemView.findViewById(R.id.payDate_tv);
             update = itemView.findViewById(R.id.btnUpdate);
             collectin = itemView.findViewById(R.id.btnCollection);
+            remark = itemView.findViewById(R.id.remark_tv);
         }
     }
 }

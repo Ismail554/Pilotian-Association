@@ -2,8 +2,13 @@ package com.innovationIT.fulgazipilotassociation.activity;
 
 import static com.innovationIT.fulgazipilotassociation.activity.MainActivity.sessionManager;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.View;
+import android.widget.Button;
+import android.widget.ImageButton;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -14,11 +19,13 @@ import androidx.appcompat.widget.Toolbar;
 import com.innovationIT.fulgazipilotassociation.R;
 import com.innovationIT.fulgazipilotassociation.RetroficClient;
 import com.innovationIT.fulgazipilotassociation.api.ApiService;
+import com.innovationIT.fulgazipilotassociation.committee.UpdateCommittee;
 import com.innovationIT.fulgazipilotassociation.model.committeeprofile.CommitteeProfileResponse;
 import com.innovationIT.fulgazipilotassociation.model.committeeprofile.Datum;
 import com.innovationIT.fulgazipilotassociation.model.committeeprofile.Image;
 import com.squareup.picasso.Picasso;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -34,7 +41,9 @@ public class CommitteeProfileActivity extends AppCompatActivity {
             bloodGroup, education, userName, topDesignation;
     CircleImageView profile;
     ApiService apiService;
+    Button editProfile;
     List<Datum> profileData = new ArrayList<>();
+    private Datum committeeProfile; //full profile in this variable
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -57,6 +66,20 @@ public class CommitteeProfileActivity extends AppCompatActivity {
 
         initializeViews();
         loadProfile();
+        
+        editProfile.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Toast.makeText(CommitteeProfileActivity.this, "developer test", Toast.LENGTH_SHORT).show();
+                if (committeeProfile != null) {
+                    Intent intent = new Intent(CommitteeProfileActivity.this, UpdateCommittee.class);
+                    intent.putExtra("profile", committeeProfile);
+                    startActivity(intent);
+                } else {
+                    Toast.makeText(CommitteeProfileActivity.this, "Profile data not available", Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
     }
 
     private void loadProfile() {
@@ -95,6 +118,9 @@ public class CommitteeProfileActivity extends AppCompatActivity {
 
     private void populateProfileData(Datum committee) {
         try {
+            // Store the committee profile data
+            this.committeeProfile = committee;
+            
             userName.setText(safeString(committee.getName()));
             topDesignation.setText(safeString(committee.getDesignation()));
             id.setText(safeString(committee.getId()));
@@ -154,6 +180,16 @@ public class CommitteeProfileActivity extends AppCompatActivity {
         profile = findViewById(R.id.profile_iv);
         userName = findViewById(R.id.userName_tv);
         topDesignation = findViewById(R.id.designation_tv);
+        editProfile = findViewById(R.id.editCommittee);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Refresh profile data when returning from edit activity
+        if (committeeProfile != null) {
+            loadProfile();
+        }
     }
 
     @Override

@@ -2,41 +2,65 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:id="@+id/main"
     android:orientation="vertical"
     tools:context=".classess.member_list">
 
+    <!-- Toolbar -->
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="80dp"
+        android:layout_height="85dp"
         android:background="@color/toolbar"
         android:elevation="8dp"
-        app:title="Member List"
         android:paddingTop="24dp"
-        app:popupTheme="@style/Theme.Material3.DayNight.NoActionBar"
-        android:titleTextColor="@color/white"/>
+        android:title="Member List"
+        android:titleTextColor="@color/white"
+        app:popupTheme="@style/Theme.Material3.DayNight.NoActionBar" />
 
+    <!-- Search Box -->
     <EditText
         android:id="@+id/etSearchMember"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="      সদস্য খুঁজুন..."
+        android:layout_margin="8dp"
+        android:background="@drawable/edittext_bg"
         android:drawableStart="@drawable/ic_search"
+        android:hint="      সদস্য খুঁজুন..."
         android:inputType="text"
-        android:background= "@drawable/edittext_bg"
         android:maxLines="1"
-        android:padding="12dp"
-        android:layout_margin="8dp"/>
+        android:padding="12dp" />
 
+    <!-- RecyclerView -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvMemberList"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:clipToPadding="false"
         android:layout_marginStart="4dp"
-        android:padding="8dp" />
+        android:padding="8dp"
+        android:clipToPadding="false" />
+
+    <!-- FloatingActionButton should be inside a FrameLayout or CoordinatorLayout -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="8dp">
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fabAdd"
+            android:onClick="newRegistration"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end|bottom"
+            android:layout_marginEnd="10dp"
+            android:layout_marginBottom="56dp"
+            android:src="@drawable/baseline_add_24"
+            android:contentDescription="Add"
+            app:tint="@color/white"
+            app:backgroundTint="@color/toolbar" />
+    </FrameLayout>
+
 </LinearLayout>

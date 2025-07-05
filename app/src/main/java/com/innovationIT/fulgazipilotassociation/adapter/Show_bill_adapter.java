@@ -196,7 +196,7 @@ public class Show_bill_adapter extends RecyclerView.Adapter<Show_bill_adapter.Bi
             lastDate_tv = itemView.findViewById(R.id.lastDate_tv);
             month_tv = itemView.findViewById(R.id.month_tv);
             year_tv = itemView.findViewById(R.id.year_tv);
-            member_IV = itemView.findViewById(R.id.member_iv);
+            member_IV = itemView.findViewById(R.id.memberImage);
             phone_tv = itemView.findViewById(R.id.phone_tv);
             payDate_tv = itemView.findViewById(R.id.payDate_tv);
             billPrint = itemView.findViewById(R.id.billPrint);

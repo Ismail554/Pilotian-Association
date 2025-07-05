@@ -32,7 +32,8 @@ import com.innovationIT.fulgazipilotassociation.events.Image;
 import com.innovationIT.fulgazipilotassociation.login.LogoutResponse;
 import com.innovationIT.fulgazipilotassociation.utils.SessionManager;
 import com.squareup.picasso.Picasso;
-
+import com.innovationIT.fulgazipilotassociation.api.DeleteImageResponse;
+import java.util.ArrayList;
 import java.util.List;
 
 import retrofit2.Call;
@@ -59,14 +60,28 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
 
     @Override
     public void onBindViewHolder(@NonNull EventAdapter.EventViewHolder holder, int position) {
+        // Get the event from the fetched events list
         Datum datum = events.get(position);
-        holder.eventID_TV.setText("Event ID: " + datum.getId());
+        holder.eventID_TV.setText(datum.getId() +"  ");
         holder.eventTitle_TV.setText(datum.getEventName());
         holder.evDes_TV.setText(datum.getDescription());
 
+        // Get the image list from the event
         List<Image> imageList = datum.getImage();
+        sessionManager = new SessionManager(context);
+        boolean isAdmin = sessionManager.getUserType() == 1;
         if (imageList != null && !imageList.isEmpty()) {
-            EventImageSliderAdapter sliderAdapter = new EventImageSliderAdapter(context, imageList);
+            // Pass the eventId and image fileName to the delete callback
+            EventImageSliderAdapter sliderAdapter = new EventImageSliderAdapter(
+                context,
+                imageList,
+                isAdmin,
+                (eventId, imageFileName) -> {
+                    // Call the delete API directly
+                    deleteEventImage(eventId, imageFileName);
+                },
+                datum.getId() // Pass the eventId to the adapter
+            );
             holder.imageSlider.setAdapter(sliderAdapter);
         } else {
             holder.imageCountBadge.setText("0");
@@ -158,6 +173,34 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
                 Toast.makeText(context, "Error: " + t.getMessage(), Toast.LENGTH_SHORT).show();
             }
         });
+    }
+
+    private void deleteEventImage(int eventId, String imageFileName) {
+        sessionManager = new SessionManager(context);
+        String savedToken = sessionManager.getToken();
+        ApiService apiService = RetroficClient.getRetrofit().create(ApiService.class);
+
+        List<String> imageFileNames = new ArrayList<>();
+        imageFileNames.add(imageFileName);
+
+        apiService.deleteEventImages("Bearer " + savedToken, eventId, imageFileNames)
+            .enqueue(new Callback<DeleteImageResponse>() {
+                @Override
+                public void onResponse(Call<DeleteImageResponse> call, Response<DeleteImageResponse> response) {
+                    if (response.isSuccessful() && response.body() != null) {
+                        DeleteImageResponse resp = response.body();
+                        Toast.makeText(context, resp.getMessage(), Toast.LENGTH_SHORT).show();
+                        // Optionally reload events or update UI here
+                    } else {
+                        Toast.makeText(context, "Error: " + response.code(), Toast.LENGTH_SHORT).show();
+                    }
+                }
+
+                @Override
+                public void onFailure(Call<DeleteImageResponse> call, Throwable t) {
+                    Toast.makeText(context, "Network error: " + t.getMessage(), Toast.LENGTH_SHORT).show();
+                }
+            });
     }
 
     @Override

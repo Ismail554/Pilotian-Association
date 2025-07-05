@@ -2,6 +2,7 @@ package com.innovationIT.fulgazipilotassociation.activity;
 
 import android.animation.LayoutTransition;
 import android.annotation.SuppressLint;
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -20,6 +21,7 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.innovationIT.fulgazipilotassociation.R;
 import com.innovationIT.fulgazipilotassociation.RetroficClient;
 import com.innovationIT.fulgazipilotassociation.adapter.WaitMem_Adapter;
@@ -40,6 +42,7 @@ public class Waiting_memberList extends AppCompatActivity {
     private List<Datum> waitMemberList = new ArrayList<>();
     EditText etSearchMember;
     TextWatcher textWatcher;
+    FloatingActionButton fabadd;
     ApiService apiService;
 
 
@@ -60,6 +63,7 @@ public class Waiting_memberList extends AppCompatActivity {
 //        we need a new item card for the design
 
         etSearchMember = findViewById(R.id.etSearchMember);
+        fabadd = findViewById(R.id.fabAdd);
 
 
 
@@ -128,6 +132,7 @@ public class Waiting_memberList extends AppCompatActivity {
         recyclerView.setAdapter(adapter);
 
     }
+
 
     @Override
     public boolean onSupportNavigateUp() {

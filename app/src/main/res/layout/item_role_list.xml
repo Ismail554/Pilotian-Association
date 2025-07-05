@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:padding="6dp"
+    android:orientation="vertical"
+    tools:context=".role_assign.Role_List">
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="8dp"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="6dp"
+        app:strokeWidth="1dp"
+        app:strokeColor="#22000000">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <!-- Top Row: Badge + Title + Actions -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="8dp">
+
+                <TextView
+                    android:id="@+id/account_type_badge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Role Name"
+                    android:textStyle="bold"
+                    android:textColor="@color/white"
+                    android:textSize="12sp"
+                    android:background="@drawable/badge_bg"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="4dp"
+                    android:layout_marginEnd="8dp"
+                    android:alpha="0.85" />
+
+                <TextView
+                    android:id="@+id/tvRoleTitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Admin, Secretary etc."
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/black" />
+
+                <ImageButton
+                    android:id="@+id/editButton"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_edit_green"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Edit Role"
+                    android:layout_marginStart="4dp" />
+
+                <ImageButton
+                    android:id="@+id/deleteButton"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_delete_red"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Delete Role"
+                    android:layout_marginStart="4dp" />
+            </LinearLayout>
+
+            <!-- Description -->
+            <TextView
+                android:id="@+id/tvRolePermissions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Permissions: bill generate, edit, member manage, event create, notice delete, etc..."
+                android:textColor="#DE000000"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp"
+                android:paddingStart="4dp"
+                android:paddingEnd="4dp"
+                android:maxLines="4"
+                android:ellipsize="end" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+</LinearLayout>

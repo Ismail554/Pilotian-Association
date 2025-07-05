@@ -86,7 +86,7 @@ public class EventActivity extends AppCompatActivity {
         loadEvents();
     }
 
-    private void loadEvents() {
+    public void loadEvents() {
         showLoading(true);
         Log.d("EventActivity", "Loading events from API...");
         

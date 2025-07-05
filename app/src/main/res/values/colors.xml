@@ -19,6 +19,9 @@
     <color name="gray_200">#FFEEEEEE</color>
     <color name="gray_600">#FF757575</color>
     <color name="green">#00e600</color>
+    <color name="light_green">#61E786</color>
+    <color name="honey_dew">#EDFFEC</color>
+    <color name="alabaster">#ECEBE4</color>
 
     <!-- Status Colors -->
     <color name="colorOrange">#FF9900</color>
@@ -30,5 +33,6 @@
     <color name="backgroud">#f6ffdb</color>
     <color name="dashboard_banner">#4d4dff</color>
     <color name="cardBackground">#e2e6f7</color>
+    <color name="honor">#f2f3f5</color>
 
 </resources>

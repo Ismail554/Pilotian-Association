@@ -30,6 +30,7 @@ public class ViewPager_Adapter extends FragmentStateAdapter {
 
     @Override
     public int getItemCount() {
+
         return 2;
     }
 }

@@ -6,18 +6,19 @@
     android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:layout_marginBottom="56dp"
     tools:context=".showallbill.Show_All_bills">
 
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="80dp"
+        android:layout_height="85dp"
         android:background="@color/toolbar"
         android:elevation="8dp"
-        app:title="Bill List "
         android:paddingTop="24dp"
-        app:popupTheme="@style/Theme.Material3.DayNight.NoActionBar"
-        android:titleTextColor="@color/white"/>
+        app:title="Bill List "
+        android:titleTextColor="@color/white"
+        app:popupTheme="@style/Theme.Material3.DayNight.NoActionBar" />
 
     <LinearLayout
         android:layout_width="match_parent"

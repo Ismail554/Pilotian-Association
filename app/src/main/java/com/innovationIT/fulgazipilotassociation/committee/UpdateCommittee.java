@@ -17,6 +17,7 @@ import android.widget.Toast;
 import androidx.activity.EdgeToEdge;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import com.google.android.material.button.MaterialButton;
@@ -25,11 +26,10 @@ import com.google.android.material.textfield.TextInputLayout;
 import com.innovationIT.fulgazipilotassociation.R;
 import com.innovationIT.fulgazipilotassociation.RetroficClient;
 import com.innovationIT.fulgazipilotassociation.activity.MainActivity;
-import com.innovationIT.fulgazipilotassociation.activity.RegisterActivity;
 import com.innovationIT.fulgazipilotassociation.api.ApiService;
-import com.innovationIT.fulgazipilotassociation.model.committee.Datum;
+import com.innovationIT.fulgazipilotassociation.model.committeeprofile.Datum;
 import com.innovationIT.fulgazipilotassociation.model.committee.UpdateCommitteeResponse;
-import com.innovationIT.fulgazipilotassociation.register.RegisterResponse;
+import com.innovationIT.fulgazipilotassociation.utils.SessionManager;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -54,6 +54,9 @@ public class UpdateCommittee extends AppCompatActivity {
     private ActivityResultLauncher<Intent> pickImageLauncher;
     private Uri selectedImageUri;
     ApiService apiService;
+    private Datum committee;
+    private SessionManager sessionManager;
+    private boolean isEditMode = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -68,33 +71,41 @@ public class UpdateCommittee extends AppCompatActivity {
             getSupportActionBar().setDisplayShowHomeEnabled(true);
         }
 
-            initViews();
-            setupListeners();
-            setupImagePickerLauncher();
-            setupDropdowns();
-            apiService = RetroficClient.getRetrofit().create(ApiService.class);
+        sessionManager = new SessionManager(this);
+        initViews();
+        setupListeners();
+        setupImagePickerLauncher();
+        setupDropdowns();
+        apiService = RetroficClient.getRetrofit().create(ApiService.class);
 
-            Intent intent = getIntent();
-            Datum committee = (Datum) intent.getSerializableExtra("committee");
+        Intent intent = getIntent();
+        committee = (Datum) intent.getSerializableExtra("profile");
+        isEditMode = (committee != null);
+        if (isEditMode) {
+            populateFields(); // Edit mode: pre-fill fields
+        } // else: Add mode, leave fields empty
+    }
 
-
-            assert committee != null;
-            int id = committee.getId();
-            String name = committee.getName();
-            String father = committee.getFatherName();
-            String mother = committee.getMotherName();
-
-            String email = (String) committee.getEmail();
-            String designation = committee.getDesignation();
-
-            name_et.setText(committee.getName());
-            father_et.setText(committee.getFatherName());
-            mother_et.setText(committee.getMotherName());
-            email_et.setText(committee.getEmail().toString());
-            designationn_et.setText((committee.getDesignation()));
-
-
-
+    private void populateFields() {
+        if (committee != null) {
+            // Populate fields with null checks
+            name_et.setText(committee.getName() != null ? committee.getName() : "");
+            father_et.setText(committee.getFatherName() != null ? committee.getFatherName() : "");
+            mother_et.setText(committee.getMotherName() != null ? committee.getMotherName() : "");
+            email_et.setText(committee.getEmail() != null ? committee.getEmail().toString() : "");
+            designationn_et.setText(committee.getDesignation() != null ? committee.getDesignation() : "");
+            dateOfBirth.setText(committee.getDob() != null ? committee.getDob() : "");
+            gender_et.setText(committee.getGender() != null ? committee.getGender() : "", false);
+            bloodgroup.setText(committee.getBloodGroup() != null ? committee.getBloodGroup().toString() : "", false);
+            education_et.setText(committee.getEducation() != null ? committee.getEducation().toString() : "");
+            presentAddress_et.setText(committee.getPresentAddress() != null ? committee.getPresentAddress() : "");
+            permananetAddress_et.setText(committee.getPermanentAddress() != null ? committee.getPermanentAddress() : "");
+            
+            // Set phone if available
+            if (committee.getPhone() != null) {
+                emgPhone_et.setText(committee.getPhone());
+            }
+        }
     }
 
     private void setupDropdowns() {
@@ -116,10 +127,6 @@ public class UpdateCommittee extends AppCompatActivity {
             String selectedGender = parent.getItemAtPosition(position).toString();
             gender_et.setText(selectedGender, false); // Set selected value
         });
-
-
-
-
     }
 
     private void setupImagePickerLauncher() {
@@ -152,16 +159,21 @@ public class UpdateCommittee extends AppCompatActivity {
 
         savebtn.setOnClickListener(v -> {
             if (validateFields()) {
-                registerUser();
+                if (isEditMode) {
+                    updateCommittee();
+                } else {
+                    addCommittee();
+                }
             } else {
                 showToast("Please fill in all required fields.");
             }
         });
     }
 
-    private void registerUser() {
+    private void updateCommittee() {
         savebtn.setEnabled(false);
-
+        showToast("Update committee");
+        savebtn.setEnabled(true);
         // Optional image handling
         MultipartBody.Part imagePart = null;
         if (selectedImageUri != null) {
@@ -188,7 +200,7 @@ public class UpdateCommittee extends AppCompatActivity {
         }
 
         // Required fields
-        RequestBody id = createRequestBody("ID_FROM_COMMITTEE_OBJECT"); // Replace with actual ID value
+        RequestBody id = createRequestBody(String.valueOf(committee.getId()));
         RequestBody name = createRequestBody(name_et.getText().toString().trim());
         RequestBody father_name = createRequestBody(father_et.getText().toString().trim());
         RequestBody mother_name = createRequestBody(mother_et.getText().toString().trim());
@@ -224,7 +236,6 @@ public class UpdateCommittee extends AppCompatActivity {
                 blood_group,
                 email,
                 imagePart
-
         );
 
         call.enqueue(new Callback<UpdateCommitteeResponse>() {
@@ -232,9 +243,17 @@ public class UpdateCommittee extends AppCompatActivity {
             public void onResponse(Call<UpdateCommitteeResponse> call, Response<UpdateCommitteeResponse> response) {
                 savebtn.setEnabled(true);
                 if (response.isSuccessful() && response.body() != null) {
-                    showToast(response.body().getMessage());
-                    startActivity(new Intent(UpdateCommittee.this, MainActivity.class));
-                    finish();
+                    AlertDialog.Builder builder = new AlertDialog.Builder(UpdateCommittee.this);
+                    builder.setTitle("Updated Successfully");
+                    builder.setMessage(response.body().getMessage());
+                    builder.setPositiveButton("OK", (dialog, which) -> {
+                        dialog.dismiss();
+                        startActivity(new Intent(UpdateCommittee.this, MainActivity.class));
+                        finish();
+                    });
+                    builder.setCancelable(false);
+                    builder.show();
+
                 } else {
                     try {
                         String error = response.errorBody() != null ? response.errorBody().string() : "Unknown error";
@@ -254,13 +273,68 @@ public class UpdateCommittee extends AppCompatActivity {
         });
     }
 
+    private void addCommittee() {
+        savebtn.setEnabled(true);
+        showToast("A Committee added");
+        // Optional image handling
+        MultipartBody.Part imagePart = null;
+        if (selectedImageUri != null) {
+            try {
+                Bitmap bitmap = MediaStore.Images.Media.getBitmap(this.getContentResolver(), selectedImageUri);
+                File file = new File(getCacheDir(), "profile_image.jpg");
+                ByteArrayOutputStream bos = new ByteArrayOutputStream();
+                bitmap.compress(Bitmap.CompressFormat.JPEG, 80, bos);
+                byte[] bitmapdata = bos.toByteArray();
+
+                FileOutputStream fos = new FileOutputStream(file);
+                fos.write(bitmapdata);
+                fos.flush();
+                fos.close();
+
+                RequestBody requestFile = RequestBody.create(MediaType.parse("image/*"), file);
+                imagePart = MultipartBody.Part.createFormData("image", file.getName(), requestFile);
+            } catch (IOException e) {
+                e.printStackTrace();
+                showToast("Error preparing image for upload.");
+                savebtn.setEnabled(true);
+                return;
+            }
+        }
+
+        // Required fields
+        RequestBody name = createRequestBody(name_et.getText().toString().trim());
+        RequestBody father_name = createRequestBody(father_et.getText().toString().trim());
+        RequestBody mother_name = createRequestBody(mother_et.getText().toString().trim());
+        RequestBody gender = createRequestBody(gender_et.getText().toString().trim());
+        RequestBody dob = createRequestBody(dateOfBirth.getText().toString().trim());
+        RequestBody education = createRequestBody(education_et.getText().toString().trim());
+        RequestBody present_address = createRequestBody(presentAddress_et.getText().toString().trim());
+        RequestBody permanent_address = createRequestBody(permananetAddress_et.getText().toString().trim());
+        RequestBody designation = createRequestBody(designationn_et.getText().toString().trim());
+
+        // Optional fields
+        RequestBody email = null;
+        if (!TextUtils.isEmpty(email_et.getText())) {
+            email = createRequestBody(email_et.getText().toString().trim());
+        }
+
+        RequestBody blood_group = null;
+        if (!TextUtils.isEmpty(bloodgroup.getText())) {
+            blood_group = createRequestBody(bloodgroup.getText().toString().trim());
+        }
+
+        // TODO: Replace with your actual add committee API call
+        // Example:
+        // Call<AddCommitteeResponse> call = apiService.addCommittee(...);
+        // call.enqueue(new Callback<AddCommitteeResponse>() { ... });
+        showToast("Add committee API not implemented. Implement your API call here.");
+    }
 
     private void showToast(String message) {
         Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
     }
 
     private RequestBody createRequestBody(String value) {
-
         return RequestBody.create(MediaType.parse("text/plain"), value);
     }
 
@@ -268,7 +342,6 @@ public class UpdateCommittee extends AppCompatActivity {
         boolean isValid = true;
 
         resetError(name_et);
-        resetError(emgPhone_et);
         resetError(father_et);
         resetError(mother_et);
         resetError(dateOfBirth);
@@ -279,7 +352,6 @@ public class UpdateCommittee extends AppCompatActivity {
         if (TextUtils.isEmpty(name_et.getText())) { setError(name_et, "Name is required"); isValid = false; }
         if (TextUtils.isEmpty(father_et.getText())) { setError(father_et, "Father name is required"); isValid = false; }
         if (TextUtils.isEmpty(mother_et.getText())) { setError(mother_et, "Mother name is required"); isValid = false; }
-//        if (TextUtils.isEmpty(gender_et.getText())) { setError(gender_et, "Select your gender."); isValid = false; }
         if (TextUtils.isEmpty(dateOfBirth.getText())) { setError(dateOfBirth, "Select Date of birth"); isValid = false; }
         if (TextUtils.isEmpty(presentAddress_et.getText())) { setError(presentAddress_et, "Set your Present Address"); isValid = false; }
         if (TextUtils.isEmpty(permananetAddress_et.getText())) { setError(permananetAddress_et, "Set your Permanent Address"); isValid = false; }
@@ -308,7 +380,6 @@ public class UpdateCommittee extends AppCompatActivity {
                 editText.setError(null);
             }
         }
-
     }
 
     private void openImageChooser() {
@@ -342,7 +413,7 @@ public class UpdateCommittee extends AppCompatActivity {
         dateOfBirth = findViewById(R.id.dob_et);
         email_et = findViewById(R.id.email_et);
 
-        profile_iv = findViewById(R.id.profileIV);
+        profile_iv = findViewById(R.id.ivProfilePhoto);
 
         gender_et = findViewById(R.id.gender_et);
         bloodgroup = findViewById(R.id.spinnerBloodGroup);

@@ -27,6 +27,7 @@ import com.innovationIT.fulgazipilotassociation.RetroficClient;
 import com.innovationIT.fulgazipilotassociation.activity.LoginActivity;
 import com.innovationIT.fulgazipilotassociation.activity.TransactionActivity;
 import com.innovationIT.fulgazipilotassociation.api.ApiService;
+import com.innovationIT.fulgazipilotassociation.committee.UpdateCommittee;
 import com.innovationIT.fulgazipilotassociation.login.LogoutResponse;
 import com.innovationIT.fulgazipilotassociation.utils.SessionManager;
 
@@ -185,8 +186,15 @@ public class ProfileFragment extends Fragment {
         });
 
         btnEditProfile.setOnClickListener(v -> {
-            // TODO: Implement EditProfileActivity
-            Toast.makeText(getContext(), "Edit Profile clicked", Toast.LENGTH_SHORT).show();
+          int userType = sessionManager.getUserType();
+          if(userType == 2 && userType == 1){
+              Intent intent = new Intent(getActivity(), UpdateCommittee.class);
+              startActivity(intent);
+          }else {
+              Intent intent = new Intent(getActivity(), UpdateCommittee.class);
+              startActivity(intent);
+          }
+
         });
 
         btnPaymentHistory.setOnClickListener(v -> {

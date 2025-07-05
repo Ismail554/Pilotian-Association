@@ -4,123 +4,151 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="8dp"
+    android:layout_margin="4dp"
     app:cardCornerRadius="8dp"
     app:cardElevation="4dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:layout_marginStart="4dp"
-        android:layout_marginEnd="4dp"
-        android:paddingTop="12dp"
-        android:paddingStart="8dp"
-        android:paddingEnd="8dp"
-        android:paddingBottom="4dp">
-
-
+        android:orientation="vertical">
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
-            <TextView
-                android:id="@+id/account_type_badge"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Accout type"
-                android:textStyle="italic"
-                android:background="@drawable/badge_bg"
-                android:alpha="0.7"
-                android:padding="4dp"
-                android:textColor="@color/white"
-                android:textSize="12sp"
-                android:visibility="visible"/>
-            <TextView
-                android:id="@+id/accountType_tv"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Bkash"
-                android:layout_marginStart="4dp"
-                android:textSize="20sp"
-                android:textStyle="bold"
-                android:textColor="@color/colorGreen"/>
-        </LinearLayout>
+            android:orientation="vertical"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:paddingTop="12dp"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:paddingBottom="4dp">
 
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal">
-            <!-- Name/Account Name -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <TextView
+                    android:id="@+id/account_type_badge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Accout type"
+                    android:textStyle="italic"
+                    android:background="@drawable/badge_bg"
+                    android:alpha="0.7"
+                    android:padding="2dp"
+                    android:textColor="@color/white"
+                    android:textSize="12sp"
+                    android:visibility="visible"/>
+                <TextView
+                    android:id="@+id/accountType_tv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Bkash"
+                    android:layout_marginStart="4dp"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/colorGreen"/>
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1"/>
+                <!-- Amount -->
+                <TextView
+                    android:id="@+id/amount_tv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:text="2000 taka"
+                    android:gravity="center_horizontal"
+                    android:layout_gravity="right"
+                    android:textColor="#2B8102"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <!-- Name/Account Name -->
+                <TextView
+                    android:id="@+id/accountHolder_tv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Md Ismail hussaian"
+                    android:layout_marginStart="4dp"
+                    android:textSize="18sp"
+                    android:textStyle="bold|italic"
+                    android:textColor="#A9FF0015"/>
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1"/>
+
+
+
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:rotationX="2"
+                android:rotationY="-2"
+                android:weightSum="2">
+
+                <TextView
+                    android:id="@+id/accountNum_tv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:layout_weight="1"
+                    android:text="01521713660"
+                    android:textColor="@color/black"
+                    android:textSize="17sp"
+                    android:visibility="visible" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+
+
+            </LinearLayout>
+            <!-- Date -->
             <TextView
-                android:id="@+id/accountHolder_tv"
+                android:id="@+id/createdAt_tv"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Md Ismail hussaian"
-                android:layout_marginStart="4dp"
-                android:textSize="18sp"
-                android:textStyle="bold|italic"
-                android:textColor="#A9FF0015"/>
-            <View
-                android:layout_width="0dp"
-                android:layout_height="1dp"
-                android:layout_weight="1"/>
-            <!-- Amount -->
-            <TextView
-                android:id="@+id/amount_tv"
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:text="2000 taka"
+                android:layout_marginEnd="6dp"
                 android:layout_gravity="right"
-                android:textColor="#2B8102"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-
-        </LinearLayout>
-
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:rotationX="2"
-            android:rotationY="-2"
-            android:weightSum="2">
-
-            <TextView
-                android:id="@+id/accountNum_tv"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="6dp"
                 android:layout_weight="1"
-                android:text="01521713660"
+                android:lineBreakStyle="loose"
+                android:text="18/06/2025"
                 android:textColor="@color/black"
-                android:textSize="17sp"
-                android:visibility="visible" />
-
-            <View
-                android:layout_width="0dp"
-                android:layout_height="1dp"
-                android:layout_weight="1" />
-
-
-
+                android:textSize="14sp" />
+            <!-- Phone (for personal accounts) -->
         </LinearLayout>
-        <!-- Date -->
-        <TextView
-            android:id="@+id/createdAt_tv"
-            android:layout_width="wrap_content"
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/transferOwnership_btn"
+            android:layout_width="250dp"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="6dp"
-            android:layout_gravity="right"
-            android:layout_marginTop="6dp"
-            android:layout_weight="1"
-            android:lineBreakStyle="loose"
-            android:text="18/06/2025"
-            android:textColor="@color/black"
-            android:textSize="14sp" />
-        <!-- Phone (for personal accounts) -->
+            android:text="মালিকানা হস্তান্তর করুন"
+            android:layout_gravity="center_horizontal"
+            android:fitsSystemWindows="true"
+            app:icon="@drawable/ic_submit"
+            app:iconSize="26dp"
+            android:visibility="gone"
+            app:iconTintMode="src_in"
+            android:backgroundTint="#51CF17"
+            android:textColor="@android:color/white"/>
+
     </LinearLayout>
+
+
 </androidx.cardview.widget.CardView>

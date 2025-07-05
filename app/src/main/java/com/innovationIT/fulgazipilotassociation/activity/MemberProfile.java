@@ -20,14 +20,16 @@ import com.innovationIT.fulgazipilotassociation.R;
 import com.innovationIT.fulgazipilotassociation.RetroficClient;
 import com.innovationIT.fulgazipilotassociation.activity.EditMemberProfile;
 import com.innovationIT.fulgazipilotassociation.api.ApiService;
-import com.innovationIT.fulgazipilotassociation.memberProfile.Datum;
+import com.innovationIT.fulgazipilotassociation.member_model.Datum;
 import com.innovationIT.fulgazipilotassociation.memberProfile.MemberProfileResponse;
 import com.innovationIT.fulgazipilotassociation.utils.SessionManager;
 import com.squareup.picasso.Picasso;
+import com.bumptech.glide.Glide;
 
 import java.util.ArrayList;
 import java.util.List;
 
+import de.hdodenhof.circleimageview.CircleImageView;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -40,7 +42,8 @@ public class MemberProfile extends AppCompatActivity {
                      emailTV, nidTV, bloodGroupTV, educationTV, companyNameTV, probashiTV,
                      companyAddressTV, designationTV, nominiTV, relWithNominiTV, nominiNID,nominiPhoneTV;
     private TextView userNameTV;
-    private ImageView profileIV, editBtn;
+    private CircleImageView profileIV;
+    private ImageView editBtn;
     private SharedPreferences sharedPreferences;
     private List<Datum> profileData= new ArrayList<>();
     private SessionManager sessionManager;
@@ -155,19 +158,36 @@ public class MemberProfile extends AppCompatActivity {
 
                                 userNameTV.setText(member.getName());
 
-                                // Handle image safely
-                                if (member.getImage() != null) {
-                                    Object imageObj = member.getImage();
-                                    if (imageObj instanceof String) {
-                                        String imageUrl = (String) imageObj;
-                                        Picasso.get()
-                                                .load(imageUrl)
-                                                .placeholder(R.drawable.ic_profile)
-                                                .error(R.drawable.ic_profile)
-                                                .into(profileIV);
+                                // Robust image loading with Picasso and logging
+                                if (profileIV != null) {
+                                    String imageUrl = null;
+                                    if (member.getImage() != null && member.getImage().getUrl() != null) {
+                                        imageUrl = member.getImage().getUrl();
+                                        Log.d("MemberProfile", "Trying member image URL: " + imageUrl);
+                                        // Add this check for relative URLs
+                                        if (!imageUrl.startsWith("http")) {
+                                            imageUrl = "https://pilotian2007.digiins.net" + imageUrl;
+                                        }
                                     }
-                                } else {
-                                    profileIV.setImageResource(R.drawable.ic_profile);
+                                    // Fallback to a public image if member image is null or fails
+                                    if (imageUrl == null || imageUrl.isEmpty()) {
+                                        imageUrl = "https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png";
+                                        Log.d("MemberProfile", "Using fallback public image URL: " + imageUrl);
+                                    }
+                                    Picasso.get()
+                                        .load(imageUrl)
+                                        .placeholder(R.drawable.ic_profile)
+                                        .error(R.drawable.ic_profile)
+                                        .into(profileIV, new com.squareup.picasso.Callback() {
+                                            @Override
+                                            public void onSuccess() {
+                                                Log.d("Picasso", "Image loaded successfully");
+                                            }
+                                            @Override
+                                            public void onError(Exception e) {
+                                                Log.e("Picasso", "Image load failed", e);
+                                            }
+                                        });
                                 }
                             }
                         } else {
@@ -214,12 +234,11 @@ public class MemberProfile extends AppCompatActivity {
         companyAddressTV = findViewById(R.id.companyAddressTV);
         designationTV = findViewById(R.id.designationTV);
         probashiTV = findViewById(R.id.probashiTV);
-        profileIV = findViewById(R.id.profileIV);
+        profileIV = findViewById(R.id.profile_IV);
         nominiTV = findViewById(R.id.nomineeNameTV);
         relWithNominiTV = findViewById(R.id.nomineeRelationTV);
         nominiNID = findViewById(R.id.nomineeNidTV);
         nominiPhoneTV = findViewById(R.id.nomineePhoneTV);
-        profileIV = findViewById(R.id.profileIV);
 
         userNameTV = findViewById(R.id.userNameTV);
         editBtn = findViewById(R.id.editBTN);

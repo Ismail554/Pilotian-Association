@@ -19,10 +19,26 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
+        android:usesCleartextTraffic="true"
         tools:targetApi="31">
         <activity
+            android:name=".role_assign.Role_List"
+            android:exported="false" />
+        <activity
+            android:name=".role_assign.add_new_role"
+            android:exported="false" />
+        <activity
+            android:name=".classess.OwnershipTransfer"
+            android:exported="false" />
+        <activity
+            android:name=".activity.Make_Committee"
+            android:exported="false" />
+        <activity
+            android:name=".activity.NewCommittee"
+            android:exported="false" />
+        <activity
             android:name=".activity.EditBillAcitivity"
-            android:exported="false"/>
+            android:exported="false" />
         <activity
             android:name=".committee.StoreCommittee"
             android:exported="false" />
@@ -100,10 +116,15 @@
             android:exported="false" />
         <activity
             android:name=".activity.RegisterActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:theme="@style/Base.Theme.FulgaziPilotAssociation" />
         <activity
             android:name=".activity.MainActivity"
             android:exported="false" />
+        <activity
+            android:name=".activity.WebViewActivity"
+            android:exported="false"
+            android:theme="@style/CustomTheme.NoActionBar" />
 
         <service
             android:name=".MyFirebaseMessagingService"

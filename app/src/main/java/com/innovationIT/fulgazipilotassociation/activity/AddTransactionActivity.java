@@ -191,7 +191,6 @@ public class AddTransactionActivity extends AppCompatActivity {
                     // Important: keep accountList in sync with adapter data
                     accountList.clear();
                     accountList.addAll(accounts);
-
                     accountAdapter.setFullList(accounts);
                 }
             }
