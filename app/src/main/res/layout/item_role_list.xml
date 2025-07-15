@@ -2,11 +2,11 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
+    android:layout_height="wrap_content"
     xmlns:tools="http://schemas.android.com/tools"
     android:padding="6dp"
     android:orientation="vertical"
-    tools:context=".role_assign.Role_List">
+    tools:context=".role_assign.RoleList">
 
     <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"

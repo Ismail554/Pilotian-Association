@@ -3,22 +3,28 @@ package com.innovationIT.fulgazipilotassociation.model.role_list;
 import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
 
+import java.util.List;
+
 public class Datum {
+
     @SerializedName("id")
     @Expose
     private Integer id;
     @SerializedName("name")
     @Expose
     private String name;
-    @SerializedName("phone")
+    @SerializedName("guard_name")
     @Expose
-    private String phone;
-    @SerializedName("role_name")
+    private String guardName;
+    @SerializedName("created_at")
     @Expose
-    private String roleName;
+    private String createdAt;
+    @SerializedName("updated_at")
+    @Expose
+    private String updatedAt;
     @SerializedName("permissions")
     @Expose
-    private String permissions;
+    private List<Permission> permissions;
 
     public Integer getId() {
         return id;
@@ -36,27 +42,35 @@ public class Datum {
         this.name = name;
     }
 
-    public String getPhone() {
-        return phone;
+    public String getGuardName() {
+        return guardName;
     }
 
-    public void setPhone(String phone) {
-        this.phone = phone;
+    public void setGuardName(String guardName) {
+        this.guardName = guardName;
     }
 
-    public String getRoleName() {
-        return roleName;
+    public String getCreatedAt() {
+        return createdAt;
     }
 
-    public void setRoleName(String roleName) {
-        this.roleName = roleName;
+    public void setCreatedAt(String createdAt) {
+        this.createdAt = createdAt;
     }
 
-    public String getPermissions() {
+    public String getUpdatedAt() {
+        return updatedAt;
+    }
+
+    public void setUpdatedAt(String updatedAt) {
+        this.updatedAt = updatedAt;
+    }
+
+    public List<Permission> getPermissions() {
         return permissions;
     }
 
-    public void setPermissions(String permissions) {
+    public void setPermissions(List<Permission> permissions) {
         this.permissions = permissions;
     }
 }

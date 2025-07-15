@@ -3,6 +3,8 @@ package com.innovationIT.fulgazipilotassociation.login;
 import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
 
+import java.util.List;
+
 public class LoginResponse {
 
     @SerializedName("message")
@@ -17,6 +19,9 @@ public class LoginResponse {
     @SerializedName("user_type")
     @Expose
     private Integer userType;
+    @SerializedName("permissions")
+    @Expose
+    private List<String> permissions;
 
     public String getMessage() {
         return message;
@@ -49,4 +54,13 @@ public class LoginResponse {
     public void setUserType(Integer userType) {
         this.userType = userType;
     }
+
+    public List<String> getPermissions() {
+        return permissions;
+    }
+
+    public void setPermissions(List<String> permissions) {
+        this.permissions = permissions;
+    }
+
 }

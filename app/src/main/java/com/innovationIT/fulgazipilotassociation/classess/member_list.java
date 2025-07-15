@@ -36,6 +36,8 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
+
 public class member_list extends AppCompatActivity {
     private RecyclerView recyclerView;
     private MemberAdapter adapter;
@@ -54,6 +56,12 @@ public class member_list extends AppCompatActivity {
 
         etSearchMember = findViewById(R.id.etSearchMember);
 
+        // Add FAB click listener for registration
+        FloatingActionButton fabAdd = findViewById(R.id.fabAdd);
+        fabAdd.setOnClickListener(v -> {
+            Intent intent = new Intent(member_list.this, RegisterActivity.class);
+            startActivity(intent);
+        });
 
 // Add a TextWatcher to the EditText (etSearchMember)
 // This will monitor changes as the user types

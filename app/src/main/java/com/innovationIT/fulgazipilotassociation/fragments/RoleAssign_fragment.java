@@ -14,13 +14,14 @@ import android.view.ViewGroup;
 import android.widget.Toast;
 
 import com.innovationIT.fulgazipilotassociation.R;
-import com.innovationIT.fulgazipilotassociation.role_assign.Role_List;
+import com.innovationIT.fulgazipilotassociation.activity.role_assign.Designation;
+import com.innovationIT.fulgazipilotassociation.role_assign.RoleList;
 
 
-public class Role_assign extends Fragment {
-    CardView cardDesignation, cardMembership, cardRole;
+public class RoleAssign_fragment extends Fragment {
+    CardView cardDesignation, cardMembership, cardRoleList;
     
-    public Role_assign() {
+    public RoleAssign_fragment() {
         // Required empty public constructor
     }
 
@@ -44,7 +45,7 @@ public class Role_assign extends Fragment {
     private void initializeViews(View view) {
         cardDesignation = view.findViewById(R.id.cardDesignation);
         cardMembership = view.findViewById(R.id.cardMembership);
-        cardRole = view.findViewById(R.id.cardRole);
+        cardRoleList = view.findViewById(R.id.cardRoleList);
     }
     
     private void setupClickListeners() {
@@ -52,8 +53,8 @@ public class Role_assign extends Fragment {
             @Override
             public void onClick(View v) {
                 // Handle designation card click
-                Toast.makeText(getContext(), "Designation clicked", Toast.LENGTH_SHORT).show();
-                // TODO: Navigate to designation activity or fragment
+                Intent intent = new Intent(requireContext(), Designation.class);
+                startActivity(intent);
             }
         });
         
@@ -66,10 +67,10 @@ public class Role_assign extends Fragment {
             }
         });
         
-        cardRole.setOnClickListener(new View.OnClickListener() {
+        cardRoleList.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(requireContext(), Role_List.class);
+                Intent intent = new Intent(requireContext(), RoleList.class);
                 startActivity(intent);
 
             }

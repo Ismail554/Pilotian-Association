@@ -21,6 +21,7 @@ public class SessionManager {
     }
 
     public String getToken() {
+
         return sharedPreferences.getString(KEY_TOKEN, null);
     }
 

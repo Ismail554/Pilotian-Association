@@ -142,6 +142,14 @@ public class LoginActivity extends AppCompatActivity {
                             }
                         }
 
+                        // Save user permissions
+                        if (loginResponse.getPermissions() != null) {
+                            sessionManager.savePermissions(loginResponse.getPermissions());
+                            Log.d("Permissions", "Saved " + loginResponse.getPermissions().size() + " permissions");
+                        } else {
+                            Log.w("Permissions", "No permissions received from server");
+                        }
+
                         Toast.makeText(LoginActivity.this, userTypeMessage, Toast.LENGTH_SHORT).show();
 
                         // Go to Dashboard

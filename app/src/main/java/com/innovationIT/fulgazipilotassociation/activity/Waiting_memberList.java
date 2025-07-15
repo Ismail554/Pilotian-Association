@@ -64,6 +64,10 @@ public class Waiting_memberList extends AppCompatActivity {
 
         etSearchMember = findViewById(R.id.etSearchMember);
         fabadd = findViewById(R.id.fabAdd);
+        fabadd.setOnClickListener(v -> {
+            Intent intent = new Intent(Waiting_memberList.this, RegisterActivity.class);
+            startActivity(intent);
+        });
 
 
 

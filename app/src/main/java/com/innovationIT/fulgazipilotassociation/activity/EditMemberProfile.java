@@ -2,7 +2,11 @@ package com.innovationIT.fulgazipilotassociation.activity;
 
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.net.Uri;
 import android.os.Bundle;
+import android.provider.MediaStore;
 import android.text.TextUtils;
 import android.view.MenuItem;
 import android.widget.ImageView;
@@ -10,6 +14,8 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import com.google.android.material.button.MaterialButton;
@@ -22,6 +28,8 @@ import com.innovationIT.fulgazipilotassociation.api.ApiService;
 import com.innovationIT.fulgazipilotassociation.updateProfile.UpdateProfileResponse;
 import com.innovationIT.fulgazipilotassociation.utils.SessionManager;
 
+import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 
 import okhttp3.MediaType;
@@ -43,6 +51,8 @@ public class EditMemberProfile extends AppCompatActivity {
     private SharedPreferences sharedPreferences;
     private SessionManager sessionManager;
     private ApiService apiService;
+    private ActivityResultLauncher<Intent> imagePickerLauncher;
+    private Bitmap selectedImageBitmap;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -58,6 +68,7 @@ public class EditMemberProfile extends AppCompatActivity {
         }
 
         initializeViews();
+        setupImagePicker();
         setupListeners();
         setupSessionManager();
         getProfileData();
@@ -115,7 +126,32 @@ public class EditMemberProfile extends AppCompatActivity {
         }
     }
 
+    private void setupImagePicker() {
+        imagePickerLauncher = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(),
+            result -> {
+                if (result.getResultCode() == RESULT_OK && result.getData() != null) {
+                    Uri selectedImageUri = result.getData().getData();
+                    if (selectedImageUri != null) {
+                        try {
+                            selectedImageBitmap = MediaStore.Images.Media.getBitmap(getContentResolver(), selectedImageUri);
+                            profileIV.setImageBitmap(selectedImageBitmap);
+                        } catch (IOException e) {
+                            e.printStackTrace();
+                            showToast("Error loading image");
+                        }
+                    }
+                }
+            }
+        );
+    }
+
     private void setupListeners() {
+        profileIV.setOnClickListener(v -> {
+            Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+            imagePickerLauncher.launch(intent);
+        });
+
         saveBtn.setOnClickListener(v -> {
             if (validateFields()) {
                 updateProfile();
@@ -134,46 +170,93 @@ public class EditMemberProfile extends AppCompatActivity {
             return;
         }
 
+
+
         // Required fields
         RequestBody id = createRequestBody(String.valueOf(memberProfile.getId()));
         RequestBody name = createRequestBody(nameET.getText().toString().trim());
-        RequestBody phone = createRequestBody(phoneET.getText().toString().trim());
         RequestBody father_name = createRequestBody(fatherET.getText().toString().trim());
         RequestBody mother_name = createRequestBody(motherET.getText().toString().trim());
         RequestBody gender = createRequestBody(genderET.getText().toString().trim());
-        RequestBody dob = createRequestBody(dobTV.getText().toString().trim());
+        // Convert date format from MM/dd/yyyy to yyyy-MM-dd
+        String dobText = dobTV.getText().toString().trim();
+        String formattedDob = convertDateFormat(dobText);
+        RequestBody dob = createRequestBody(formattedDob);
         RequestBody present_address = createRequestBody(presentAddressET.getText().toString().trim());
         RequestBody permanent_address = createRequestBody(permanentAddressET.getText().toString().trim());
         RequestBody emergency_phone = createRequestBody(emergencyPhoneET.getText().toString().trim());
-        RequestBody education = createRequestBody(educationET.getText().toString().trim());
         RequestBody company_or_business_name = createRequestBody(companyNameET.getText().toString().trim());
         RequestBody company_or_business_address = createRequestBody(companyAddressET.getText().toString().trim());
         RequestBody designation = createRequestBody(designationET.getText().toString().trim());
-        RequestBody nomini_name = createRequestBody(nomineeNameET.getText().toString().trim());
 
         // Optional fields
         RequestBody email = null;
         if (!TextUtils.isEmpty(emailET.getText())) {
             email = createRequestBody(emailET.getText().toString().trim());
+        } else {
+            // If email is empty, send null or empty string
+            email = createRequestBody("");
         }
 
+        // Blood group field - make it required if it's empty
         RequestBody blood_group = null;
         if (!TextUtils.isEmpty(bloodGroupET.getText())) {
             blood_group = createRequestBody(bloodGroupET.getText().toString().trim());
+        } else {
+            // If blood group is empty, send a default value
+            blood_group = createRequestBody("Not specified");
         }
 
+        // Education field - make it required if it's empty
+        RequestBody education = null;
+        if (!TextUtils.isEmpty(educationET.getText())) {
+            education = createRequestBody(educationET.getText().toString().trim());
+        } else {
+            // If education is empty, send a default value
+            education = createRequestBody("Not specified");
+        }
+
+        // Is expatic field - make it required if it's empty
         RequestBody is_expatic = null;
         if (!TextUtils.isEmpty(probashiET.getText())) {
             is_expatic = createRequestBody(probashiET.getText().toString().equals("Yes") ? "1" : "0");
+        } else {
+            // If is_expatic is empty, send default value "0" (No)
+            is_expatic = createRequestBody("0");
         }
 
-        // No image part since there's no image picker
+        // Handle image upload
         MultipartBody.Part imagePart = null;
+        if (selectedImageBitmap != null) {
+            // Convert bitmap to file
+            File imageFile = bitmapToFile(selectedImageBitmap, "profile_image.jpg");
+            RequestBody requestFile = RequestBody.create(MediaType.parse("image/*"), imageFile);
+            imagePart = MultipartBody.Part.createFormData("image", imageFile.getName(), requestFile);
+        }
 
+        // Get the authentication token
+        String token = "Bearer " + sessionManager.getToken();
+        
+        // Debug logging for request data
+        android.util.Log.d("EditMemberProfile", "Sending update request with data:");
+        android.util.Log.d("EditMemberProfile", "ID: " + memberProfile.getId());
+        android.util.Log.d("EditMemberProfile", "Name: " + nameET.getText().toString().trim());
+        android.util.Log.d("EditMemberProfile", "Father: " + fatherET.getText().toString().trim());
+        android.util.Log.d("EditMemberProfile", "Mother: " + motherET.getText().toString().trim());
+        android.util.Log.d("EditMemberProfile", "Gender: " + genderET.getText().toString().trim());
+        android.util.Log.d("EditMemberProfile", "DOB (original): " + dobTV.getText().toString().trim());
+        android.util.Log.d("EditMemberProfile", "DOB (formatted): " + formattedDob);
+        android.util.Log.d("EditMemberProfile", "Present Address: " + presentAddressET.getText().toString().trim());
+        android.util.Log.d("EditMemberProfile", "Permanent Address: " + permanentAddressET.getText().toString().trim());
+        android.util.Log.d("EditMemberProfile", "Emergency Phone: " + emergencyPhoneET.getText().toString().trim());
+        android.util.Log.d("EditMemberProfile", "Company Name: " + companyNameET.getText().toString().trim());
+        android.util.Log.d("EditMemberProfile", "Company Address: " + companyAddressET.getText().toString().trim());
+        android.util.Log.d("EditMemberProfile", "Designation: " + designationET.getText().toString().trim());
+        
         Call<UpdateProfileResponse> call = apiService.updateProfile(
+                token,
                 id,
                 name,
-                phone,
                 father_name,
                 mother_name,
                 gender,
@@ -187,7 +270,6 @@ public class EditMemberProfile extends AppCompatActivity {
                 company_or_business_name,
                 company_or_business_address,
                 designation,
-                nomini_name,
                 is_expatic,
                 imagePart
         );
@@ -203,10 +285,28 @@ public class EditMemberProfile extends AppCompatActivity {
                 } else {
                     try {
                         String error = response.errorBody() != null ? response.errorBody().string() : "Unknown error";
-                        showToast("Error: " + response.code() + " - " + error);
+                        String errorMessage;
+                        
+                        switch (response.code()) {
+                            case 403:
+                                errorMessage = "Permission denied: You don't have the required permissions to update member profiles. Please contact an administrator.";
+                                break;
+                            case 401:
+                                errorMessage = "Authentication failed: Please log in again.";
+                                break;
+                            case 422:
+                                errorMessage = "Validation error: " + error;
+                                break;
+                            default:
+                                errorMessage = "Error " + response.code() + ": " + error;
+                                break;
+                        }
+                        
+                        android.util.Log.e("EditMemberProfile", "API Error: " + response.code() + " - " + error);
+                        showToast(errorMessage);
                     } catch (IOException e) {
                         e.printStackTrace();
-                        showToast("API Error");
+                        showToast("API Error: Unable to read error response");
                     }
                 }
             }
@@ -220,11 +320,47 @@ public class EditMemberProfile extends AppCompatActivity {
     }
 
     private void showToast(String message) {
-        Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, message, Toast.LENGTH_LONG).show();
+    }
+
+    private String convertDateFormat(String dateText) {
+        try {
+            // Handle different date formats
+            if (dateText.contains("/")) {
+                // Convert from MM/dd/yyyy to yyyy-MM-dd
+                String[] parts = dateText.split("/");
+                if (parts.length == 3) {
+                    String month = parts[0];
+                    String day = parts[1];
+                    String year = parts[2];
+                    return year + "-" + month + "-" + day;
+                }
+            } else if (dateText.contains("-")) {
+                // Already in yyyy-MM-dd format
+                return dateText;
+            }
+        } catch (Exception e) {
+            android.util.Log.e("EditMemberProfile", "Error converting date format: " + dateText, e);
+        }
+        // Return original if conversion fails
+        return dateText;
     }
 
     private RequestBody createRequestBody(String value) {
         return RequestBody.create(MediaType.parse("text/plain"), value);
+    }
+
+    private File bitmapToFile(Bitmap bitmap, String fileName) {
+        File file = new File(getCacheDir(), fileName);
+        try {
+            FileOutputStream fos = new FileOutputStream(file);
+            bitmap.compress(Bitmap.CompressFormat.JPEG, 80, fos);
+            fos.flush();
+            fos.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return file;
     }
 
     private boolean validateFields() {
@@ -233,22 +369,26 @@ public class EditMemberProfile extends AppCompatActivity {
         resetError(nameET);
         resetError(fatherET);
         resetError(motherET);
-        resetError(phoneET);
+        resetError(genderET);
+        resetError(dobTV);
         resetError(emergencyPhoneET);
         resetError(presentAddressET);
         resetError(permanentAddressET);
+        resetError(companyNameET);
+        resetError(companyAddressET);
         resetError(designationET);
-        resetError(nomineeNameET);
 
         if (TextUtils.isEmpty(nameET.getText())) { setError(nameET, "Name is required"); isValid = false; }
         if (TextUtils.isEmpty(fatherET.getText())) { setError(fatherET, "Father name is required"); isValid = false; }
         if (TextUtils.isEmpty(motherET.getText())) { setError(motherET, "Mother name is required"); isValid = false; }
-        if (TextUtils.isEmpty(phoneET.getText())) { setError(phoneET, "Phone is required"); isValid = false; }
+        if (TextUtils.isEmpty(genderET.getText())) { setError(genderET, "Gender is required"); isValid = false; }
+        if (TextUtils.isEmpty(dobTV.getText())) { setError(dobTV, "Date of birth is required"); isValid = false; }
         if (TextUtils.isEmpty(emergencyPhoneET.getText())) { setError(emergencyPhoneET, "Emergency phone is required"); isValid = false; }
         if (TextUtils.isEmpty(presentAddressET.getText())) { setError(presentAddressET, "Present address is required"); isValid = false; }
         if (TextUtils.isEmpty(permanentAddressET.getText())) { setError(permanentAddressET, "Permanent address is required"); isValid = false; }
+        if (TextUtils.isEmpty(companyNameET.getText())) { setError(companyNameET, "Company/Business name is required"); isValid = false; }
+        if (TextUtils.isEmpty(companyAddressET.getText())) { setError(companyAddressET, "Company/Business address is required"); isValid = false; }
         if (TextUtils.isEmpty(designationET.getText())) { setError(designationET, "Designation is required"); isValid = false; }
-        if (TextUtils.isEmpty(nomineeNameET.getText())) { setError(nomineeNameET, "Nominee name is required"); isValid = false; }
 
         return isValid;
     }
@@ -265,6 +405,13 @@ public class EditMemberProfile extends AppCompatActivity {
         }
     }
 
+    private void setError(TextView textView, String errorMessage) {
+        if (textView != null) {
+            textView.setError(errorMessage);
+            textView.requestFocus();
+        }
+    }
+
     private void resetError(TextInputEditText editText) {
         if (editText != null) {
             if (editText.getParent() instanceof TextInputLayout) {
@@ -272,6 +419,12 @@ public class EditMemberProfile extends AppCompatActivity {
             } else {
                 editText.setError(null);
             }
+        }
+    }
+
+    private void resetError(TextView textView) {
+        if (textView != null) {
+            textView.setError(null);
         }
     }
 
@@ -319,6 +472,15 @@ public class EditMemberProfile extends AppCompatActivity {
     public boolean onSupportNavigateUp() {
         onBackPressed();
         return true;
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (selectedImageBitmap != null && !selectedImageBitmap.isRecycled()) {
+            selectedImageBitmap.recycle();
+            selectedImageBitmap = null;
+        }
     }
 
     @Override

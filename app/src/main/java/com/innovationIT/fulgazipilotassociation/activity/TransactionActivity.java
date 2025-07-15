@@ -168,7 +168,8 @@ public class TransactionActivity extends AppCompatActivity {
                         String jsonResponse = response.body().string();
                         JSONObject jsonObject = new JSONObject(jsonResponse);
                         String htmlContent = jsonObject.getString("html");
-                        htmlContent = htmlContent.replace("\\r\\n", "")
+                        htmlContent = htmlContent
+                                .replace("\\r\\n", "")
                                 .replace("\\n", "")
                                 .replace("\\r", "")
                                 .replace("\\", "");

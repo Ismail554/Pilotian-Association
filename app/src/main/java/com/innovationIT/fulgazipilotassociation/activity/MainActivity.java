@@ -20,7 +20,7 @@ import androidx.appcompat.widget.Toolbar;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.firebase.messaging.FirebaseMessaging;
-import com.innovationIT.fulgazipilotassociation.fragments.Role_assign;
+import com.innovationIT.fulgazipilotassociation.fragments.RoleAssign_fragment;
 import com.innovationIT.fulgazipilotassociation.utils.SessionManager;
 import com.innovationIT.fulgazipilotassociation.classess.CommitteeList;
 import com.innovationIT.fulgazipilotassociation.R;
@@ -76,23 +76,7 @@ public class MainActivity extends AppCompatActivity {
 
         // Set click listeners for dashboard cards
         profileCard.setOnClickListener(v -> {
-            int userType = sessionManager.getUserType();
-            if (userType == 2 && userType == 3) {
-                Intent intent = new Intent(MainActivity.this, MemberProfile.class);
-                startActivity(intent);
-            } else if (userType == 1) {  // Admin users (type 1) - show general profile fragment
-                // Admin users don't have a specific profile API, so show the general profile fragment
-                homeContent.setVisibility(View.GONE);
-                View mainFragment = findViewById(R.id.mainFragment);
-                mainFragment.setVisibility(View.VISIBLE);
-                getSupportFragmentManager().beginTransaction()
-                        .replace(R.id.mainFragment, new ProfileFragment())
-                        .commit();
-                bottomNav.setSelectedItemId(R.id.nav_profile);
-
-            } else {
-                Toast.makeText(this, "Unknown user type", Toast.LENGTH_SHORT).show();
-            }
+            startActivity(new Intent(MainActivity.this, MemberProfile.class));
         });
 
         accountCard.setOnClickListener(v -> {
@@ -297,7 +281,7 @@ public class MainActivity extends AppCompatActivity {
                 homeContent.setVisibility(View.GONE);
                 mainFragment.setVisibility(View.VISIBLE);
                 getSupportFragmentManager().beginTransaction()
-                        .replace(R.id.mainFragment, new Role_assign())
+                        .replace(R.id.mainFragment, new RoleAssign_fragment())
                         .commit();
                 return true;
             }

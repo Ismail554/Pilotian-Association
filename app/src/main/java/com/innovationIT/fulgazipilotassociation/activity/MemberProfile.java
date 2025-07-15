@@ -70,7 +70,7 @@ public class MemberProfile extends AppCompatActivity {
             public void onClick(View v) {
                 if (currentMemberProfile != null) {
                     Intent intent = new Intent(MemberProfile.this, EditMemberProfile.class);
-                    intent.putExtra("profile", currentMemberProfile);
+                    intent.putExtra("data", currentMemberProfile); // Use 'data' as key
                     startActivity(intent);
                 } else {
                     Toast.makeText(MemberProfile.this, "Profile data not loaded yet", Toast.LENGTH_SHORT).show();
@@ -120,12 +120,8 @@ public class MemberProfile extends AppCompatActivity {
                 public void onResponse(Call<MemberProfileResponse> call, Response<MemberProfileResponse> response) {
                     if (response.isSuccessful() && response.body() != null) {
                         MemberProfileResponse profileResponse = response.body();
-
-                        Log.d(TAG, "onResponse: "+response.body());
                         if (response.code() == 200) {
                            profileData = profileResponse.getData();
-
-
                             for (Datum member: profileData) {
                                 // Store the first member profile for editing
                                 if (currentMemberProfile == null) {
@@ -172,7 +168,6 @@ public class MemberProfile extends AppCompatActivity {
                                     // Fallback to a public image if member image is null or fails
                                     if (imageUrl == null || imageUrl.isEmpty()) {
                                         imageUrl = "https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png";
-                                        Log.d("MemberProfile", "Using fallback public image URL: " + imageUrl);
                                     }
                                     Picasso.get()
                                         .load(imageUrl)

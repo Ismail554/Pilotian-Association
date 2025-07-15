@@ -5,7 +5,7 @@ import com.google.gson.annotations.SerializedName;
 
 import java.util.List;
 
-public class Data  {
+public class Data {
     @SerializedName("current_page")
     @Expose
     private Integer currentPage;
@@ -149,4 +149,5 @@ public class Data  {
     public void setTotal(Integer total) {
         this.total = total;
     }
+
 }

@@ -17,13 +17,8 @@ import com.google.android.material.floatingactionbutton.ExtendedFloatingActionBu
 import com.google.android.material.textfield.TextInputEditText;
 import com.innovationIT.fulgazipilotassociation.R;
 import com.innovationIT.fulgazipilotassociation.RetroficClient;
-import com.innovationIT.fulgazipilotassociation.activity.Make_Committee;
-import com.innovationIT.fulgazipilotassociation.adapter.MemberAdapter;
 import com.innovationIT.fulgazipilotassociation.adapter.Role_list_adapter;
 import com.innovationIT.fulgazipilotassociation.api.ApiService;
-import com.innovationIT.fulgazipilotassociation.classess.member_list;
-import com.innovationIT.fulgazipilotassociation.model.role_list.Datum;
-import com.innovationIT.fulgazipilotassociation.model.role_list.RoleListResponse;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -31,8 +26,13 @@ import java.util.List;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
+import android.util.Log;
+import com.google.gson.Gson;
+import com.innovationIT.fulgazipilotassociation.model.role_list.Datum;
+import com.innovationIT.fulgazipilotassociation.model.role_list.RoleListResponse;
+import com.innovationIT.fulgazipilotassociation.utils.SessionManager;
 
-public class Role_List extends AppCompatActivity {
+public class RoleList extends AppCompatActivity {
 
     ApiService apiService;
     TextInputEditText search;
@@ -59,8 +59,16 @@ public class Role_List extends AppCompatActivity {
         initializeRecyclerView();
         
         // Fetch initial data
-        fetchAssignedRoleList("");
-        
+        fetchRoles("");
+
+        fabAddRole = findViewById(R.id.fabAddRole);
+        fabAddRole.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(RoleList.this, AddNew_Role.class);
+                startActivity(intent);
+            }
+        });
         // Setup search functionality
         search = findViewById(R.id.etSearchMember);
         search.addTextChangedListener(new TextWatcher() {
@@ -78,59 +86,68 @@ public class Role_List extends AppCompatActivity {
             public void afterTextChanged(Editable s) {
                 String query = s.toString().trim();
                 if(query.isEmpty()){
-                    fetchAssignedRoleList("");
+                    fetchRoles("");
                 } else {
-                    fetchAssignedRoleList(query);
+                    fetchRoles(query);
                 }
             }
         });
-        
-        // Setup FAB
-        fabAddRole = findViewById(R.id.fabAddRole);
-        fabAddRole.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                // TODO: Navigate to add role activity
-                Toast.makeText(Role_List.this, "Add new role", Toast.LENGTH_SHORT).show();
-            }
-        });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Refresh the role list when returning from update activity
+        if (search != null) {
+            String currentSearch = search.getText().toString().trim();
+            fetchRoles(currentSearch);
+        }
     }
 
     private void initializeRecyclerView() {
         recyclerView = findViewById(R.id.roleList_rv);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        
         // Initialize adapter with empty list
         adapter = new Role_list_adapter(this, Role_List);
         recyclerView.setAdapter(adapter);
     }
 
-    private void fetchAssignedRoleList(String search) {
+    private void fetchRoles(String search) {
         apiService = RetroficClient.getRetrofit().create(ApiService.class);
-        apiService.fetchAssignedRole(search).enqueue(new Callback<RoleListResponse>() {
+        String token = new SessionManager(this).getToken();
+        if (token != null && !token.isEmpty() && !token.startsWith("Bearer ")) {
+            token = "Bearer " + token;
+        }
+        apiService.fetchRoles(token, search).enqueue(new Callback<RoleListResponse>() {
             @Override
             public void onResponse(Call<RoleListResponse> call, Response<RoleListResponse> response) {
+                Log.d("RoleListDebug", "API called, response code: " + response.code());
                 if(response.isSuccessful() && response.code() == 200){
-                    RoleListResponse roleListResponse = response.body();
-                    if (roleListResponse != null && roleListResponse.getData() != null) {
+                    RoleListResponse RoleListResponse = response.body();
+                    Log.d("RoleListDebug", "Response body: " + new Gson().toJson(RoleListResponse));
+                    if (RoleListResponse != null && RoleListResponse.getData() != null) {
                         Role_List.clear();
-                        Role_List.addAll(roleListResponse.getData().getData());
-                        
-                        // Update adapter with new data
+                        if (RoleListResponse.getData().getData() != null) {
+                            for (Datum d : RoleListResponse.getData().getData()) {
+                                Role_List.add(d);
+                            }
+                        }
                         adapter.updateData(Role_List);
-                        
-                        Toast.makeText(Role_List.this, roleListResponse.getStatus(), Toast.LENGTH_SHORT).show();
+                        Toast.makeText(RoleList.this, RoleListResponse.getStatus(), Toast.LENGTH_SHORT).show();
                     } else {
-                        Toast.makeText(Role_List.this, "No data available", Toast.LENGTH_SHORT).show();
+                        Log.d("RoleListDebug", "No data in response");
+                        Toast.makeText(RoleList.this, "No data available", Toast.LENGTH_SHORT).show();
                     }
                 } else {
-                    Toast.makeText(Role_List.this, "Error: " + response.code(), Toast.LENGTH_SHORT).show();
+                    Log.d("RoleListDebug", "Error: " + response.code());
+                    Toast.makeText(RoleList.this, "Error: " + response.code(), Toast.LENGTH_SHORT).show();
                 }
             }
 
             @Override
             public void onFailure(Call<RoleListResponse> call, Throwable t) {
-                Toast.makeText(Role_List.this, "Network error: " + t.getMessage(), Toast.LENGTH_SHORT).show();
+                Log.d("RoleListDebug", "Network error: " + t.getMessage());
+                Toast.makeText(RoleList.this, "Network error: " + t.getMessage(), Toast.LENGTH_SHORT).show();
             }
         });
     }

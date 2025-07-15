@@ -90,7 +90,11 @@ public class EventActivity extends AppCompatActivity {
         showLoading(true);
         Log.d("EventActivity", "Loading events from API...");
         
-        Call<EventsResponse> call = apiService.fetchEvents();
+        // Get the authentication token
+        sessionManager = new SessionManager(this);
+        String token = "Bearer " + sessionManager.getToken();
+        
+        Call<EventsResponse> call = apiService.fetchEvents(token);
         call.enqueue(new Callback<EventsResponse>() {
             @Override
             public void onResponse(Call<EventsResponse> call, Response<EventsResponse> response) {

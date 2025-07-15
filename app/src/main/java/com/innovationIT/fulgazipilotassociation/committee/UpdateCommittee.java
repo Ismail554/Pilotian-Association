@@ -25,7 +25,6 @@ import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 import com.innovationIT.fulgazipilotassociation.R;
 import com.innovationIT.fulgazipilotassociation.RetroficClient;
-import com.innovationIT.fulgazipilotassociation.activity.MainActivity;
 import com.innovationIT.fulgazipilotassociation.api.ApiService;
 import com.innovationIT.fulgazipilotassociation.model.committeeprofile.Datum;
 import com.innovationIT.fulgazipilotassociation.model.committee.UpdateCommitteeResponse;
@@ -65,10 +64,14 @@ public class UpdateCommittee extends AppCompatActivity {
         setContentView(R.layout.activity_update_committee);
 
         Toolbar toolbar = findViewById(R.id.toolbar);
-        setSupportActionBar(toolbar);
-        if (getSupportActionBar() != null) {
-            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-            getSupportActionBar().setDisplayShowHomeEnabled(true);
+        if (toolbar != null) {
+            setSupportActionBar(toolbar);
+            if (getSupportActionBar() != null) {
+                getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+                getSupportActionBar().setDisplayShowHomeEnabled(true);
+                getSupportActionBar().setTitle("Update Committee");
+            }
+            toolbar.setNavigationOnClickListener(v -> finish());
         }
 
         sessionManager = new SessionManager(this);
@@ -248,7 +251,6 @@ public class UpdateCommittee extends AppCompatActivity {
                     builder.setMessage(response.body().getMessage());
                     builder.setPositiveButton("OK", (dialog, which) -> {
                         dialog.dismiss();
-                        startActivity(new Intent(UpdateCommittee.this, MainActivity.class));
                         finish();
                     });
                     builder.setCancelable(false);
@@ -424,16 +426,22 @@ public class UpdateCommittee extends AppCompatActivity {
 
     @Override
     public boolean onSupportNavigateUp() {
-        onBackPressed();
+        finish();
         return true;
     }
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         if (item.getItemId() == android.R.id.home) {
-            onBackPressed();
+            finish();
             return true;
         }
         return super.onOptionsItemSelected(item);
+    }
+
+    @Override
+    public void onBackPressed() {
+        super.onBackPressed();
+        finish();
     }
 }

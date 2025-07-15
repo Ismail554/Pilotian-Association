@@ -45,7 +45,7 @@ public class AccountsAdapter extends RecyclerView.Adapter<AccountsAdapter.Accoun
         holder.accountNum_tv.setText("Phone: +88" +String.valueOf(accounts.getPhone()));
         holder.amount_tv.setText("Amount: " + String.valueOf(accounts.getAmount()));
         holder.createdAt_tv.setText("Generated at: "+ String.valueOf(accounts.getCreatedAt()));
-        holder.accountHolder.setText("Name:"+ String.valueOf(accounts.getName()));
+        holder.accountHolder.setText("Name: "+ String.valueOf(accounts.getName()));
 
         boolean isExpanded = expandedPositions.contains(position);
         holder.transferOwnership_btn.setVisibility(isExpanded ? View.VISIBLE : View.GONE);

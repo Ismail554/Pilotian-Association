@@ -3,6 +3,10 @@ package com.innovationIT.fulgazipilotassociation.utils;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
 public class SessionManager {
     private static final String PREF_NAME = "FulgaziPilotPrefs";
     private static final String KEY_IS_LOGGED_IN = "isLoggedIn";
@@ -10,9 +14,13 @@ public class SessionManager {
     private static final String KEY_PASSWORD = "password";
     private static final String KEY_ACCESS_TOKEN = "access_token";
     private static final String KEY_USER_TYPE = "user_type";
+    private static final String KEY_USER_PERMISSIONS = "user_permissions";
 
     // Developer flag to control session persistence
     private static final boolean ENABLE_SESSION_PERSISTENCE = true; // Set to false to disable session persistence
+
+    // Developer mode flag to disable all permission checks
+    private static final boolean DEVELOPER_MODE = true; // Set to true to turn off all permissions
 
     private SharedPreferences pref;
     private SharedPreferences.Editor editor;
@@ -73,7 +81,6 @@ public class SessionManager {
     }
 
     public int getUserType() {
-
         return pref.getInt(KEY_USER_TYPE, 0);
     }
 
@@ -89,6 +96,71 @@ public class SessionManager {
             default:
                 return "Unknown";
         }
+    }
+
+    // Permission Management Methods
+    public void savePermissions(List<String> permissions) {
+        if (ENABLE_SESSION_PERSISTENCE && permissions != null) {
+            Set<String> permissionSet = new HashSet<>(permissions);
+            editor.putStringSet(KEY_USER_PERMISSIONS, permissionSet);
+            editor.commit();
+        }
+    }
+
+    public boolean hasPermission(String permission) {
+        if (DEVELOPER_MODE) {
+            return true;
+        }
+        if (!ENABLE_SESSION_PERSISTENCE) {
+            return false;
+        }
+        Set<String> permissions = pref.getStringSet(KEY_USER_PERMISSIONS, new HashSet<>());
+        return permissions.contains(permission);
+    }
+
+    public boolean hasAnyPermission(List<String> requiredPermissions) {
+        if (DEVELOPER_MODE) {
+            return true;
+        }
+        if (!ENABLE_SESSION_PERSISTENCE || requiredPermissions == null) {
+            return false;
+        }
+        Set<String> userPermissions = pref.getStringSet(KEY_USER_PERMISSIONS, new HashSet<>());
+        for (String permission : requiredPermissions) {
+            if (userPermissions.contains(permission)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean hasAllPermissions(List<String> requiredPermissions) {
+        if (DEVELOPER_MODE) {
+            return true;
+        }
+        if (!ENABLE_SESSION_PERSISTENCE || requiredPermissions == null) {
+            return false;
+        }
+        Set<String> userPermissions = pref.getStringSet(KEY_USER_PERMISSIONS, new HashSet<>());
+        for (String permission : requiredPermissions) {
+            if (!userPermissions.contains(permission)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public Set<String> getAllPermissions() {
+        if (DEVELOPER_MODE) {
+            // Return a set with a wildcard or all permissions for developer mode
+            Set<String> all = new HashSet<>();
+            all.add("*");
+            return all;
+        }
+        if (!ENABLE_SESSION_PERSISTENCE) {
+            return new HashSet<>();
+        }
+        return pref.getStringSet(KEY_USER_PERMISSIONS, new HashSet<>());
     }
 
     public void clearSession() {

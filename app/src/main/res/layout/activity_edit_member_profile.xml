@@ -5,34 +5,40 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/blue_50"
+    android:background="@color/honor"
+    android:layout_marginBottom="56dp"
     tools:context=".activity.EditMemberProfile">
 
+    <!-- Top Bar Section -->
     <RelativeLayout
         android:id="@+id/topBar"
         android:layout_width="match_parent"
-        android:layout_height="200dp"
-        android:background="@drawable/gradient">
+        android:layout_height="240dp"
+        android:background="@drawable/top">
 
-        <com.google.android.material.appbar.MaterialToolbar
+        <!-- Toolbar for navigation or actions -->
+        <androidx.appcompat.widget.Toolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
-            android:layout_height="?actionBarSize"
-            android:visibility="visible">
+            android:layout_height="85dp"
+            android:paddingTop="26dp"
+            app:titleMarginBottom="4dp"
+            android:visibility="visible" />
 
-        </com.google.android.material.appbar.MaterialToolbar>
-
-        <ImageView
+        <!-- Profile Image View -->
+        <de.hdodenhof.circleimageview.CircleImageView
             android:id="@+id/profileIV"
-            android:layout_width="80dp"
-            android:layout_height="80dp"
+            android:layout_width="90dp"
+            android:layout_height="90dp"
+            android:layout_marginTop="8dp"
             android:layout_below="@id/toolbar"
             android:layout_centerHorizontal="true"
             android:layout_marginBottom="2dp"
+            android:visibility="visible"
             android:background="@drawable/circle_border"
-            android:fitsSystemWindows="true"
             android:src="@drawable/ic_profile" />
 
+        <!-- User Name Text Input -->
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/userNameTV"
             android:layout_width="wrap_content"
@@ -40,286 +46,387 @@
             android:layout_below="@id/profileIV"
             android:layout_centerHorizontal="true"
             android:layout_margin="6dp"
-            android:text="user name"
-            android:textSize="18sp" />
+            android:hint="User Name"
+            android:textSize="18sp"
+            android:inputType="textPersonName" />
     </RelativeLayout>
 
+    <!-- Card View for Scrollable Content -->
     <androidx.cardview.widget.CardView
         android:id="@+id/card1"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_below="@id/topBar"
+        android:layout_above="@id/save_button"
         android:layout_marginTop="6dp"
         android:layout_marginStart="8dp"
         android:layout_marginEnd="8dp"
-        android:layout_marginBottom="12dp"
         android:elevation="4dp"
-        app:cardElevation="3dp">
+        app:cardElevation="3dp"
+        app:cardCornerRadius="8dp"> <!-- Added corner radius for better aesthetics -->
 
         <androidx.core.widget.NestedScrollView
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            android:layout_height="match_parent"
+            android:fillViewport="true">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="8dp">
+                android:padding="10dp">
 
-
-                <!-- Service ID -->
+                <!-- Section: Personal Info -->
                 <TextView
-                    style="@style/ProfileLabel"
-                    android:text="Service ID" />
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/serviceIdET"
-                    style="@style/ProfileValue" />
-
-                <View style="@style/ProfileDivider" />
-
-                <!-- Name -->
-                <TextView
-                    style="@style/ProfileLabel"
-                    android:text="Name" />
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/nameET"
-                    style="@style/ProfileValue" />
-
-                <View style="@style/ProfileDivider" />
-
-                <!-- Father Name -->
-                <TextView
-                    style="@style/ProfileLabel"
-                    android:text="Father Name" />
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/fatherET"
-                    style="@style/ProfileValue" />
-
-                <View style="@style/ProfileDivider" />
-
-                <!-- Mother Name -->
-                <TextView
-                    style="@style/ProfileLabel"
-                    android:text="Mother Name" />
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/motherET"
-                    style="@style/ProfileValue" />
-
-                <View style="@style/ProfileDivider" />
-
-                <!-- Date of Birth -->
-                <TextView
-                    style="@style/ProfileLabel"
-                    android:text="Date of Birth" />
-
-                <TextView
-                    android:id="@+id/dobET"
-                    style="@style/ProfileValue" />
-
-                <View style="@style/ProfileDivider" />
-
-                <!-- Gender -->
-                <TextView
-                    style="@style/ProfileLabel"
-                    android:text="Gender" />
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/genderET"
-                    style="@style/ProfileValue" />
-
-                <View style="@style/ProfileDivider" />
-
-                <!-- Present Address -->
-                <TextView
-                    style="@style/ProfileLabel"
-                    android:text="Present Address" />
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/presentAddressET"
-                    style="@style/ProfileValue" />
-
-                <View style="@style/ProfileDivider" />
-
-                <!-- Permanent Address -->
-                <TextView
-                    style="@style/ProfileLabel"
-                    android:text="Permanent Address" />
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/permanentAddressET"
-                    style="@style/ProfileValue" />
-
-                <View style="@style/ProfileDivider" />
-
-                <!-- Phone -->
-                <TextView
-                    style="@style/ProfileLabel"
-                    android:text="Phone" />
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/phoneET"
-                    style="@style/ProfileValue" />
-
-                <View style="@style/ProfileDivider" />
-
-                <!-- Emergency Phone -->
-                <TextView
-                    style="@style/ProfileLabel"
-                    android:text="Emergency Phone" />
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/emergencyPhoneET"
-                    style="@style/ProfileValue" />
-
-                <View style="@style/ProfileDivider" />
-
-                <!-- Email -->
-                <TextView
-                    style="@style/ProfileLabel"
-                    android:text="Email" />
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/emailET"
-                    style="@style/ProfileValue" />
-
-                <View style="@style/ProfileDivider" />
-
-                <!-- NID or Birth Certificate ID -->
-                <TextView
-                    style="@style/ProfileLabel"
-                    android:text="NID or Birth Certificate ID" />
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/nidET"
-                    style="@style/ProfileValue" />
-
-                <View style="@style/ProfileDivider" />
-
-                <!-- Blood Group -->
-                <TextView
-                    style="@style/ProfileLabel"
-                    android:text="Blood Group" />
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/bloodGroupET"
-                    style="@style/ProfileValue" />
-
-                <View style="@style/ProfileDivider" />
-
-                <!-- Educational Qualification -->
-                <TextView
-                    style="@style/ProfileLabel"
-                    android:text="Educational Qualification" />
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/educationET"
-                    style="@style/ProfileValue" />
-
-                <View style="@style/ProfileDivider" />
-
-                <!-- Company Name -->
-                <TextView
-                    style="@style/ProfileLabel"
-                    android:text="Company Name" />
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/companyNameET"
-                    style="@style/ProfileValue" />
-
-                <View style="@style/ProfileDivider" />
-
-                <!-- Company Address -->
-                <TextView
-                    style="@style/ProfileLabel"
-                    android:text="Company Address" />
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/companyAddressET"
-                    style="@style/ProfileValue" />
-
-                <View style="@style/ProfileDivider" />
-
-                <!-- Designation -->
-                <TextView
-                    style="@style/ProfileLabel"
-                    android:text="Designation" />
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/designationET"
-                    style="@style/ProfileValue" />
-
-                <View style="@style/ProfileDivider" />
-
-                <!-- Probashi -->
-                <TextView
-                    style="@style/ProfileLabel"
-                    android:text="Probashi" />
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/probashiET"
-                    style="@style/ProfileValue" />
-
-                <View style="@style/ProfileDivider" />
-
-                <!-- Nominee Name -->
-                <TextView
-                    style="@style/ProfileLabel"
-                    android:text="Nominee Name" />
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/nomineeNameET"
-                    style="@style/ProfileValue" />
-
-                <View style="@style/ProfileDivider" />
-
-                <!-- Relation with Nominee -->
-                <TextView
-                    style="@style/ProfileLabel"
-                    android:text="Relation with Nominee" />
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/nomineeRelationET"
-                    style="@style/ProfileValue" />
-
-                <View style="@style/ProfileDivider" />
-
-                <!-- Nominee NID -->
-                <TextView
-                    style="@style/ProfileLabel"
-                    android:text="Nominee NID" />
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/nomineeNidET"
-                    style="@style/ProfileValue" />
-
-                <View style="@style/ProfileDivider" />
-
-                <!-- Nominee Phone -->
-                <TextView
-                    style="@style/ProfileLabel"
-                    android:text="Nominee Phone" />
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/nomineePhoneET"
-                    style="@style/ProfileValue" />
-
-                <View style="@style/ProfileDivider" />
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/save_button"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Personal Information"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="8dp"
+                    android:textStyle="bold"
+                    android:textSize="16sp" />
+
+                <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Save"
-                    android:layout_marginTop="16dp"
-                    app:cornerRadius="8dp"
-                    android:textColor="@color/white"
-                    android:backgroundTint="@color/toolbar"/>
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/serviceIdET"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Service ID"
+                        android:inputType="text"
+                        android:enabled="false" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/nameET"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Name"
+                        android:inputType="textPersonName" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/fatherET"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Father Name"
+                        android:inputType="textPersonName" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/motherET"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Mother Name"
+                        android:inputType="textPersonName" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/genderET"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Gender"
+                        android:inputType="text" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/dobET"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Date of Birth"
+                        android:inputType="date" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/bloodGroupET"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Blood Group"
+                        android:inputType="text" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/emailET"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Email"
+                        android:inputType="textEmailAddress" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/phoneET"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Phone"
+                        android:inputType="phone" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/emergencyPhoneET"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Emergency Phone"
+                        android:inputType="phone" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- Section: Address -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Address"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginBottom="8dp"
+                    android:textStyle="bold"
+                    android:textSize="16sp" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/presentAddressET"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Present Address"
+                        android:inputType="textPostalAddress" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/permanentAddressET"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Permanent Address"
+                        android:inputType="textPostalAddress" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- Section: Education & Job -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Education &amp; Job"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginBottom="8dp"
+                    android:textStyle="bold"
+                    android:textSize="16sp" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/educationET"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Educational Qualification"
+                        android:inputType="text" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/companyNameET"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Company Name"
+                        android:inputType="text" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/companyAddressET"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Company Address"
+                        android:inputType="textPostalAddress" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/designationET"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Designation"
+                        android:inputType="text" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/probashiET"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Probashi (Yes/No)"
+                        android:inputType="text" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- Section: Nominee Info -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Nominee Information"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginBottom="8dp"
+                    android:textStyle="bold"
+                    android:textSize="16sp" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/nomineeNameET"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Nominee Name"
+                        android:inputType="textPersonName" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/nomineeRelationET"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Relation with Nominee"
+                        android:inputType="text" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/nomineeNidET"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Nominee NID"
+                        android:inputType="text" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/nomineePhoneET"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Nominee Phone"
+                        android:inputType="phone" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- Section: NID -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Identification"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginBottom="8dp"
+                    android:textStyle="bold"
+                    android:textSize="16sp" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/nidET"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="NID or Birth Certificate ID"
+                        android:inputType="text" />
+                </com.google.android.material.textfield.TextInputLayout>
 
             </LinearLayout>
-
         </androidx.core.widget.NestedScrollView>
     </androidx.cardview.widget.CardView>
+
+    <!-- Sticky Save Button -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/save_button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Save"
+        android:layout_alignParentBottom="true"
+        android:layout_margin="16dp"
+        app:cornerRadius="12dp"
+        android:textColor="@android:color/white"
+        android:backgroundTint="@color/toolbar" />
+
 </RelativeLayout>

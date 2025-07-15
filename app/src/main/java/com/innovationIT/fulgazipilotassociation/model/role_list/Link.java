@@ -3,9 +3,10 @@ package com.innovationIT.fulgazipilotassociation.model.role_list;
 import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
 
-public class Link {@SerializedName("url")
-@Expose
-private Object url;
+public class Link {
+    @SerializedName("url")
+    @Expose
+    private Object url;
     @SerializedName("label")
     @Expose
     private String label;
@@ -36,5 +37,4 @@ private Object url;
     public void setActive(Boolean active) {
         this.active = active;
     }
-
 }

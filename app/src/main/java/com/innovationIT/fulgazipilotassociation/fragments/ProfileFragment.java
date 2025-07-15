@@ -21,6 +21,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import com.bumptech.glide.Glide;
 import com.google.android.material.button.MaterialButton;
 import com.innovationIT.fulgazipilotassociation.R;
 import com.innovationIT.fulgazipilotassociation.RetroficClient;
@@ -133,50 +134,97 @@ public class ProfileFragment extends Fragment {
     }
 
     private void loadUserData() {
-        // Load profile picture
+        // Load user data from SharedPreferences
+        String name = requireActivity()
+                .getSharedPreferences("UserPrefs", 0)
+                .getString("user_name", null);
+        String email = requireActivity()
+                .getSharedPreferences("UserPrefs", 0)
+                .getString("user_email", null);
         String profilePicturePath = requireActivity()
                 .getSharedPreferences("UserPrefs", 0)
                 .getString("profile_picture_path", null);
 
-        if (profilePicturePath != null) {
-            File file = new File(profilePicturePath);
-            if (file.exists()) {
-                try {
-                    if (currentBitmap != null && !currentBitmap.isRecycled()) {
-                        currentBitmap.recycle();
-                    }
-                    
+        boolean needApi = (name == null || email == null || profilePicturePath == null);
+
+        if (!needApi) {
+            // Set UI from SharedPreferences
+            tvName.setText(name);
+            tvEmail.setText(email);
+            if (profilePicturePath != null) {
+                File file = new File(profilePicturePath);
+                if (file.exists()) {
                     currentBitmap = BitmapFactory.decodeFile(file.getAbsolutePath());
                     if (currentBitmap != null) {
                         ivProfile.setImageBitmap(currentBitmap);
                     } else {
                         ivProfile.setImageResource(R.drawable.ic_man);
                     }
-                } catch (Exception e) {
-                    Toast.makeText(getContext(), "Error loading profile picture: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                }
+            }
+        } else {
+            // Fetch from memberProfile API
+            fetchMemberProfileFromApi();
+        }
+    }
+
+    private void fetchMemberProfileFromApi() {
+        String token = sessionManager.getToken();
+        if (token == null) return;
+        String bearerToken = "Bearer " + token;
+        Call<com.innovationIT.fulgazipilotassociation.memberProfile.MemberProfileResponse> call = apiService.getMemberProfile(bearerToken);
+        call.enqueue(new Callback<com.innovationIT.fulgazipilotassociation.memberProfile.MemberProfileResponse>() {
+            @Override
+            public void onResponse(Call<com.innovationIT.fulgazipilotassociation.memberProfile.MemberProfileResponse> call, Response<com.innovationIT.fulgazipilotassociation.memberProfile.MemberProfileResponse> response) {
+                if (response.isSuccessful() && response.body() != null && response.body().getData() != null && !response.body().getData().isEmpty()) {
+                    com.innovationIT.fulgazipilotassociation.member_model.Datum member = response.body().getData().get(0);
+                    String name = member.getName();
+                    String designation = member.getDesignation();
+                    String email = member.getEmail() != null ? member.getEmail().toString() : null;
+                    String imageUrl = null;
+                    if (member.getImage() != null && member.getImage().getUrl() != null) {
+                        imageUrl = member.getImage().getUrl();
+                        if (!imageUrl.startsWith("http")) {
+                            imageUrl = "https://pilotian2007.digiins.net" + imageUrl;
+                        }
+                    }
+                    // Set username
+                    tvName.setText(name != null ? name : "User Name");
+                    // Set email or designation
+                    if (email != null && !email.isEmpty() && !email.equals("null")) {
+                        tvEmail.setText(email);
+                    } else {
+                        tvEmail.setText(designation != null ? designation : "N/A");
+                    }
+                    // Set profile image
+                    if (imageUrl != null && !imageUrl.isEmpty()) {
+                        Glide.with(requireContext())
+                                .load(imageUrl)
+                                .placeholder(R.drawable.ic_man)
+                                .error(R.drawable.ic_man)
+                                .into(ivProfile);
+                    } else {
+                        ivProfile.setImageResource(R.drawable.ic_man);
+                    }
+                    // Save to SharedPreferences for next time
+                    requireActivity().getSharedPreferences("UserPrefs", 0).edit()
+                            .putString("user_name", name)
+                            .putString("user_email", email)
+                            .putString("user_designation", designation)
+                            .apply();
+                } else {
+                    tvName.setText("User Name");
+                    tvEmail.setText("N/A");
                     ivProfile.setImageResource(R.drawable.ic_man);
                 }
             }
-        }
-
-        // Load user data from SharedPreferences
-        String name = requireActivity()
-                .getSharedPreferences("UserPrefs", 0)
-                .getString("user_name", "User Name");
-        String email = requireActivity()
-                .getSharedPreferences("UserPrefs", 0)
-                .getString("user_email", "user@email.com");
-        String balance = requireActivity()
-                .getSharedPreferences("UserPrefs", 0)
-                .getString("user_balance", "0");
-        String due = requireActivity()
-                .getSharedPreferences("UserPrefs", 0)
-                .getString("user_due", "0");
-
-        tvName.setText(name);
-        tvEmail.setText(email);
-        tvBalance.setText(balance);
-        tvDue.setText(due);
+            @Override
+            public void onFailure(Call<com.innovationIT.fulgazipilotassociation.memberProfile.MemberProfileResponse> call, Throwable t) {
+                tvName.setText("User Name");
+                tvEmail.setText("N/A");
+                ivProfile.setImageResource(R.drawable.ic_man);
+            }
+        });
     }
 
     private void setupClickListeners() {

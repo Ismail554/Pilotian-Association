@@ -1,14 +1,14 @@
 package com.innovationIT.fulgazipilotassociation.api;
 
 
-import android.util.Log;
-
 import com.innovationIT.fulgazipilotassociation.account_dropdown.AccountDropDownResponse;
 import com.innovationIT.fulgazipilotassociation.accounts.AccountResponse;
 import com.innovationIT.fulgazipilotassociation.model.committee.CommitteeResponse;
 import com.innovationIT.fulgazipilotassociation.member_model.WaitingMemResponse;
 import com.innovationIT.fulgazipilotassociation.model.committee.UpdateCommitteeResponse;
 import com.innovationIT.fulgazipilotassociation.model.committeeprofile.CommitteeProfileResponse;
+import com.innovationIT.fulgazipilotassociation.model.role_assign.AssigedRoleListResponse;
+import com.innovationIT.fulgazipilotassociation.model.role_assign.designation.DesignationResponse;
 import com.innovationIT.fulgazipilotassociation.model.role_list.RoleListResponse;
 import com.innovationIT.fulgazipilotassociation.notice.NoticeResponse;
 import com.innovationIT.fulgazipilotassociation.payment_method.PaymentMethodResponse;
@@ -36,8 +36,8 @@ import retrofit2.http.Header;
 import retrofit2.http.Multipart;
 import retrofit2.http.POST;
 import retrofit2.http.Part;
+import retrofit2.http.Body;
 import retrofit2.http.Query;
-import retrofit2.http.Headers;
 
 public interface ApiService {
 
@@ -93,17 +93,16 @@ public interface ApiService {
     Call<MemberProfileResponse> getMemberProfile(@Header("Authorization") String token);
 //    fetch All events
     @GET("events")
-    Call<EventsResponse> fetchEvents();
+    Call<EventsResponse> fetchEvents(@Header("Authorization") String token);
 
 
     //Update member profile
-    @FormUrlEncoded
     @Multipart
     @POST("member/update")
     Call<UpdateProfileResponse> updateProfile(
+            @Header("Authorization") String token,
             @Part("id") RequestBody id,
             @Part("name") RequestBody name,
-            @Part("phone") RequestBody phone,
             @Part("father_name") RequestBody father_name,
             @Part("mother_name") RequestBody mother_name,
             @Part("gender") RequestBody gender,
@@ -117,7 +116,6 @@ public interface ApiService {
             @Part("company_or_business_name") RequestBody company_or_business_name,
             @Part("company_or_business_address") RequestBody company_or_business_address,
             @Part("designation") RequestBody designation,
-            @Part("nomini_name") RequestBody nomini_name,
             @Part("is_expatic") RequestBody is_expatic,
             @Part MultipartBody.Part image);
 
@@ -272,6 +270,13 @@ public interface ApiService {
             @Field("from") String from,
             @Field("to") String to);
 
+    @FormUrlEncoded
+    @POST("bill_print")
+    Call<ResponseBody> bill_print(
+            @Header("Authorization") String token,
+            @Field("bill_id") int bill_id);
+
+
 
     @FormUrlEncoded
     @POST("committee/delete")
@@ -288,11 +293,6 @@ public interface ApiService {
                                        @Field("name") String name);
 
 
-    @FormUrlEncoded
-    @POST("bill_print")
-    Call<ResponseBody> bill_print(
-            @Header("Authorization") String token,
-            @Field("bill_id") int bill_id);
 
 
     @FormUrlEncoded
@@ -336,7 +336,57 @@ public interface ApiService {
     @GET("dropDownList")
     Call<UserDropdownResponse> UserDropdown();
 
+
+///                        Role assign
     @FormUrlEncoded
     @POST("assigned_role")
-    Call<RoleListResponse> fetchAssignedRole(@Field("search") String search);
+    Call<AssigedRoleListResponse> fetchAssignedRole(@Header("Authorization") String token, @Field("search") String search);
+
+
+
+///                   Role List
+    @FormUrlEncoded
+    @POST("roles")
+    Call<RoleListResponse> fetchRoles(@Header("Authorization") String token, @Field("search") String search);
+
+    @FormUrlEncoded
+    @POST("role_delete")
+    Call<LogoutResponse> deleteRole(@Header("Authorization") String token, @Field("id") int id);
+
+    @POST("role_update")
+    Call<LogoutResponse> updateRole(@Header("Authorization") String token, @Body UpdateRoleRequest request);
+
+    @FormUrlEncoded
+    @POST("role_store")
+    Call<LogoutResponse> createRole(
+        @Header("Authorization") String token,
+        @Field("name") String name,
+        @Field("permission[]") List<String> permissions
+    );
+
+    @POST("designations")
+    Call<DesignationResponse> fetchDesignations(
+        @Header("Authorization") String token
+//        @Query("year") int year
+    );
+
+    @FormUrlEncoded
+    @POST("update_designation")
+    Call<LogoutResponse> updateDesignation(
+        @Header("Authorization") String token,
+        @Field("id") int id,
+        @Field("name") String name,
+        @Field("year") int year
+    );
+    @FormUrlEncoded
+    @POST("designation_delete")
+    Call<LoginResponse> deleteDesignation( @Header("Authorization") String token,
+                                           @Field("id") int id);
+    @FormUrlEncoded
+    @POST("store_designation")
+    Call<LogoutResponse> newDesignation(
+            @Header("Authorization") String token,
+            @Field("name") String name,
+            @Field("year") int year
+    );
 }
