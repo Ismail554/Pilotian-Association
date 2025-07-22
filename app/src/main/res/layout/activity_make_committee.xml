@@ -5,19 +5,25 @@
     android:id="@+id/formScrollView"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@android:color/white"
     tools:context=".committee.StoreCommittee">
+
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
         android:orientation="vertical">
+
+        <!-- Toolbar -->
         <androidx.appcompat.widget.Toolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
-            android:layout_height="85dp"
+            android:layout_height="wrap_content"
+            android:minHeight="?attr/actionBarSize"
             android:background="@color/toolbar"
-            android:elevation="8dp"
-            android:paddingTop="24dp"
-            android:title="Store a new Committee"
+            android:elevation="6dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="16dp"
+            android:title="Store a New Committee"
             android:titleTextColor="@color/white"
             app:popupTheme="@style/Theme.Material3.DayNight.NoActionBar" />
 
@@ -25,131 +31,135 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:gravity="center_horizontal"
-            android:padding="10dp">
+            android:padding="16dp"
+            android:gravity="center_horizontal">
 
-
-            <!-- Header Section -->
+            <!-- Header -->
             <com.google.android.material.textview.MaterialTextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                android:text="Register As a Committee"
-                android:layout_marginStart="4dp"
+                android:text="Register as a Committee"
                 android:textColor="?attr/colorOnSurface"
-                android:textSize="24sp"
+                android:textSize="22sp"
                 android:textStyle="bold"
-                app:fontFamily="sans-serif-medium" />
+                android:gravity="center"
+                android:layout_marginBottom="12dp" />
 
             <com.google.android.material.divider.MaterialDivider
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:layout_marginBottom="16dp"
-                app:dividerColor="?attr/colorPrimary" />
+                app:dividerColor="@color/blue_800"
+                android:layout_marginBottom="16dp" />
 
-            <!-- Designation ID -->
+            <!-- Name -->
             <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="Name of member"
-                android:layout_marginTop="8dp"
-                app:endIconMode="clear_text">
+                android:layout_marginBottom="12dp">
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/name_et"
-                    android:inputType="textPersonName"
-                    android:background="@drawable/edittext_background"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
+                    android:layout_height="wrap_content"
+                    android:inputType="textPersonName" />
             </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Phone -->
             <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="Phone of the member"
-                android:layout_marginTop="8dp"
-                app:endIconMode="clear_text">
+                android:layout_marginBottom="12dp">
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/phone"
-                    android:inputType="phone"
-                    android:background="@drawable/edittext_background"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
+                    android:layout_height="wrap_content"
+                    android:inputType="phone" />
             </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Designation -->
             <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Designation ID"
-                android:layout_marginTop="8dp"
-                app:endIconMode="clear_text">
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etDesignationId"
-                    android:inputType="number"
-                    android:background="@drawable/edittext_background"
+                android:layout_height="56dp"
+                android:hint="Designation"
+                app:endIconMode="dropdown_menu"
+                android:layout_marginBottom="12dp">
+                <AutoCompleteTextView
+                    android:id="@+id/spinnerDesignation"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
+                    android:layout_height="match_parent"
+                    android:inputType="none"
+                    android:paddingStart="12dp"
+                    android:importantForAutofill="yes" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <!-- Year -->
             <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="56dp"
                 android:hint="Year"
-                android:backgroundTint="@android:color/transparent"
-                android:background="@drawable/edittext_background"
-                app:boxBackgroundColor="@color/gray_200"
-                android:layout_marginTop="8dp"
-                app:endIconMode="clear_text">
-                <com.google.android.material.textfield.TextInputEditText
+                app:endIconMode="dropdown_menu"
+                android:layout_marginBottom="12dp">
+                <AutoCompleteTextView
                     android:id="@+id/etYear"
-                    android:inputType="number"
-                    android:background="@drawable/edittext_background"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
+                    android:layout_height="match_parent"
+                    android:inputType="number"
+                    android:paddingStart="12dp"
+                    android:importantForAutofill="yes" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Facebook URL -->
+            <!-- Divider -->
+            <com.google.android.material.divider.MaterialDivider
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                app:dividerColor="@color/blue_800"
+                android:layout_marginVertical="16dp" />
+
+            <!-- Facebook -->
             <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="Facebook URL"
-                android:layout_marginTop="8dp"
-                app:endIconMode="clear_text">
+                android:layout_marginBottom="12dp">
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etFacebookUrl"
-                    android:inputType="textUri"
                     android:layout_width="match_parent"
-                    android:background="@drawable/edittext_background"
                     android:layout_height="wrap_content"
-                    />
+                    android:inputType="textUri" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Instagram URL -->
+            <!-- Instagram -->
             <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="Instagram URL"
-                android:layout_marginTop="8dp"
-                app:endIconMode="clear_text">
+                android:layout_marginBottom="12dp">
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etInstagramUrl"
-                    android:inputType="textUri"
                     android:layout_width="match_parent"
-                    android:background="@drawable/edittext_background"
-                    android:layout_height="wrap_content" />
+                    android:layout_height="wrap_content"
+                    android:inputType="textUri" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Twitter URL -->
+            <!-- Twitter -->
             <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="Twitter URL"
-                android:layout_marginTop="8dp"
-                app:endIconMode="clear_text">
+                android:layout_marginBottom="16dp">
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etTwitterUrl"
-                    android:inputType="textUri"
-                    android:background="@drawable/edittext_background"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
+                    android:layout_height="wrap_content"
+                    android:inputType="textUri" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <!-- Submit Button -->
@@ -159,12 +169,10 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:text="Submit"
-                app:cornerRadius="12dp"
+                android:textColor="@color/white"
                 android:backgroundTint="@color/toolbar"
-                android:textColor="@color/white" />
+                app:cornerRadius="16dp"
+                app:iconPadding="8dp" />
         </LinearLayout>
-
     </LinearLayout>
-
-
 </ScrollView>

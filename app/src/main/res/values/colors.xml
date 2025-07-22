@@ -22,6 +22,8 @@
     <color name="light_green">#61E786</color>
     <color name="honey_dew">#EDFFEC</color>
     <color name="alabaster">#ECEBE4</color>
+    <color name="ripple_effect">#3300C853</color> <!-- Green at 20% -->
+
 
     <!-- Status Colors -->
     <color name="colorOrange">#FF9900</color>
@@ -34,5 +36,6 @@
     <color name="dashboard_banner">#4d4dff</color>
     <color name="cardBackground">#e2e6f7</color>
     <color name="honor">#f2f3f5</color>
+    <color name="teal_700">#018786</color>
 
 </resources>

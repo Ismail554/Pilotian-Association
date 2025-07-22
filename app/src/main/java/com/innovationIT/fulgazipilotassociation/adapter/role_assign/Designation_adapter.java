@@ -184,17 +184,6 @@ public class Designation_adapter extends RecyclerView.Adapter<Designation_adapte
                    .show();
            }
        });
-        holder.itemView.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Datum datum = designationResponses.get(position);
-                android.content.Intent intent = new android.content.Intent(context, com.innovationIT.fulgazipilotassociation.activity.role_assign.DesignationDetailsActivity.class);
-                intent.putExtra("id", datum.getId());
-                intent.putExtra("name", datum.getName());
-                intent.putExtra("year", datum.getYear());
-                context.startActivity(intent);
-            }
-        });
     }
 
     @Override

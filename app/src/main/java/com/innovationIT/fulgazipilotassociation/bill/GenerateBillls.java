@@ -15,6 +15,9 @@ import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.widget.ImageView;
+import android.text.InputType;
+import android.view.MotionEvent;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -27,9 +30,15 @@ import com.innovationIT.fulgazipilotassociation.R;
 import com.innovationIT.fulgazipilotassociation.RetroficClient;
 import com.innovationIT.fulgazipilotassociation.api.ApiService;
 import com.innovationIT.fulgazipilotassociation.login.LogoutResponse;
-import com.innovationIT.fulgazipilotassociation.member_model.Datum;
-import com.innovationIT.fulgazipilotassociation.member_model.MemberResponse;
+import com.innovationIT.fulgazipilotassociation.account_dropdown.Datum;
+import com.innovationIT.fulgazipilotassociation.account_dropdown.AccountDropDownResponse;
 import com.innovationIT.fulgazipilotassociation.utils.SessionManager;
+import com.innovationIT.fulgazipilotassociation.util.DropdownAdapter;
+import android.content.Context;
+import android.view.LayoutInflater;
+import android.view.ViewGroup;
+
+import com.bumptech.glide.Glide;
 
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -49,9 +58,10 @@ public class GenerateBillls extends AppCompatActivity implements DatePickerDialo
     private AutoCompleteTextView autoCompleteSearch;
 
     SessionManager sessionManager;
-    List<Datum> userList = new ArrayList<>();
-    ArrayAdapter<Datum> adapter;
-    Datum selectedUser;
+    // Account dropdown variables
+    List<Datum> accountList = new ArrayList<>();
+    ArrayAdapter<Datum> accountAdapter;
+    Datum selectedAccount;
     private int selectedID;
     private String date, selectedMonth,selectedYear,amount,remark;
     @SuppressLint("MissingInflatedId")
@@ -67,40 +77,31 @@ public class GenerateBillls extends AppCompatActivity implements DatePickerDialo
             getSupportActionBar().setDisplayShowHomeEnabled(true);
         }
 
-        //memberSearch = findViewById(R.id.memberSearch);
         memberAutoComplete = findViewById(R.id.memberSearch);
+        // Make AutoCompleteTextView behave like a spinner
+        memberAutoComplete.setInputType(InputType.TYPE_NULL);
+        memberAutoComplete.setKeyListener(null);
+        memberAutoComplete.setOnTouchListener((v, event) -> {
+            if (event.getAction() == MotionEvent.ACTION_UP) {
+                memberAutoComplete.showDropDown();
+            }
+            return false;
+        });
+        memberAutoComplete.setOnFocusChangeListener((v, hasFocus) -> {
+            if (hasFocus) {
+                memberAutoComplete.showDropDown();
+            }
+        });
         lastDateTV = findViewById(R.id.lastDateTV);
         remarkET = findViewById(R.id.remarkETV);
         monthSpinner = findViewById(R.id.monthSpinner);
         yearSpinner = findViewById(R.id.yearSpinner);
         generateBillBtn = findViewById(R.id.generateBill_btn);
 
-        setupMemberList();
+        setupAccountList();
         setupDatePicker();
         setupMonthSpinner();
         setupYearSpinner();
-
-
-        //==============MEMBER FETCH FOR SELECT WHICH ONE START================
-        adapter = new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, userList);
-        memberAutoComplete.setAdapter(adapter);
-        memberAutoComplete.setThreshold(1);
-        memberAutoComplete.addTextChangedListener(new TextWatcher() {
-            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
-            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
-                if (s.length() >= 2) {
-                    fetchUsers(s.toString());
-                }
-            }
-            @Override public void afterTextChanged(Editable s) { }
-        });
-
-        memberAutoComplete.setOnItemClickListener((parent, view, position, id) -> {
-            selectedUser = adapter.getItem(position);
-            selectedID = selectedUser.getId();
-            Toast.makeText(this, selectedID+" Selected: " + selectedUser.getName(), Toast.LENGTH_SHORT).show();
-        });
-        //==============MEMBER FETCH FOR SELECT WHICH ONE END================
 
         lastDateTV.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -156,9 +157,8 @@ public class GenerateBillls extends AppCompatActivity implements DatePickerDialo
         //=============YEAR SPINNER END================
         generateBillBtn.setOnClickListener(v -> {
              remark = remarkET.getText().toString().trim();
-            
-            if (selectedID<0){
-                memberAutoComplete.setError("Please Select Member");
+            if (selectedAccount == null) {
+                memberAutoComplete.setError("Please Select Account");
                 memberAutoComplete.requestFocus();
             } else if (date==null) {
                 Toast.makeText(this, "Please Select Date", Toast.LENGTH_SHORT).show();
@@ -172,11 +172,108 @@ public class GenerateBillls extends AppCompatActivity implements DatePickerDialo
         });
     }
 
+    // Add custom adapter for accounts
+    class AccountDropdownAdapter extends ArrayAdapter<Datum> {
+        private final LayoutInflater inflater;
+        private final int resource;
+        private final List<Datum> items;
+
+        public AccountDropdownAdapter(Context context, int resource, List<Datum> items) {
+            super(context, resource, items);
+            this.inflater = LayoutInflater.from(context);
+            this.resource = resource;
+            this.items = items;
+        }
+
+        @Override
+        public View getDropDownView(int position, View convertView, ViewGroup parent) {
+            View view = inflater.inflate(resource, parent, false);
+            TextView text = view.findViewById(R.id.dropdownText);
+            TextView subText = view.findViewById(R.id.dropdownSubText);
+            ImageView image = view.findViewById(R.id.accountImage);
+            View divider = view.findViewById(R.id.dropdownDivider);
+            Datum account = items.get(position);
+            text.setText(account.getName());
+            subText.setText(account.getPhone() != null ? account.getPhone() : "");
+            // Load image if available, else use default
+            if (account.getImage() != null && !account.getImage().isEmpty()) {
+                Glide.with(getContext())
+                        .load(account.getImage())
+                        .placeholder(R.drawable.ic_profile)
+                        .error(R.drawable.ic_profile)
+                        .into(image);
+            } else {
+                image.setImageResource(R.drawable.ic_profile);
+            }
+            // Hide divider for last item
+            if (position == items.size() - 1 && divider != null) {
+                divider.setVisibility(View.GONE);
+            }
+            return view;
+        }
+
+        @Override
+        public View getView(int position, View convertView, ViewGroup parent) {
+            // For the selected item (not dropdown), just show the name
+            TextView textView = new TextView(getContext());
+            textView.setText(items.get(position).getName());
+            textView.setTextSize(18);
+            textView.setPadding(20, 14, 20, 14);
+            textView.setTextColor(getContext().getResources().getColor(R.color.black));
+            return textView;
+        }
+    }
+
+    private void setupAccountList() {
+        ApiService apiService = RetroficClient.getRetrofit().create(ApiService.class);
+        apiService.AccountDropDown().enqueue(new Callback<AccountDropDownResponse>() {
+            @Override
+            public void onResponse(Call<AccountDropDownResponse> call, Response<AccountDropDownResponse> response) {
+                if (response.isSuccessful() && response.body() != null) {
+                    accountList.clear();
+                    accountList.addAll(response.body().getData());
+                    accountAdapter = new AccountDropdownAdapter(GenerateBillls.this, R.layout.dropdown_item, accountList);
+                    memberAutoComplete.setAdapter(accountAdapter);
+                    memberAutoComplete.setThreshold(0);
+                    memberAutoComplete.setDropDownWidth(ViewGroup.LayoutParams.MATCH_PARENT);
+                    memberAutoComplete.setDropDownHeight(400); // Set a fixed height for dropdown
+                    memberAutoComplete.setEnabled(accountAdapter.getCount() > 0);
+
+                    memberAutoComplete.setOnTouchListener((v, event) -> {
+                        if (event.getAction() == MotionEvent.ACTION_UP) {
+                            if (accountAdapter != null && accountAdapter.getCount() > 0) {
+                                memberAutoComplete.post(() -> memberAutoComplete.showDropDown());
+                            }
+                        }
+                        return false;
+                    });
+                    memberAutoComplete.setOnFocusChangeListener((v, hasFocus) -> {
+                        if (hasFocus && accountAdapter != null && accountAdapter.getCount() > 0) {
+                            memberAutoComplete.post(() -> memberAutoComplete.showDropDown());
+                        }
+                    });
+                    memberAutoComplete.setOnItemClickListener((parent, view, position, id) -> {
+                        Datum selected = accountList.get(position);
+                        selectedAccount = selected;
+                        selectedID = selected.getId();
+                        memberAutoComplete.setText(selected.getName(), false);
+                        Toast.makeText(GenerateBillls.this, "Selected: " + selected.getName(), Toast.LENGTH_SHORT).show();
+                    });
+                }
+            }
+            @Override
+            public void onFailure(Call<AccountDropDownResponse> call, Throwable t) {
+                Toast.makeText(GenerateBillls.this, "Failed to load accounts", Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
     private void generateBill() {
         sessionManager = new SessionManager(this);
         String savedToken = sessionManager.getToken();
         ApiService apiService = RetroficClient.getRetrofit().create(ApiService.class);
-        apiService.generateBill("Bearer " +savedToken,selectedID,date,selectedMonth,selectedYear,remark).enqueue(new Callback<LogoutResponse>() {
+        // selectedID is the account_id from the account dropdown
+        apiService.generateBill("Bearer " +savedToken, selectedID, date, selectedMonth, selectedYear, remark).enqueue(new Callback<LogoutResponse>() {
             @Override
             public void onResponse(Call<LogoutResponse> call, Response<LogoutResponse> response) {
                 if (response.isSuccessful() && response.body() != null) {
@@ -191,7 +288,6 @@ public class GenerateBillls extends AppCompatActivity implements DatePickerDialo
                 Toast.makeText(GenerateBillls.this, "Failed!", Toast.LENGTH_SHORT).show();
             }
         });
-
     }
 
 
@@ -217,33 +313,6 @@ public class GenerateBillls extends AppCompatActivity implements DatePickerDialo
 
 
 
-    private void fetchUsers(String query) {
-        ApiService apiService = RetroficClient.getRetrofit().create(ApiService.class);
-        apiService.fetchMembers(1, query).enqueue(new Callback<MemberResponse>() {
-            @Override
-            public void onResponse(Call<MemberResponse> call, Response<MemberResponse> response) {
-                if (response.isSuccessful() && response.body() != null) {
-                    List<Datum> members = response.body().getData().getData();
-
-                    adapter.clear();
-                    adapter.addAll(members);
-                    adapter.notifyDataSetChanged();
-
-                    // Force dropdown to show
-                    if (!members.isEmpty()) {
-                        memberAutoComplete.showDropDown();
-                    }
-                }
-            }
-
-            @Override
-            public void onFailure(Call<MemberResponse> call, Throwable t) {
-                Toast.makeText(GenerateBillls.this, "API Error", Toast.LENGTH_SHORT).show();
-            }
-        });
-    }
-
-
     private void setupYearSpinner() {
     }
 
@@ -263,5 +332,13 @@ public class GenerateBillls extends AppCompatActivity implements DatePickerDialo
     public boolean onSupportNavigateUp() {
         onBackPressed();
         return true;
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus && memberAutoComplete != null && accountAdapter != null && accountAdapter.getCount() > 0) {
+            memberAutoComplete.post(() -> memberAutoComplete.showDropDown());
+        }
     }
 }

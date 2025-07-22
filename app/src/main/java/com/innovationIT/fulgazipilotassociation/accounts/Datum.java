@@ -28,6 +28,9 @@ public class Datum {
     @SerializedName("created_at_formatted")
     @Expose
     private String createdAtFormatted;
+    @SerializedName("is_active")
+    @Expose
+    private Integer isActive;
 
     public Integer getId() {
         return id;
@@ -91,5 +94,12 @@ public class Datum {
 
     public void setCreatedAtFormatted(String createdAtFormatted) {
         this.createdAtFormatted = createdAtFormatted;
+    }
+
+    public Integer getIsActive() {
+        return isActive;
+    }
+    public void setIsActive(Integer isActive) {
+        this.isActive = isActive;
     }
 }

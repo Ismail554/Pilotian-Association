@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_margin="8dp"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="6dp"
+    app:strokeWidth="1dp"
+    app:strokeColor="#22000000">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <!-- Top Row: Badge + Title + Actions -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="8dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <TextView
+                    android:id="@+id/memberName_tv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Member Name"
+                    android:textStyle="bold"
+                    android:textColor="@color/white"
+                    android:textSize="14sp"
+                    android:background="@drawable/badge_bg"
+                    android:backgroundTint="#24e600"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="4dp"
+                    android:layout_marginEnd="8dp"
+                    android:alpha="0.85" />
+                <TextView
+                    android:id="@+id/memberPhone_tv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Phone: 01521713660"
+                    android:textStyle="bold"
+                    android:textColor="@color/black"
+                    android:textSize="10sp"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="4dp"
+                    android:layout_marginEnd="8dp"
+                    android:alpha="0.85" />
+
+            </LinearLayout>
+
+
+            <TextView
+                android:id="@+id/role_name_tv"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Role name"
+                android:fontFamily="@font/semibold"
+                android:textAllCaps="true"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/black" />
+
+            <!--                <ImageButton-->
+            <!--                    android:id="@+id/assignBtn"-->
+            <!--                    android:layout_width="36dp"-->
+            <!--                    android:layout_height="36dp"-->
+            <!--                    android:scaleType="centerInside"-->
+            <!--                    android:src="@drawable/ic_assign"-->
+            <!--                    android:background="?attr/selectableItemBackgroundBorderless"-->
+            <!--                    android:contentDescription="Edit Role"-->
+            <!--                    android:layout_marginStart="4dp"-->
+            <!--                    android:layout_marginEnd="4dp"/>-->
+
+            <!--                <ImageButton-->
+            <!--                    android:id="@+id/revokeBtn"-->
+            <!--                    android:layout_width="34dp"-->
+            <!--                    android:layout_height="34dp"-->
+            <!--                    android:scaleType="centerInside"-->
+            <!--                    android:src="@drawable/ic_revoke"-->
+            <!--                    android:background ="?attr/selectableItemBackgroundBorderless"-->
+            <!--                    android:contentDescription="Revoke Role"-->
+            <!--                    android:layout_marginStart="4dp" />-->
+        </LinearLayout>
+
+        <!-- Description -->
+        <TextView
+            android:id="@+id/permissions_tv"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Permissions: bill generate, edit, member manage, event create, notice delete, etc..."
+            android:textColor="#DE000000"
+            android:textSize="14sp"
+            android:lineSpacingExtra="4dp"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
+            android:maxLines="4"
+            android:ellipsize="end" />
+
+        <LinearLayout
+            android:id="@+id/expandableActionsLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="end"
+            android:visibility="gone"
+            android:paddingTop="8dp"
+            android:paddingBottom="4dp"
+            android:paddingEnd="4dp"
+            android:layout_marginTop="4dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/modifyBtn"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:text="Modify"
+                android:textSize="14sp"
+                app:strokeColor="@color/alabaster"
+                android:textStyle="bold"
+                android:textColor="@color/black"
+                android:backgroundTint="@color/green"
+                app:icon="@drawable/ic_assign"
+                app:iconTint="@null"
+                app:iconSize="22dp"
+                app:iconPadding="12dp"
+                app:iconGravity="textStart" />
+
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/revokeBtn"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:text="Remove"
+                android:textSize="14sp"
+                app:strokeColor="@color/alabaster"
+                android:textStyle="bold"
+                android:textColor="@color/black"
+                android:backgroundTint="#ff1a1a"
+                app:icon="@drawable/forbid"
+                app:iconTint="@color/red_800"
+                app:iconSize="22dp"
+                app:iconPadding="12dp"
+                app:iconGravity="textStart"/>
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

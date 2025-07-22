@@ -9,7 +9,9 @@ import com.innovationIT.fulgazipilotassociation.model.committee.UpdateCommitteeR
 import com.innovationIT.fulgazipilotassociation.model.committeeprofile.CommitteeProfileResponse;
 import com.innovationIT.fulgazipilotassociation.model.role_assign.AssigedRoleListResponse;
 import com.innovationIT.fulgazipilotassociation.model.role_assign.designation.DesignationResponse;
+import com.innovationIT.fulgazipilotassociation.model.role_assign.membership.membershipResponse;
 import com.innovationIT.fulgazipilotassociation.model.role_list.RoleListResponse;
+import com.innovationIT.fulgazipilotassociation.model.user_drop_down.User_Dropdown_response;
 import com.innovationIT.fulgazipilotassociation.notice.NoticeResponse;
 import com.innovationIT.fulgazipilotassociation.payment_method.PaymentMethodResponse;
 import com.innovationIT.fulgazipilotassociation.showbill.ShowBillResponse;
@@ -139,7 +141,7 @@ public interface ApiService {
     @FormUrlEncoded
     @POST("bill/store")
     Call<LogoutResponse> generateBill(@Header("Authorization") String token,
-                                      @Field("member_id") int member_id,
+                                      @Field("account_id") int account_id,
                                       @Field("last_date") String last_date,
                                       @Field("month") String month,
                                       @Field("year") String year,
@@ -260,7 +262,7 @@ public interface ApiService {
     @GET("payment_method")
     Call<PaymentMethodResponse> PaymentMethod();
 
-    @GET("account_dropDownList")
+    @POST("account_dropDownList")
     Call<AccountDropDownResponse> AccountDropDown();
 
     @FormUrlEncoded
@@ -389,4 +391,57 @@ public interface ApiService {
             @Field("name") String name,
             @Field("year") int year
     );
+
+    @FormUrlEncoded
+    @POST("account_details")
+    Call<ResponseBody> printAccount(@Header("Authorization") String token,
+                                    @Field("id") int id);
+
+    @FormUrlEncoded
+    @POST("account_status_update")
+    Call<LogoutResponse> updateAccountStatus(@Header("Authorization") String token,
+                                             @Field("id") int id);
+    
+    @GET("memberships")
+    Call<membershipResponse> fetchMembership(@Header("Authorization") String token);
+
+    @FormUrlEncoded
+    @POST("membership_status_update")
+    Call<LogoutResponse> updateMembershipStatus(@Header("Authorization") String token,
+                                                @Field("id") int id);
+
+    @FormUrlEncoded
+    @POST("membership_update")
+    Call<LogoutResponse> membershipUpdate(@Header("Authorization") String token,
+                                           @Field("id") int id,
+                                          @Field("name") String name,
+                                          @Field("expiry_time") int expiry_time);
+
+    @POST("assigned_role")
+    Call<LogoutResponse> assignRole(@Header("Authorization") String token);
+
+    @FormUrlEncoded
+    @POST("role_assign")
+    Call<LogoutResponse> assignToUser(@Header("Authorization") String token,
+                                      @Field("id") int id,
+                                      @Field("role[]") List<String> roles);
+
+    @GET("user_dropDownList")
+    Call<User_Dropdown_response> userDropDownList() ;
+
+    @FormUrlEncoded
+    @POST("revoke_role")
+    Call<LogoutResponse> revokeRole(@Header("Authorization") String token,
+                                    @Field("id") int id,
+                                    @Field("role[]") List<String> roles);
+
+
+    @FormUrlEncoded
+    @POST("membership_store")
+    Call<LogoutResponse> addMembership(@Header("Authorization") String token,
+                                       @Field("name") String name,
+                                       @Field("bill_amount") int bill_amount,
+                                       @Field("expiry_time") int expiry_time);
+
+    
 }

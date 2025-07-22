@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".activity.role_assign.Membership">
+    <!-- Toolbar -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="85dp"
+        android:background="@color/white"
+        android:elevation="8dp"
+        android:paddingTop="24dp"
+        app:title="Membership"
+        app:titleTextAppearance="@style/BoldToolbarTitleText"
+        app:titleTextColor="#1E4EFF" />
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/swipeToRefresh"
+        android:layout_width="match_parent"
+        android:layout_weight="1"
+        android:layout_height="1dp"
+        android:layout_marginBottom="22dp">
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/membership_rv"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="2dp"
+                android:elevation="4dp"
+                android:scrollbars="vertical"
+                android:layout_marginHorizontal="4dp" />
+
+
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+    <!-- EFAB -->
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/fabAddMembership"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="24dp"
+        android:layout_marginBottom="56dp"
+        android:contentDescription="Add Membership"
+        android:text="Add Member"
+        android:textColor="@color/white"
+        app:backgroundTint="@color/blue_200"
+        app:icon="@drawable/add_icon"
+        app:iconTint="@color/white"
+        app:iconPadding="8dp"
+        app:elevation="8dp"
+        app:rippleColor="@color/ripple_effect"
+        />
+
+
+
+</LinearLayout>

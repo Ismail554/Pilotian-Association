@@ -1,0 +1,97 @@
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp"
+    app:cardElevation="3dp"
+    app:cardCornerRadius="12dp"
+    android:foreground="?attr/selectableItemBackground"
+    android:clickable="true"
+    android:focusable="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <RelativeLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+                <TextView
+                    android:id="@+id/membershipName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Premium Plan"
+                    android:textSize="18sp"
+                    android:textColor="@color/green"
+                    android:textStyle="bold"
+                    android:layout_alignParentStart="true"
+                    android:layout_marginEnd="8dp"/>
+
+
+                <TextView
+                    android:id="@+id/amount_tv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="৳500/month"
+                    android:textSize="14sp"
+                    android:layout_below="@+id/membershipName"
+                    android:textColor="@color/blue_800"
+                    android:layout_alignParentStart="true" />
+                <TextView
+                    android:id="@+id/expiry_tv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Period :"
+                    android:textSize="14sp"
+                    android:layout_below="@+id/amount_tv"
+                    android:textColor="#FF033E"
+                    android:textStyle="bold"
+                    android:layout_alignParentStart="true" />
+            </RelativeLayout>
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1"/>
+            <ImageView
+                android:id="@+id/edit_membership"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:src="@drawable/ic_edit_green"
+                android:layout_gravity="end"
+                android:layout_marginTop="8dp"
+                android:layout_alignParentEnd="true"/>
+
+        </LinearLayout>
+        <TextView
+            android:id="@+id/CreatedAt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Created: 2025-07-10"
+            android:textSize="12sp"
+            android:textColor="#AA000000" />
+
+        <TextView
+            android:id="@+id/UpdatedAt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Updated: 2025-07-15"
+            android:textSize="12sp"
+            android:layout_marginTop="2dp"
+            android:textColor="#AA000000" />
+
+        <Switch
+            android:id="@+id/switchActive"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Active Status"
+            android:layout_marginTop="12dp"/>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

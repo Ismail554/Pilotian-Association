@@ -23,6 +23,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 
 import com.google.android.material.button.MaterialButton;
@@ -67,6 +68,12 @@ public class AccountActivity extends AppCompatActivity {
             getSupportActionBar().setDisplayShowHomeEnabled(true);
         }
 
+        // Setup SwipeRefreshLayout
+        SwipeRefreshLayout swipeRefreshLayout = findViewById(R.id.swipeRefreshLayout);
+        swipeRefreshLayout.setOnRefreshListener(() -> {
+            refreshAccounts();
+            swipeRefreshLayout.setRefreshing(false);
+        });
 
         addAccountFab.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -114,27 +121,7 @@ public class AccountActivity extends AppCompatActivity {
 
         // Initialize SessionManager
         sessionManager = new SessionManager(this);
-        String savedToken = sessionManager.getToken();
-        apiService = RetroficClient.getRetrofit().create(ApiService.class);
-        apiService.getAccount("Bearer " +savedToken).enqueue(new Callback<AccountResponse>() {
-            @Override
-            public void onResponse(Call<AccountResponse> call, Response<AccountResponse> response) {
-                if(response.isSuccessful()){
-                    AccountResponse accountResponse = response.body();
-                    accountList = accountResponse.getData().getData();
-                    setRecycler();
-                }else {
-                    Toast.makeText(AccountActivity.this, "Failed to load the data.", Toast.LENGTH_SHORT).show();
-                }
-
-            }
-
-            @Override
-            public void onFailure(Call<AccountResponse> call, Throwable t) {
-                Toast.makeText(AccountActivity.this, "Failed!", Toast.LENGTH_SHORT).show();
-            }
-        });
-
+        refreshAccounts();
     }
 
     private void createNewAccount(String account) {
@@ -163,6 +150,28 @@ public class AccountActivity extends AppCompatActivity {
             }
         });
 
+    }
+
+    public void refreshAccounts() {
+        String savedToken = sessionManager.getToken();
+        apiService = RetroficClient.getRetrofit().create(ApiService.class);
+        apiService.getAccount("Bearer " + savedToken).enqueue(new Callback<AccountResponse>() {
+            @Override
+            public void onResponse(Call<AccountResponse> call, Response<AccountResponse> response) {
+                if (response.isSuccessful()) {
+                    AccountResponse accountResponse = response.body();
+                    accountList = accountResponse.getData().getData();
+                    setRecycler();
+                } else {
+                    Toast.makeText(AccountActivity.this, "Failed to load the data.", Toast.LENGTH_SHORT).show();
+                }
+            }
+
+            @Override
+            public void onFailure(Call<AccountResponse> call, Throwable t) {
+                Toast.makeText(AccountActivity.this, "Failed!", Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 
 

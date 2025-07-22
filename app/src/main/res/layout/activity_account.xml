@@ -19,39 +19,45 @@
         app:popupTheme="@style/Theme.Material3.DayNight.NoActionBar"
         android:titleTextColor="@color/white"/>
 
-    <RelativeLayout
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/swipeRefreshLayout"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_marginBottom="56dp">
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvAccountList"
+        android:layout_height="match_parent">
+        <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_marginStart="2dp"
-            android:layout_marginEnd="2dp"
-            android:layout_marginTop="2dp"
-            android:padding="8dp"/>
+            android:layout_marginBottom="56dp">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvAccountList"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginStart="2dp"
+                android:layout_marginEnd="2dp"
+                android:layout_marginTop="2dp"
+                android:padding="8dp"/>
 
 
-        <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
-            android:id="@+id/addAccountFab"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="bottom|end"
-            android:text="Add Account"
-            app:icon="@drawable/round_add_24"
-            android:backgroundTint="@color/blue_800"
-            android:textColor="@android:color/white"
-            app:iconPadding="8dp"
-            app:iconTint="@android:color/white"
-            app:elevation="6dp"
-            android:layout_alignParentBottom="true"
-            android:layout_alignParentRight="true"
-            android:layout_marginBottom="16dp"
-            android:layout_marginEnd="18dp"/>
+            <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+                android:id="@+id/addAccountFab"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom|end"
+                android:text="Add Account"
+                app:icon="@drawable/round_add_24"
+                android:backgroundTint="@color/blue_800"
+                android:textColor="@android:color/white"
+                app:iconPadding="8dp"
+                app:iconTint="@android:color/white"
+                app:elevation="6dp"
+                android:layout_alignParentBottom="true"
+                android:layout_alignParentRight="true"
+                android:layout_marginBottom="56dp"
+                android:layout_marginEnd="18dp"/>
 
-    </RelativeLayout>
+        </RelativeLayout>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
 
 
 

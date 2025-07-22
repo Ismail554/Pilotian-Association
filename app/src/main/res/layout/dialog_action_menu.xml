@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="24dp"
+    android:background="@android:color/transparent">
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        android:background="@color/white"
+        app:cardCornerRadius="22dp"
+        app:cardElevation="8dp"
+        app:cardMaxElevation="10dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <TextView
+                android:id="@+id/dialogTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Choose Action"
+                android:textColor="@color/teal_700"
+                android:textStyle="bold"
+                android:textSize="18sp"
+                android:gravity="center"
+                android:layout_marginBottom="16dp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/teal_700"
+                android:layout_marginBottom="16dp" />
+
+            <Button
+                android:id="@+id/modifyBtn"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Modify"
+                android:textSize="16sp"
+                app:cornerRadius="16dp"
+                android:textStyle="bold"
+                android:textColor="@android:color/white"
+                android:backgroundTint="@color/green"
+                android:layout_marginBottom="12dp" />
+
+            <Button
+                android:id="@+id/revokeBtn"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Revoke"
+                android:textSize="16sp"
+                app:cornerRadius="16dp"
+                android:textStyle="bold"
+                android:textColor="@android:color/white"
+                android:backgroundTint="@color/colorRed"
+                android:layout_marginBottom="12dp" />
+
+            <Button
+                android:id="@+id/cancelBtn"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Cancel"
+                android:textSize="16sp"
+                app:cornerRadius="16dp"
+                android:textStyle="bold"
+                android:textColor="@color/teal_700"
+                android:backgroundTint="@color/gray_200" />
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+</FrameLayout>
