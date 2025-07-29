@@ -42,7 +42,7 @@ public class BillFragment extends Fragment {
 
         // Click listeners
         generateBillCard.setOnClickListener(v -> {
-            Toast.makeText(getActivity(), "Generate Bill clicked", Toast.LENGTH_SHORT).show();
+            Toast.makeText(getActivity(), "Generate New Bill", Toast.LENGTH_SHORT).show();
             Intent intent = new Intent(requireContext(), GenerateBillls.class);
             startActivity(intent);
         });
@@ -50,7 +50,7 @@ public class BillFragment extends Fragment {
         showAllBillsCard.setOnClickListener(v -> {
             Intent intent = new Intent(requireContext(), Show_All_bills.class);
             startActivity(intent);
-            Toast.makeText(getActivity(), "Show All Bills clicked", Toast.LENGTH_SHORT).show();
+
         });
 
 

@@ -50,7 +50,7 @@ public class MemberAdapter extends RecyclerView.Adapter<MemberAdapter.MemberView
 
         holder.fatherName.setText(String.valueOf("Father Name: "+member.getFatherName()));
         holder.nomineeName.setText(String.valueOf("Nominee Name: "+member.getNominiName()));
-        holder.issueDate.setText(String.valueOf("Issue Date: "+member.getCreatedAt()));
+        holder.issueDate.setText("Issue Date: " + formatIssueDate(member.getCreatedAt()));
         holder.memberName.setText(String.valueOf(member.getName()));
         holder.memberPhone.setText(String.valueOf(member.getPhone()));
 
@@ -157,6 +157,23 @@ public class MemberAdapter extends RecyclerView.Adapter<MemberAdapter.MemberView
             })
             .setNegativeButton("No", null)
             .show();
+    }
+
+    private String formatIssueDate(String rawDate) {
+        if (rawDate == null || rawDate.isEmpty()) return "";
+        try {
+            java.text.SimpleDateFormat inputFormat;
+            if (rawDate.contains("T")) {
+                inputFormat = new java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss");
+            } else {
+                inputFormat = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+            }
+            java.util.Date date = inputFormat.parse(rawDate.replace("Z", ""));
+            java.text.SimpleDateFormat outputFormat = new java.text.SimpleDateFormat("dd MMM yyyy");
+            return outputFormat.format(date);
+        } catch (Exception e) {
+            return rawDate;
+        }
     }
 
     static class MemberViewHolder extends RecyclerView.ViewHolder {

@@ -70,7 +70,7 @@ public class Membership extends AppCompatActivity {
 
     private void fetchMemberships() {
         String token = sessionManager.getToken();
-        apiService.fetchMembership("Bearer " + token).enqueue(new Callback<membershipResponse>() {
+        apiService.fetchMembership().enqueue(new Callback<membershipResponse>() {
             @Override
             public void onResponse(Call<membershipResponse> call, Response<membershipResponse> response) {
                 swipeRefreshLayout.setRefreshing(false);

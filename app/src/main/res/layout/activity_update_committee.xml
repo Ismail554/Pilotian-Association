@@ -33,52 +33,47 @@
             android:padding="6dp"
             android:layout_margin="8dp">
 
+
+
+
             <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:layout_marginBottom="8dp"
-                app:boxStrokeColor="?attr/colorPrimary"
-                android:hint="Type your Name">
-
+                android:hint="আপনার নাম লিখুন"
+                android:layout_marginBottom="12dp"
+                app:endIconMode="clear_text">
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/name_et"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
                     android:inputType="textPersonName"
-                    android:importantForAutofill="yes"/>
+                    android:background="@drawable/edittext_background"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
             </com.google.android.material.textfield.TextInputLayout>
-
             <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:layout_marginBottom="8dp"
-                app:boxStrokeColor="?attr/colorPrimary"
-                android:hint="Type Father Name">
-
+                android:hint="পিতার নাম লিখুন"
+                android:layout_marginBottom="12dp"
+                app:endIconMode="clear_text">
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/father_et"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
                     android:inputType="textPersonName"
-                    android:importantForAutofill="yes"/>
+                    android:background="@drawable/edittext_background"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
             </com.google.android.material.textfield.TextInputLayout>
-
             <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:layout_marginBottom="8dp"
-                app:boxStrokeColor="?attr/colorPrimary"
-                android:hint="Mother Name">
-
+                android:hint="মাতার নাম লিখুন"
+                android:layout_marginBottom="12dp"
+                app:endIconMode="clear_text">
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/mother_et"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
                     android:inputType="textPersonName"
-                    android:importantForAutofill="yes"/>
+                    android:background="@drawable/edittext_background"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
             </com.google.android.material.textfield.TextInputLayout>
             <LinearLayout
                 android:layout_width="match_parent"
@@ -89,7 +84,7 @@
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
-                <ImageView
+                <de.hdodenhof.circleimageview.CircleImageView
                     android:id="@+id/ivProfilePhoto"
                     android:layout_width="80dp"
                     android:layout_height="80dp"
@@ -105,41 +100,35 @@
                     android:layout_marginStart="16dp"
                     android:text="Select Photo" />
             </LinearLayout>
-
             <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:layout_marginBottom="8dp"
-                app:boxStrokeColor="?attr/colorPrimary"
-                android:paddingStart="8dp"
+                android:layout_height="56dp"
+                android:hint="জেন্ডার"
                 app:endIconMode="dropdown_menu"
-                android:hint="Gender">
+                android:layout_marginBottom="12dp">
 
                 <AutoCompleteTextView
                     android:id="@+id/gender_et"
-                    android:layout_width="match_parent"
-                    android:layout_height="50dp"
-                    android:clickable="true"
-                    android:focusable="false"
-                    android:importantForAutofill="yes"
-                    android:inputType="none"
+                    android:inputType="textPersonName"
+                    android:background="@drawable/edittext_background"
+                    android:paddingStart="14dp"
                     android:entries="@array/Gender"
-                    tools:ignore="SpeakableTextPresentCheck" />
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
             </com.google.android.material.textfield.TextInputLayout>
-
+            <!-- Date of Birth -->
             <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="56dp"
                 android:layout_marginTop="8dp"
                 android:layout_marginBottom="8dp"
-                app:boxStrokeColor="?attr/colorPrimary"
                 android:hint="Date of Birth">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/dob_et"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:background="@drawable/edittext_background"
                     android:inputType="date"
                     android:importantForAutofill="yes"/>
             </com.google.android.material.textfield.TextInputLayout>
@@ -159,6 +148,8 @@
                     android:layout_height="50dp"
                     android:clickable="true"
                     android:focusable="false"
+                    android:paddingStart="12dp"
+                    android:background="@drawable/edittext_background"
                     android:importantForAutofill="yes"
                     android:inputType="none"
                     tools:ignore="SpeakableTextPresentCheck" />
@@ -169,12 +160,13 @@
                 android:layout_marginTop="8dp"
                 android:layout_marginBottom="8dp"
                 app:boxStrokeColor="?attr/colorPrimary"
-                android:hint="Emergency Phone">
+                android:hint="ইমারজেন্সি নাম্বার">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/emgPhone_et"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:background="@drawable/edittext_background"
                     android:inputType="textPersonName"
                     android:importantForAutofill="yes"/>
             </com.google.android.material.textfield.TextInputLayout>
@@ -184,12 +176,13 @@
                 android:layout_marginTop="8dp"
                 android:layout_marginBottom="8dp"
                 app:boxStrokeColor="?attr/colorPrimary"
-                android:hint="Present Address">
+                android:hint="বর্তমান ঠিকানা">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/presentAddress_et"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:background="@drawable/edittext_background"
                     android:inputType="textPersonName"
                     android:importantForAutofill="yes"/>
             </com.google.android.material.textfield.TextInputLayout>
@@ -199,12 +192,13 @@
                 android:layout_marginTop="8dp"
                 android:layout_marginBottom="8dp"
                 app:boxStrokeColor="?attr/colorPrimary"
-                android:hint="Permanent Address">
+                android:hint="স্থায়ী ঠিকানা">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/permanetAddress_et"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:background="@drawable/edittext_background"
                     android:inputType="textPersonName"
                     android:importantForAutofill="yes"/>
             </com.google.android.material.textfield.TextInputLayout>
@@ -214,29 +208,30 @@
                 android:layout_marginTop="8dp"
                 android:layout_marginBottom="8dp"
                 app:boxStrokeColor="?attr/colorPrimary"
-                android:hint="Email">
+                android:hint="ই-মেইল ">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/email_et"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:background="@drawable/edittext_background"
                     android:inputType="textPersonName"
                     android:importantForAutofill="yes"/>
             </com.google.android.material.textfield.TextInputLayout>
             <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:layout_marginBottom="8dp"
-                app:boxStrokeColor="?attr/colorPrimary"
-                android:hint="Designation">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/designation_et"
+                android:layout_height="56dp"
+                android:hint="পদবী"
+                app:endIconMode="dropdown_menu"
+                android:layout_marginBottom="12dp">
+                <AutoCompleteTextView
+                    android:id="@+id/spinnerDesignation"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:inputType="textPersonName"
-                    android:importantForAutofill="yes"/>
+                    android:layout_height="match_parent"
+                    android:inputType="none"
+                    android:paddingStart="12dp"
+                    android:importantForAutofill="yes" />
             </com.google.android.material.textfield.TextInputLayout>
             <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
@@ -244,12 +239,13 @@
                 android:layout_marginTop="8dp"
                 android:layout_marginBottom="8dp"
                 app:boxStrokeColor="?attr/colorPrimary"
-                android:hint="Education">
+                android:hint="শিক্ষাগত যোগ্যতা">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/educaiton_et"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:background="@drawable/edittext_background"
                     android:inputType="textPersonName"
                     android:importantForAutofill="yes"/>
             </com.google.android.material.textfield.TextInputLayout>

@@ -1,42 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:padding="8dp">
+    xmlns:tools="http://schemas.android.com/tools"
+    android:elevation="4dp"
+    android:background="@color/honor">
 
-    <!-- MaterialCardView acts as the main container with rounded corners and shadow -->
     <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="1dp"
-        android:layout_marginEnd="1dp"
-        android:backgroundTint="@color/white"
+        android:layout_marginVertical="2dp"
+        android:layout_marginHorizontal="4dp"
         app:cardCornerRadius="12dp"
-        app:cardElevation="3dp"
+        app:cardElevation="6dp"
+        app:strokeColor="@color/alabaster"
         app:strokeWidth="1dp"
-        app:strokeColor="#7A8BD5">
+        app:cardBackgroundColor="@color/white">
 
-        <!-- Inner LinearLayout to arrange all card content vertically -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            >
+            android:padding="12dp">
 
-            <!-- Top row: Event ID and Action Buttons -->
+            <!-- Top bar: Event ID and Action Buttons -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:layout_marginBottom="4dp"
-                android:paddingStart="8dp"
-                android:paddingEnd="8dp"
-                android:paddingTop="4dp">
+                android:gravity="center_vertical">
 
-                <!-- Event ID TextView (takes available space) -->
                 <TextView
                     android:id="@+id/eventsID_tv"
                     android:layout_width="wrap_content"
@@ -44,114 +38,104 @@
                     android:textColor="@color/black"
                     android:textSize="12sp"
                     android:textStyle="bold|italic"
-                    tools:text="2   " />
-                <!-- Event Title -->
+                    tools:text="2  " />
+
                 <TextView
                     android:id="@+id/eventTitle_tv"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Annual General Meeting"
                     android:textColor="@color/black"
                     android:textSize="18sp"
                     android:textStyle="bold"
+                    android:layout_marginStart="8dp"
                     tools:text="Annual General Meeting" />
+
                 <View
                     android:layout_width="0dp"
                     android:layout_height="1dp"
                     android:layout_weight="1" />
 
-                <!-- Action Buttons Container (aligned to end) -->
+                <!-- Action Buttons -->
                 <LinearLayout
                     android:id="@+id/actionButtonsLayout"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:gravity="end">
+                    android:gravity="end"
+                    android:layout_marginStart="8dp">
 
-                    <!-- Edit Button -->
                     <ImageButton
                         android:id="@+id/editButton"
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
-                        android:src="@drawable/baseline_edit_document_24"
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
                         android:background="?attr/selectableItemBackgroundBorderless"
-                        android:padding="4dp"
+                        android:src="@drawable/baseline_edit_document_24"
+                        android:contentDescription="Edit"
                         app:tint="@color/colorGreen"
-                        android:contentDescription="Edit Event" />
+                        android:scaleType="centerInside"
+                        android:padding="6dp" />
 
-                    <!-- Delete Button -->
                     <ImageButton
                         android:id="@+id/deleteButton"
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
-                        android:src="@drawable/baseline_delete_sweep_24"
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
                         android:background="?attr/selectableItemBackgroundBorderless"
-                        android:padding="4dp"
+                        android:src="@drawable/baseline_delete_sweep_24"
+                        android:contentDescription="Delete"
                         app:tint="@color/colorRed"
-                        android:contentDescription="Delete Event" />
+                        android:scaleType="centerInside"
+                        android:padding="6dp" />
                 </LinearLayout>
             </LinearLayout>
 
+            <!-- Image Carousel -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="180dp"
+                android:layout_marginTop="12dp"
+                android:clipChildren="false"
+                android:clipToPadding="false">
 
+                <androidx.viewpager2.widget.ViewPager2
+                    android:id="@+id/eventImg_IV"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/edittext_background"
+                    android:overScrollMode="never"
+                    android:clipToPadding="false" />
 
-            <!-- Event Image and Description Row -->
-            <LinearLayout
+                <TextView
+                    android:id="@+id/imageCountBadge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top|end"
+                    android:layout_margin="8dp"
+                    android:background="@drawable/badge_bg"
+                    android:paddingVertical="4dp"
+                    android:paddingHorizontal="8dp"
+                    android:text="+2"
+                    android:textColor="@color/white"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:visibility="gone"
+                    tools:visibility="visible" />
+            </FrameLayout>
+
+            <!-- Description -->
+            <TextView
+                android:id="@+id/eventDescription_tv"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:layout_marginTop="8dp"
-                android:gravity="center_vertical">
-
-                <!-- FrameLayout for ViewPager2 (Event Image) and Image Count Badge -->
-                <FrameLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="170dp"
-                    android:layout_marginEnd="8dp">
-
-                    <!-- Event Image Slider -->
-                    <androidx.viewpager2.widget.ViewPager2
-                        android:id="@+id/eventImg_IV"
-                        android:background="@drawable/edittext_background"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:clipToPadding="false"
-                        android:clipChildren="false"
-                        android:paddingStart="2dp"
-                        android:overScrollMode="never" />
-
-                    <!-- Image Count Badge -->
-
-
-                    <TextView
-                        android:id="@+id/imageCountBadge"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="top|end"
-                        android:layout_margin="6dp"
-                        android:background="@drawable/badge_bg"
-                        android:padding="6dp"
-                        android:text="+2"
-                        android:textColor="@color/white"
-                        android:textSize="10sp"
-                        android:textStyle="bold"
-                        android:visibility="gone"
-                        tools:visibility="visible" />
-                </FrameLayout>
-
-                <!-- Event Description -->
-                <TextView
-                    android:id="@+id/eventDescription_tv"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="This is a detailed description of the event organized by the association. Everyone is invited to join and participate in various programs."
-                    android:textSize="14sp"
-                    android:textStyle="italic"
-                    android:lineSpacingExtra="4dp"
-                    android:padding="6dp"
-                    android:textColor="@color/black"
-                    tools:text="This is a detailed description of the event organized by the association. Everyone is invited to join and participate in various programs." />
-            </LinearLayout>
+                android:layout_marginTop="12dp"
+                android:lineSpacingExtra="4dp"
+                android:textColor="@color/black"
+                android:textSize="14sp"
+                android:textStyle="italic"
+                android:padding="4dp"
+                tools:text="This is a detailed description of the event organized by the association. Everyone is invited to join and participate in various programs." />
+            <com.google.android.material.divider.MaterialDivider
+                android:layout_width="match_parent"
+                android:layout_height="1dp"/>
 
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>

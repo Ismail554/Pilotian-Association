@@ -69,10 +69,16 @@ public class Bill_unpaid_adapter extends RecyclerView.Adapter<Bill_unpaid_adapte
         holder.id_name_tv.setText(String.valueOf(data.getName()));
         holder.amount_tv.setText("Amount: "+data.getAmount());
         holder.lastDate_tv.setText(String.valueOf("Last Date: "+data.getLastDate()));
-        holder.month_tv.setText(String.valueOf("Month: "+data.getMonth()));
+        holder.month_tv.setText(String.valueOf(data.getMonth()));
         holder.year_tv.setText(String.valueOf("Year: "+data.getYear()));
         holder.phone_tv.setText(String.valueOf("Phone: "+data.getPhone()));
-        holder.remark.setText(String.valueOf(" "+data.getMark()));
+        if(data.getMark() != null){
+            holder.remark.setText(String.valueOf(" "+data.getMark()));
+
+        }   else {
+            holder.remark.setText("No remark available.");
+        }
+
        // holder.payDate_tv.setText("Payment at:  "+String.valueOf(data.getPaymentDate()));
 
 

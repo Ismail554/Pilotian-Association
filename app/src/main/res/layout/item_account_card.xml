@@ -140,6 +140,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="সক্রীয় করুন"
+                android:textStyle="bold"
                 android:textSize="12sp"
                 android:textColor="@android:color/black"
                 app:strokeColor="#4CAF50"

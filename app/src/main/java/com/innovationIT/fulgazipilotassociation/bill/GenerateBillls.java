@@ -39,6 +39,8 @@ import android.view.LayoutInflater;
 import android.view.ViewGroup;
 
 import com.bumptech.glide.Glide;
+import de.hdodenhof.circleimageview.CircleImageView;
+import com.innovationIT.fulgazipilotassociation.adapter.CustomAccountDropdownAdapter;
 
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -50,7 +52,7 @@ import retrofit2.Callback;
 import retrofit2.Response;
 
 public class GenerateBillls extends AppCompatActivity implements DatePickerDialog.OnDateSetListener{
-    private AutoCompleteTextView memberAutoComplete;
+    private Spinner memberSpinner;
     private EditText lastDateET, amountET, remarkET,memberSearch;
     private Spinner monthSpinner, yearSpinner;
     private Button generateBillBtn;
@@ -77,21 +79,7 @@ public class GenerateBillls extends AppCompatActivity implements DatePickerDialo
             getSupportActionBar().setDisplayShowHomeEnabled(true);
         }
 
-        memberAutoComplete = findViewById(R.id.memberSearch);
-        // Make AutoCompleteTextView behave like a spinner
-        memberAutoComplete.setInputType(InputType.TYPE_NULL);
-        memberAutoComplete.setKeyListener(null);
-        memberAutoComplete.setOnTouchListener((v, event) -> {
-            if (event.getAction() == MotionEvent.ACTION_UP) {
-                memberAutoComplete.showDropDown();
-            }
-            return false;
-        });
-        memberAutoComplete.setOnFocusChangeListener((v, hasFocus) -> {
-            if (hasFocus) {
-                memberAutoComplete.showDropDown();
-            }
-        });
+        memberSpinner = findViewById(R.id.memberSpinner); // Spinner instead of AutoCompleteTextView
         lastDateTV = findViewById(R.id.lastDateTV);
         remarkET = findViewById(R.id.remarkETV);
         monthSpinner = findViewById(R.id.monthSpinner);
@@ -111,55 +99,17 @@ public class GenerateBillls extends AppCompatActivity implements DatePickerDialo
         });
 
         //==============MONTH SPINNER START================
-        ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(
-                this,
-                R.array.months_array,
-                android.R.layout.simple_spinner_item
-        );
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        monthSpinner.setAdapter(adapter);
-        monthSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            @Override
-            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                selectedMonth = parent.getItemAtPosition(position).toString();
-            }
-
-            @Override
-            public void onNothingSelected(AdapterView<?> parent) { }
-        });
+        setupMonthSpinner();
         //==============MONTH SPINNER END================
 
-        //==============YEAR SPINNER END================
-        List<String> years = new ArrayList<>();
-        int currentYear = Calendar.getInstance().get(Calendar.YEAR);
-        for (int year = 2000; year <= currentYear; year++) {
-            years.add(String.valueOf(year));
-        }
-
-        ArrayAdapter<String> yearAdapter = new ArrayAdapter<>(
-                this,
-                android.R.layout.simple_spinner_item,
-                years
-        );
-        yearAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        yearSpinner.setAdapter(yearAdapter);
-        int defaultPosition = years.indexOf(String.valueOf(currentYear));
-        yearSpinner.setSelection(defaultPosition);
-        yearSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            @Override
-            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                selectedYear = parent.getItemAtPosition(position).toString();
-            }
-
-            @Override
-            public void onNothingSelected(AdapterView<?> parent) { }
-        });
+        //==============YEAR SPINNER START================
+        setupYearSpinner();
         //=============YEAR SPINNER END================
         generateBillBtn.setOnClickListener(v -> {
              remark = remarkET.getText().toString().trim();
             if (selectedAccount == null) {
-                memberAutoComplete.setError("Please Select Account");
-                memberAutoComplete.requestFocus();
+                // Show error for spinner
+                Toast.makeText(this, "Please Select Account", Toast.LENGTH_SHORT).show();
             } else if (date==null) {
                 Toast.makeText(this, "Please Select Date", Toast.LENGTH_SHORT).show();
             } else if (selectedMonth==null) {
@@ -172,57 +122,9 @@ public class GenerateBillls extends AppCompatActivity implements DatePickerDialo
         });
     }
 
-    // Add custom adapter for accounts
-    class AccountDropdownAdapter extends ArrayAdapter<Datum> {
-        private final LayoutInflater inflater;
-        private final int resource;
-        private final List<Datum> items;
 
-        public AccountDropdownAdapter(Context context, int resource, List<Datum> items) {
-            super(context, resource, items);
-            this.inflater = LayoutInflater.from(context);
-            this.resource = resource;
-            this.items = items;
-        }
 
-        @Override
-        public View getDropDownView(int position, View convertView, ViewGroup parent) {
-            View view = inflater.inflate(resource, parent, false);
-            TextView text = view.findViewById(R.id.dropdownText);
-            TextView subText = view.findViewById(R.id.dropdownSubText);
-            ImageView image = view.findViewById(R.id.accountImage);
-            View divider = view.findViewById(R.id.dropdownDivider);
-            Datum account = items.get(position);
-            text.setText(account.getName());
-            subText.setText(account.getPhone() != null ? account.getPhone() : "");
-            // Load image if available, else use default
-            if (account.getImage() != null && !account.getImage().isEmpty()) {
-                Glide.with(getContext())
-                        .load(account.getImage())
-                        .placeholder(R.drawable.ic_profile)
-                        .error(R.drawable.ic_profile)
-                        .into(image);
-            } else {
-                image.setImageResource(R.drawable.ic_profile);
-            }
-            // Hide divider for last item
-            if (position == items.size() - 1 && divider != null) {
-                divider.setVisibility(View.GONE);
-            }
-            return view;
-        }
 
-        @Override
-        public View getView(int position, View convertView, ViewGroup parent) {
-            // For the selected item (not dropdown), just show the name
-            TextView textView = new TextView(getContext());
-            textView.setText(items.get(position).getName());
-            textView.setTextSize(18);
-            textView.setPadding(20, 14, 20, 14);
-            textView.setTextColor(getContext().getResources().getColor(R.color.black));
-            return textView;
-        }
-    }
 
     private void setupAccountList() {
         ApiService apiService = RetroficClient.getRetrofit().create(ApiService.class);
@@ -232,32 +134,20 @@ public class GenerateBillls extends AppCompatActivity implements DatePickerDialo
                 if (response.isSuccessful() && response.body() != null) {
                     accountList.clear();
                     accountList.addAll(response.body().getData());
-                    accountAdapter = new AccountDropdownAdapter(GenerateBillls.this, R.layout.dropdown_item, accountList);
-                    memberAutoComplete.setAdapter(accountAdapter);
-                    memberAutoComplete.setThreshold(0);
-                    memberAutoComplete.setDropDownWidth(ViewGroup.LayoutParams.MATCH_PARENT);
-                    memberAutoComplete.setDropDownHeight(400); // Set a fixed height for dropdown
-                    memberAutoComplete.setEnabled(accountAdapter.getCount() > 0);
-
-                    memberAutoComplete.setOnTouchListener((v, event) -> {
-                        if (event.getAction() == MotionEvent.ACTION_UP) {
-                            if (accountAdapter != null && accountAdapter.getCount() > 0) {
-                                memberAutoComplete.post(() -> memberAutoComplete.showDropDown());
-                            }
+                    accountAdapter = new CustomAccountDropdownAdapter(GenerateBillls.this, R.layout.item_account_spinner, accountList);
+                    memberSpinner.setAdapter(accountAdapter);
+                    memberSpinner.setEnabled(accountAdapter.getCount() > 0);
+                    memberSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+                        @Override
+                        public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                            selectedAccount = accountAdapter.getItem(position);
+                            selectedID = selectedAccount != null ? selectedAccount.getId() : 0;
                         }
-                        return false;
-                    });
-                    memberAutoComplete.setOnFocusChangeListener((v, hasFocus) -> {
-                        if (hasFocus && accountAdapter != null && accountAdapter.getCount() > 0) {
-                            memberAutoComplete.post(() -> memberAutoComplete.showDropDown());
+                        @Override
+                        public void onNothingSelected(AdapterView<?> parent) {
+                            selectedAccount = null;
+                            selectedID = 0;
                         }
-                    });
-                    memberAutoComplete.setOnItemClickListener((parent, view, position, id) -> {
-                        Datum selected = accountList.get(position);
-                        selectedAccount = selected;
-                        selectedID = selected.getId();
-                        memberAutoComplete.setText(selected.getName(), false);
-                        Toast.makeText(GenerateBillls.this, "Selected: " + selected.getName(), Toast.LENGTH_SHORT).show();
                     });
                 }
             }
@@ -314,10 +204,49 @@ public class GenerateBillls extends AppCompatActivity implements DatePickerDialo
 
 
     private void setupYearSpinner() {
+        List<String> years = new ArrayList<>();
+        int currentYear = Calendar.getInstance().get(Calendar.YEAR);
+        for (int year = 2000; year <= currentYear; year++) {
+            years.add(String.valueOf(year));
+        }
+
+        ArrayAdapter<String> yearAdapter = new ArrayAdapter<>(
+                this,
+                android.R.layout.simple_spinner_item,
+                years
+        );
+        yearAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        yearSpinner.setAdapter(yearAdapter);
+        int defaultPosition = years.indexOf(String.valueOf(currentYear));
+        yearSpinner.setSelection(defaultPosition);
+        yearSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                selectedYear = parent.getItemAtPosition(position).toString();
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) { }
+        });
     }
 
     private void setupMonthSpinner() {
-        
+        ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(
+                this,
+                R.array.months_array,
+                android.R.layout.simple_spinner_item
+        );
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        monthSpinner.setAdapter(adapter);
+        monthSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                selectedMonth = parent.getItemAtPosition(position).toString();
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) { }
+        });
     }
 
     private void setupDatePicker() {
@@ -332,13 +261,5 @@ public class GenerateBillls extends AppCompatActivity implements DatePickerDialo
     public boolean onSupportNavigateUp() {
         onBackPressed();
         return true;
-    }
-
-    @Override
-    public void onWindowFocusChanged(boolean hasFocus) {
-        super.onWindowFocusChanged(hasFocus);
-        if (hasFocus && memberAutoComplete != null && accountAdapter != null && accountAdapter.getCount() > 0) {
-            memberAutoComplete.post(() -> memberAutoComplete.showDropDown());
-        }
     }
 }

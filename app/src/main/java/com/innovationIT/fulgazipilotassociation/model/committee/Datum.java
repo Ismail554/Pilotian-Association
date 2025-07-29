@@ -9,6 +9,9 @@ public class Datum implements Serializable {
     @SerializedName("id")
     @Expose
     private Integer id;
+    @SerializedName("year")
+    @Expose
+    private String year;
     @SerializedName("user_id")
     @Expose
     private Integer userId;
@@ -17,7 +20,7 @@ public class Datum implements Serializable {
     private String phone;
     @SerializedName("email")
     @Expose
-    private Object email;
+    private String email;
     @SerializedName("name")
     @Expose
     private String name;
@@ -35,13 +38,13 @@ public class Datum implements Serializable {
     private String designation;
     @SerializedName("facebook_url")
     @Expose
-    private Object facebookUrl;
+    private String facebookUrl;
     @SerializedName("instagram_url")
     @Expose
-    private Object instagramUrl;
+    private String instagramUrl;
     @SerializedName("twitter_url")
     @Expose
-    private Object twitterUrl;
+    private String twitterUrl;
     @SerializedName("created_at")
     @Expose
     private String createdAt;
@@ -55,6 +58,14 @@ public class Datum implements Serializable {
 
     public void setId(Integer id) {
         this.id = id;
+    }
+
+    public String getYear() {
+        return year;
+    }
+
+    public void setYear(String year) {
+        this.year = year;
     }
 
     public Integer getUserId() {
@@ -73,11 +84,11 @@ public class Datum implements Serializable {
         this.phone = phone;
     }
 
-    public Object getEmail() {
+    public String getEmail() {
         return email;
     }
 
-    public void setEmail(Object email) {
+    public void setEmail(String email) {
         this.email = email;
     }
 
@@ -121,27 +132,27 @@ public class Datum implements Serializable {
         this.designation = designation;
     }
 
-    public Object getFacebookUrl() {
+    public String getFacebookUrl() {
         return facebookUrl;
     }
 
-    public void setFacebookUrl(Object facebookUrl) {
+    public void setFacebookUrl(String facebookUrl) {
         this.facebookUrl = facebookUrl;
     }
 
-    public Object getInstagramUrl() {
+    public String getInstagramUrl() {
         return instagramUrl;
     }
 
-    public void setInstagramUrl(Object instagramUrl) {
+    public void setInstagramUrl(String instagramUrl) {
         this.instagramUrl = instagramUrl;
     }
 
-    public Object getTwitterUrl() {
+    public String getTwitterUrl() {
         return twitterUrl;
     }
 
-    public void setTwitterUrl(Object twitterUrl) {
+    public void setTwitterUrl(String twitterUrl) {
         this.twitterUrl = twitterUrl;
     }
 

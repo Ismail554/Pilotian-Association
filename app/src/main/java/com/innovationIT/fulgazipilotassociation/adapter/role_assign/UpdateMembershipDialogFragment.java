@@ -50,12 +50,15 @@ public class UpdateMembershipDialogFragment extends DialogFragment {
     @Override
     public void onAttach(@NonNull Context context) {
         super.onAttach(context);
-        if (getParentFragment() instanceof OnMembershipUpdateListener) {
-            listener = (OnMembershipUpdateListener) getParentFragment();
-        } else if (context instanceof OnMembershipUpdateListener) {
-            listener = (OnMembershipUpdateListener) context;
-        } else {
-            throw new ClassCastException("Host must implement OnMembershipUpdateListener");
+        // Only try to cast if no listener has been manually set
+        if (listener == null) {
+            if (getParentFragment() instanceof OnMembershipUpdateListener) {
+                listener = (OnMembershipUpdateListener) getParentFragment();
+            } else if (context instanceof OnMembershipUpdateListener) {
+                listener = (OnMembershipUpdateListener) context;
+            } else {
+                throw new ClassCastException("Host must implement OnMembershipUpdateListener");
+            }
         }
     }
 

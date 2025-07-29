@@ -76,7 +76,7 @@ public class UnpaidFragment extends Fragment {
 
             @Override
             public void onFailure(Call<ShowBillResponse> call, Throwable t) {
-                Toast.makeText(requireContext(), "Server error", Toast.LENGTH_SHORT).show();
+                Toast.makeText(requireContext(), "You don't have the permission", Toast.LENGTH_SHORT).show();
             }
         });
     }

@@ -150,7 +150,7 @@ public class Designation extends AppCompatActivity {
                     Toast.makeText(Designation.this, "Success", Toast.LENGTH_SHORT).show();
                 } else {
                     Log.e("API_ERROR", "API Error: " + response.code());
-                    Toast.makeText(Designation.this, "API Error: " + response.code(), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(Designation.this, "You don't have permission" + response.code(), Toast.LENGTH_SHORT).show();
                 }
             }
 

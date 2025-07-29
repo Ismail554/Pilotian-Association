@@ -192,7 +192,7 @@
                         style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
 
                     <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnSettings"
+                        android:id="@+id/btnChangePass"
                         android:clickable="true"
                         android:focusable="true"
                         android:layout_width="match_parent"
@@ -200,7 +200,7 @@
                         android:textSize="14sp"
                         app:iconSize="28dp"
                         android:layout_marginTop="8dp"
-                        android:text=" Settings"
+                        android:text=" Change Password"
                         app:icon="@drawable/ic_settings"
                         app:iconGravity="textStart"
                         style="@style/Widget.MaterialComponents.Button.OutlinedButton" />

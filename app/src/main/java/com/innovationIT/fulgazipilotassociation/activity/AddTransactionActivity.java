@@ -3,8 +3,11 @@ package com.innovationIT.fulgazipilotassociation.activity;
 import android.app.ProgressDialog;
 import android.os.Bundle;
 import android.text.Editable;
+import android.text.InputType;
 import android.text.TextWatcher;
+import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
@@ -22,7 +25,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.innovationIT.fulgazipilotassociation.R;
 import com.innovationIT.fulgazipilotassociation.RetroficClient;
-import com.innovationIT.fulgazipilotassociation.account_dropdown.AccountAdapter;
+import com.innovationIT.fulgazipilotassociation.adapter.CustomAccountDropdownAdapter;
 import com.innovationIT.fulgazipilotassociation.account_dropdown.AccountDropDownResponse;
 import com.innovationIT.fulgazipilotassociation.api.ApiService;
 import com.innovationIT.fulgazipilotassociation.login.LogoutResponse;
@@ -41,11 +44,11 @@ public class AddTransactionActivity extends AppCompatActivity {
 
     private EditText etTitle, etAmount;
     private Spinner spMethod, spDrCr;
-    private AutoCompleteTextView actAccount;
+    private Spinner accountSpinner;
     private Button btnSubmit;
     private ProgressDialog progressDialog;
     private SessionManager sessionManager;
-    private AccountAdapter accountAdapter;
+    private CustomAccountDropdownAdapter accountAdapter;
 
     private List<Datum> paymentMethods = new ArrayList<>();
     private List<com.innovationIT.fulgazipilotassociation.account_dropdown.Datum> accountList = new ArrayList<>();
@@ -54,27 +57,7 @@ public class AddTransactionActivity extends AppCompatActivity {
     private int selectedID;
     private int selectedMethodId = 0;
 
-    private final TextWatcher textWatcher = new TextWatcher() {
-        @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
 
-        @Override
-        public void onTextChanged(CharSequence s, int start, int before, int count) {
-            String query = s.toString();
-            selectedUser = null;
-            selectedID = 0;
-
-            if (query.trim().isEmpty()) {
-                accountAdapter.clearFilteredList();
-                actAccount.dismissDropDown();
-                return;
-            }
-
-            accountAdapter.updateFilteredList(query);
-            actAccount.showDropDown();
-        }
-
-        @Override public void afterTextChanged(Editable s) {}
-    };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -93,7 +76,7 @@ public class AddTransactionActivity extends AppCompatActivity {
         etAmount = findViewById(R.id.etAmount);
         spMethod = findViewById(R.id.etMethod);
         spDrCr = findViewById(R.id.DrOrCr);
-        actAccount = findViewById(R.id.actAccount);
+        accountSpinner = findViewById(R.id.accountSpinner);
         btnSubmit = findViewById(R.id.btnSubmit);
 
         progressDialog = new ProgressDialog(this);
@@ -102,7 +85,7 @@ public class AddTransactionActivity extends AppCompatActivity {
 
         loadPaymentMethods();
         setupDrCrSpinner();
-        setupAccountAutocomplete();
+        setupAccountSpinner();
 
         btnSubmit.setOnClickListener(v -> createTransaction());
     }
@@ -156,29 +139,7 @@ public class AddTransactionActivity extends AppCompatActivity {
         spDrCr.setAdapter(adapter);
     }
 
-    private void setupAccountAutocomplete() {
-        accountAdapter = new AccountAdapter(this, new ArrayList<>());
-        actAccount.setAdapter(accountAdapter);
-        actAccount.setThreshold(1);
-        actAccount.addTextChangedListener(textWatcher);
-
-        actAccount.setOnItemClickListener((parent, view, position, id) -> {
-            selectedUser = accountAdapter.getItem(position);
-            if (selectedUser != null) {
-                selectedID = selectedUser.getId();
-                actAccount.removeTextChangedListener(textWatcher);
-                actAccount.setText(selectedUser.getName());
-                actAccount.setSelection(selectedUser.getName().length());
-                actAccount.dismissDropDown();
-                actAccount.addTextChangedListener(textWatcher);
-                Toast.makeText(this, "Selected: " + selectedUser.getName(), Toast.LENGTH_SHORT).show();
-            }
-        });
-
-        fetchAllAccounts();
-    }
-
-    private void fetchAllAccounts() {
+    private void setupAccountSpinner() {
         ApiService apiService = RetroficClient.getRetrofit().create(ApiService.class);
         Call<AccountDropDownResponse> call = apiService.AccountDropDown();
 
@@ -186,15 +147,25 @@ public class AddTransactionActivity extends AppCompatActivity {
             @Override
             public void onResponse(Call<AccountDropDownResponse> call, Response<AccountDropDownResponse> response) {
                 if (response.isSuccessful() && response.body() != null) {
-                    List<com.innovationIT.fulgazipilotassociation.account_dropdown.Datum> accounts = response.body().getData();
-
-                    // Important: keep accountList in sync with adapter data
                     accountList.clear();
-                    accountList.addAll(accounts);
-                    accountAdapter.setFullList(accounts);
+                    accountList.addAll(response.body().getData());
+                    accountAdapter = new CustomAccountDropdownAdapter(AddTransactionActivity.this, R.layout.item_account_spinner, accountList);
+                    accountSpinner.setAdapter(accountAdapter);
+                    accountSpinner.setEnabled(accountAdapter.getCount() > 0);
+                    accountSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+                        @Override
+                        public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                            selectedUser = accountAdapter.getItem(position);
+                            selectedID = selectedUser != null ? selectedUser.getId() : 0;
+                        }
+                        @Override
+                        public void onNothingSelected(AdapterView<?> parent) {
+                            selectedUser = null;
+                            selectedID = 0;
+                        }
+                    });
                 }
             }
-
             @Override
             public void onFailure(Call<AccountDropDownResponse> call, Throwable t) {
                 Toast.makeText(AddTransactionActivity.this, "Failed to load accounts", Toast.LENGTH_SHORT).show();
@@ -223,23 +194,13 @@ public class AddTransactionActivity extends AppCompatActivity {
             return;
         }
 
-
         int drOrCr = spDrCr.getSelectedItemPosition();
-        // Validate account selection from actAccount text with accountList
-        com.innovationIT.fulgazipilotassociation.account_dropdown.Datum selectedAccount = null;
-        for (com.innovationIT.fulgazipilotassociation.account_dropdown.Datum account : accountList) {
-            if (account.getName().equals(actAccount.getText().toString())) {
-                selectedAccount = account;
-                break;
-            }
-        }
-
-        if (selectedAccount == null) {
+        // Use selectedUser from Spinner
+        if (selectedUser == null) {
             Toast.makeText(this, "Please select a valid account", Toast.LENGTH_SHORT).show();
             return;
         }
-
-        int accountId = selectedAccount.getId();
+        int accountId = selectedUser.getId();
         progressDialog.show();
 
         sessionManager = new SessionManager(this);

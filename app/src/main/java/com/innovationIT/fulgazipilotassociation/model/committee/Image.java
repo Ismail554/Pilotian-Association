@@ -6,28 +6,37 @@ import com.google.gson.annotations.SerializedName;
 import java.io.Serializable;
 
 public class Image implements Serializable {
-
     @SerializedName("url")
     @Expose
-    private String url;
-    @SerializedName("file_name")
+    private Object url;
+    @SerializedName("label")
     @Expose
-    private String fileName;
+    private String label;
+    @SerializedName("active")
+    @Expose
+    private Boolean active;
 
-    public String getUrl() {
+    public Object getUrl() {
         return url;
     }
 
-    public void setUrl(String url) {
+    public void setUrl(Object url) {
         this.url = url;
     }
 
-    public String getFileName() {
-        return fileName;
+    public String getLabel() {
+        return label;
     }
 
-    public void setFileName(String fileName) {
-        this.fileName = fileName;
+    public void setLabel(String label) {
+        this.label = label;
     }
 
+    public Boolean getActive() {
+        return active;
+    }
+
+    public void setActive(Boolean active) {
+        this.active = active;
+    }
 }

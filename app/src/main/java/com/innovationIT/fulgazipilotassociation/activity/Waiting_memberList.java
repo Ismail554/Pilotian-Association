@@ -46,7 +46,6 @@ public class Waiting_memberList extends AppCompatActivity {
     ApiService apiService;
 
 
-    @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -124,7 +123,7 @@ public class Waiting_memberList extends AppCompatActivity {
 
             @Override
             public void onFailure(Call<MemberResponse> call, Throwable t) {
-                Toast.makeText(Waiting_memberList.this, "Something went wrong", Toast.LENGTH_SHORT).show();
+                Toast.makeText(Waiting_memberList.this, "Not found", Toast.LENGTH_SHORT).show();
             }
         });
     }

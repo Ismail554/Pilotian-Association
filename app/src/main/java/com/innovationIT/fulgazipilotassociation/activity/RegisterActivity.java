@@ -12,6 +12,7 @@ import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
 import android.widget.ImageView;
 import android.widget.Toast;
+import android.app.AlertDialog;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -28,12 +29,17 @@ import com.innovationIT.fulgazipilotassociation.R;
 import com.innovationIT.fulgazipilotassociation.RetroficClient;
 import com.innovationIT.fulgazipilotassociation.api.ApiService;
 import com.innovationIT.fulgazipilotassociation.register.RegisterResponse;
+import com.innovationIT.fulgazipilotassociation.model.role_assign.membership.Datum;
+import com.innovationIT.fulgazipilotassociation.model.role_assign.membership.membershipResponse;
+import com.innovationIT.fulgazipilotassociation.utils.SessionManager;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicReference;
 
@@ -55,12 +61,16 @@ public class RegisterActivity extends AppCompatActivity {
             etPresentAddress, etPermanentAddress,
             etBusinessName, etBusinessAddress, etDesignation,
             etNomineeNameEnglish, etNomineeNameBangla, etNomineeRelation, etNomineeNID, etNomineePhone,
-            etPassword;
+            membership ;
     private AutoCompleteTextView etGender, spinnerBloodGroup, etIsExpatriate;
     private ImageView ivProfilePhoto;
     private MaterialButton btnSelectPhoto, btnSubmit;
     private Uri selectedImageUri;
     private ActivityResultLauncher<Intent> pickImageLauncher;
+
+    private List<Datum> membershipList = new ArrayList<>();
+    private Integer selectedMembershipId = null;
+    private List<Integer> selectedMembershipIds = new ArrayList<>();
 
 
     @Override
@@ -79,6 +89,7 @@ public class RegisterActivity extends AppCompatActivity {
         setupListeners();
         setupImagePickerLauncher();
         setupDropdowns();
+        fetchAndSetupMembershipSpinner();
 
         apiService = RetroficClient.getRetrofit().create(ApiService.class);
     }
@@ -116,7 +127,8 @@ public class RegisterActivity extends AppCompatActivity {
         etDesignation = findViewById(R.id.etDesignation);
 
         // Password field
-        etPassword = findViewById(R.id.etPassword);
+//        etPassword = findViewById(R.id.etPassword);
+        membership = findViewById(R.id.membership_et);
 
         // Nominee Information
         etNomineeNameEnglish = findViewById(R.id.etNomineeNameEnglish);
@@ -237,7 +249,7 @@ public class RegisterActivity extends AppCompatActivity {
         resetError(etFatherName);
         resetError(etMotherName);
         resetError(etDateOfBirth);
-        resetError(etPassword);
+        resetError(membership);
         resetError(etPresentAddress);
         resetError(etPermanentAddress);
         resetError(etNationalID);
@@ -264,7 +276,7 @@ public class RegisterActivity extends AppCompatActivity {
         if (TextUtils.isEmpty(etMotherName.getText())) { setError(etMotherName, "Mother's Name is required"); isValid = false; }
 //        if (TextUtils.isEmpty(etGender.getText())) { setError(etGender, "Gender is required"); isValid = false; }
         if (TextUtils.isEmpty(etDateOfBirth.getText())) { setError(etDateOfBirth, "Date of Birth is required"); isValid = false; }
-        if (TextUtils.isEmpty(etPassword.getText())) { setError(etPassword, "Password is required"); isValid = false; }
+        if (TextUtils.isEmpty(membership.getText())) { setError(membership, "Membership is required"); isValid = false; }
         if (TextUtils.isEmpty(etPresentAddress.getText())) { setError(etPresentAddress, "Present Address is required"); isValid = false; }
         if (TextUtils.isEmpty(etPermanentAddress.getText())) { setError(etPermanentAddress, "Permanent Address is required"); isValid = false; }
         if (TextUtils.isEmpty(etNationalID.getText())) { setError(etNationalID, "NID/BIR Certificate Number is required"); isValid = false; }
@@ -347,6 +359,62 @@ public class RegisterActivity extends AppCompatActivity {
         Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
     }
 
+    private void fetchAndSetupMembershipSpinner() {
+
+        ApiService apiService = RetroficClient.getRetrofit().create(ApiService.class);
+        apiService.fetchMembership().enqueue(new Callback<membershipResponse>() {
+            @Override
+            public void onResponse(Call<membershipResponse> call, Response<membershipResponse> response) {
+                if (response.isSuccessful() && response.body() != null) {
+                    membershipList = response.body().getData();
+                    membership.setKeyListener(null); // Make it non-editable
+                    membership.setOnClickListener(v -> showMembershipMultiSelectDialog());
+                    membership.setOnFocusChangeListener((v, hasFocus) -> {
+                        if (hasFocus) showMembershipMultiSelectDialog();
+                    });
+                }
+            }
+            @Override
+            public void onFailure(Call<membershipResponse> call, Throwable t) {
+                // Optionally handle error
+            }
+        });
+    }
+
+    private void showMembershipMultiSelectDialog() {
+        if (membershipList == null || membershipList.isEmpty()) return;
+
+        String[] names = new String[membershipList.size()];
+        boolean[] checkedItems = new boolean[membershipList.size()];
+        for (int i = 0; i < membershipList.size(); i++) {
+            names[i] = membershipList.get(i).getName();
+            checkedItems[i] = selectedMembershipIds.contains(membershipList.get(i).getId());
+        }
+
+        new AlertDialog.Builder(this)
+            .setTitle("Select Membership(s)")
+            .setMultiChoiceItems(names, checkedItems, (dialog, which, isChecked) -> {
+                int id = membershipList.get(which).getId();
+                if (isChecked) {
+                    if (!selectedMembershipIds.contains(id)) selectedMembershipIds.add(id);
+                } else {
+                    selectedMembershipIds.remove(Integer.valueOf(id));
+                }
+            })
+            .setPositiveButton("OK", (dialog, which) -> {
+                // Show selected names in the field
+                List<String> selectedNames = new ArrayList<>();
+                for (int i = 0; i < membershipList.size(); i++) {
+                    if (selectedMembershipIds.contains(membershipList.get(i).getId())) {
+                        selectedNames.add(membershipList.get(i).getName());
+                    }
+                }
+                membership.setText(TextUtils.join(", ", selectedNames));
+            })
+            .setNegativeButton("Cancel", null)
+            .show();
+    }
+
     // The registerUser() method implementation based on your API signature
     private void registerUser() {
         btnSubmit.setEnabled(false);
@@ -405,7 +473,16 @@ public class RegisterActivity extends AppCompatActivity {
         RequestBody rel_with_nomini = createRequestBody(Objects.requireNonNull(etNomineeRelation.getText()).toString());
         RequestBody nomini_identity_no = createRequestBody(Objects.requireNonNull(etNomineeNID.getText()).toString());
         RequestBody nomini_phone = createRequestBody(Objects.requireNonNull(etNomineePhone.getText()).toString());
-        RequestBody password = createRequestBody(Objects.requireNonNull(etPassword.getText()).toString());
+        // Memberships array logic for multi-select
+        if (selectedMembershipIds.isEmpty()) {
+            showToast("Please select at least one membership.");
+            btnSubmit.setEnabled(true);
+            return;
+        }
+        RequestBody[] membershipsArray = new RequestBody[selectedMembershipIds.size()];
+        for (int i = 0; i < selectedMembershipIds.size(); i++) {
+            membershipsArray[i] = createRequestBody(String.valueOf(selectedMembershipIds.get(i)));
+        }
 
 
         Call<RegisterResponse> call = apiService.registerUser(
@@ -431,7 +508,7 @@ public class RegisterActivity extends AppCompatActivity {
                 rel_with_nomini,
                 nomini_identity_no,
                 nomini_phone,
-                password
+                membershipsArray
         );
 
         call.enqueue(new Callback<RegisterResponse>() {

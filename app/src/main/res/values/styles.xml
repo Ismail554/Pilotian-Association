@@ -38,4 +38,10 @@
         <item name="colorAccent">@color/teal_700</item>
     </style>
 
+<!--    <style name="CustomAlertDialog" parent="ThemeOverlay.MaterialComponents.MaterialAlertDialog">-->
+<!--        <item name="materialAlertDialogBackground">@drawable/rounded_dialog_bg</item>-->
+<!--    </style>-->
+
+
+
 </resources>

@@ -19,6 +19,8 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
 import com.bumptech.glide.Glide;
@@ -43,10 +45,7 @@ import retrofit2.Response;
 public class ProfileFragment extends Fragment {
     private ImageView ivProfile;
     private TextView tvName, tvEmail, tvBalance, tvDue;
-    private Button btnEditProfile;
-    private Button btnPaymentHistory;
-    private Button btnSettings;
-    private Button btnLogout;
+    private Button btnPaymentHistory, btnChangePass, btnLogout, btnEditProfile;
     private ActivityResultLauncher<Intent> imagePickerLauncher;
     private ActivityResultLauncher<Intent> editProfileLauncher;
     private Bitmap currentBitmap;
@@ -128,7 +127,7 @@ public class ProfileFragment extends Fragment {
         tvDue = view.findViewById(R.id.tvDue);
         btnEditProfile = view.findViewById(R.id.btnEditProfile);
         btnPaymentHistory = view.findViewById(R.id.btnPaymentHistory);
-        btnSettings = view.findViewById(R.id.btnSettings);
+        btnChangePass = view.findViewById(R.id.btnChangePass);
         btnLogout = view.findViewById(R.id.btnLogout);
         btnTransactionsHistory = view.findViewById(R.id.btnTransactionsHistory);
     }
@@ -250,9 +249,8 @@ public class ProfileFragment extends Fragment {
             Toast.makeText(getContext(), "Payment History clicked", Toast.LENGTH_SHORT).show();
         });
 
-        btnSettings.setOnClickListener(v -> {
-            // TODO: Implement SettingsActivity
-            Toast.makeText(getContext(), "Settings clicked", Toast.LENGTH_SHORT).show();
+        btnChangePass.setOnClickListener(v -> {
+            showChangePasswordDialog();
         });
 
         btnLogout.setOnClickListener(v -> {
@@ -339,5 +337,82 @@ public class ProfileFragment extends Fragment {
             e.printStackTrace();
             Toast.makeText(getContext(), "Failed to save image: " + e.getMessage(), Toast.LENGTH_SHORT).show();
         }
+    }
+
+    private void showChangePasswordDialog() {
+        android.app.AlertDialog.Builder builder = new android.app.AlertDialog.Builder(requireContext());
+        View dialogView = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_change_password, null);
+        builder.setView(dialogView);
+        android.app.AlertDialog dialog = builder.create();
+        dialog.setCancelable(false);
+        dialog.getWindow().setBackgroundDrawable(ContextCompat.getDrawable(requireContext(), R.drawable.rounded_dialog_bg));
+        // Apply rounded corners background
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawable(ContextCompat.getDrawable(requireContext(), R.drawable.rounded_dialog_bg));
+        }
+        dialog.show();
+
+        // Get views
+        com.google.android.material.textfield.TextInputEditText currentPassMet = dialogView.findViewById(R.id.currentPass_met);
+        com.google.android.material.textfield.TextInputEditText newPasswordMet = dialogView.findViewById(R.id.newPassword_met);
+        com.google.android.material.textfield.TextInputEditText confirmPassMet = dialogView.findViewById(R.id.confirmPass_met);
+        Button confirmBtn = dialogView.findViewById(R.id.confirmBtn);
+        Button cancelBtn = dialogView.findViewById(R.id.cancelBtn);
+
+        confirmBtn.setOnClickListener(v -> {
+            String currentPass = currentPassMet.getText() != null ? currentPassMet.getText().toString().trim() : "";
+            String newPass = newPasswordMet.getText() != null ? newPasswordMet.getText().toString().trim() : "";
+            String confirmPass = confirmPassMet.getText() != null ? confirmPassMet.getText().toString().trim() : "";
+
+            if (currentPass.isEmpty() || newPass.isEmpty() || confirmPass.isEmpty()) {
+                Toast.makeText(requireContext(), "All fields are required", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            if (!newPass.equals(confirmPass)) {
+                Toast.makeText(requireContext(), "New passwords do not match", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            if (newPass.length() < 6) {
+                Toast.makeText(requireContext(), "Password must be at least 6 characters", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            // Call API
+            String token = sessionManager.getToken();
+            if (token == null || token.isEmpty()) {
+                Toast.makeText(requireContext(), "Session expired. Please login again.", Toast.LENGTH_SHORT).show();
+                dialog.dismiss();
+                clearLocalDataAndRedirect();
+                return;
+            }
+            String bearerToken = "Bearer " + token;
+            Call<LogoutResponse> call = apiService.changePassword(bearerToken, currentPass, newPass);
+            confirmBtn.setEnabled(false);
+            call.enqueue(new Callback<LogoutResponse>() {
+                @Override
+                public void onResponse(Call<LogoutResponse> call, Response<LogoutResponse> response) {
+                    confirmBtn.setEnabled(true);
+                    if (response.isSuccessful() && response.body() != null) {
+                        LogoutResponse resp = response.body();
+                        if (resp.getStatus() != null && resp.getStatus().equalsIgnoreCase("success")) {
+                            Toast.makeText(requireContext(), "Password changed successfully. Please login again.", Toast.LENGTH_LONG).show();
+                            dialog.dismiss();
+                            clearLocalDataAndRedirect();
+                        } else {
+                            Toast.makeText(requireContext(), resp.getMessage() != null ? resp.getMessage() : "Failed to change password", Toast.LENGTH_SHORT).show();
+                        }
+                    } else {
+                        Toast.makeText(requireContext(), "Failed to change password. Please try again.", Toast.LENGTH_SHORT).show();
+                    }
+                }
+                @Override
+                public void onFailure(Call<LogoutResponse> call, Throwable t) {
+                    confirmBtn.setEnabled(true);
+                    Toast.makeText(requireContext(), "Error: " + t.getMessage(), Toast.LENGTH_SHORT).show();
+                }
+            });
+        });
+
+        cancelBtn.setOnClickListener(v -> dialog.dismiss());
+        dialog.show();
     }
 }

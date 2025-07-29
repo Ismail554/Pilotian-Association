@@ -51,30 +51,45 @@ public class CommitteeAdapter extends RecyclerView.Adapter<CommitteeAdapter.Comm
     @Override
     public void onBindViewHolder(@NonNull CommitteeAdapter.CommitteeViewHolder holder, int position) {
         Datum committee = committees.get(position);
-        CommitteeViewHolder.committeName.setText(committee.getName());
-        CommitteeViewHolder.committeeFather.setText(committee.getDesignation());
-        CommitteeViewHolder.committeePhone.setText(committee.getPhone());
+        holder.committeName.setText(committee.getName());
+        holder.committeeFather.setText(committee.getDesignation());
+        holder.committeePhone.setText(committee.getPhone());
 
         if (committee.getImage() != null) {
             Glide.with(context)
-                    .load(committee.getImage())
+                    .load(committee.getImage().getUrl())
                     .placeholder(R.drawable.ic_profile)
                     .error(R.drawable.ic_profile)
-                    .into(CommitteeViewHolder.ivProfile);
+                    .into(holder.ivProfile);
         } else {
-            CommitteeViewHolder.ivProfile.setImageResource(R.drawable.ic_profile);
+            holder.ivProfile.setImageResource(R.drawable.ic_profile);
         }
 
-        CommitteeViewHolder.btnEdit.setOnClickListener(new View.OnClickListener() {
+        holder.btnEdit.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(context, UpdateCommittee.class);
-                intent.putExtra("committee",committee);
+                intent.putExtra("id", committee.getId());
+                intent.putExtra("name", committee.getName());
+                intent.putExtra("phone", committee.getPhone());
+                intent.putExtra("email", committee.getEmail());
+                intent.putExtra("fatherName", committee.getFatherName());
+                intent.putExtra("motherName", committee.getMotherName());
+                intent.putExtra("designation", committee.getDesignation());
+                intent.putExtra("year", committee.getYear());
+                intent.putExtra("facebookUrl", committee.getFacebookUrl());
+                intent.putExtra("instagramUrl", committee.getInstagramUrl());
+                intent.putExtra("twitterUrl", committee.getTwitterUrl());
+                intent.putExtra("createdAt", committee.getCreatedAt());
+                intent.putExtra("createdAtFormatted", committee.getCreatedAtFormatted());
+                // If you want to pass the image URL:
+                if (committee.getImage() != null && committee.getImage().getUrl() != null) {
+                    intent.putExtra("imageUrl", String.valueOf(committee.getImage().getUrl()));
+                }
                 context.startActivity(intent);
-
             }
         });
-        CommitteeViewHolder.btnDelete.setOnClickListener(new View.OnClickListener() {
+        holder.btnDelete.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 new AlertDialog.Builder(context)
@@ -124,9 +139,9 @@ public class CommitteeAdapter extends RecyclerView.Adapter<CommitteeAdapter.Comm
     }
 
     public static class CommitteeViewHolder extends RecyclerView.ViewHolder {
-        private static ImageView ivProfile;
-        private static TextView committeName, committeeFather, committeePhone, committeeId;
-        private static Button btnEdit, btnDelete;
+        ImageView ivProfile;
+        TextView committeName, committeeFather, committeePhone, committeeId;
+        ImageView btnEdit, btnDelete;
         public CommitteeViewHolder(@NonNull View itemView) {
             super(itemView);
 

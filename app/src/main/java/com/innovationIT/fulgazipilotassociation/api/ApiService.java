@@ -87,7 +87,7 @@ public interface ApiService {
             @Part("rel_with_nomini") RequestBody rel_with_nomini,
             @Part("nomini_identity_no") RequestBody nomini_identity_no,
             @Part("nomini_phone") RequestBody nomini_phone,
-            @Part("password") RequestBody password
+            @Part("memberships[]") RequestBody memberships[]
     );
 
 //    Member Profile
@@ -186,6 +186,7 @@ public interface ApiService {
     @Multipart
     @POST("committee/update")
     Call<UpdateCommitteeResponse> updateCommittee(
+            @Header("Authorization") String token,
             @Part("id") RequestBody id,
             @Part("name") RequestBody name,
             @Part("father_name") RequestBody father_name,
@@ -403,7 +404,7 @@ public interface ApiService {
                                              @Field("id") int id);
     
     @GET("memberships")
-    Call<membershipResponse> fetchMembership(@Header("Authorization") String token);
+    Call<membershipResponse> fetchMembership();
 
     @FormUrlEncoded
     @POST("membership_status_update")
@@ -416,9 +417,6 @@ public interface ApiService {
                                            @Field("id") int id,
                                           @Field("name") String name,
                                           @Field("expiry_time") int expiry_time);
-
-    @POST("assigned_role")
-    Call<LogoutResponse> assignRole(@Header("Authorization") String token);
 
     @FormUrlEncoded
     @POST("role_assign")
@@ -442,6 +440,11 @@ public interface ApiService {
                                        @Field("name") String name,
                                        @Field("bill_amount") int bill_amount,
                                        @Field("expiry_time") int expiry_time);
+    @FormUrlEncoded
+    @POST("change_password")
+    Call<LogoutResponse> changePassword(@Header("Authorization") String token,
+                                        @Field("current_password") String current_password,
+                                        @Field("new_password") String new_password);
 
     
 }

@@ -120,6 +120,7 @@
                     tools:ignore="SpeakableTextPresentCheck" />
             </com.google.android.material.textfield.TextInputLayout>
 
+
             <!-- Photo Upload Section -->
             <com.google.android.material.textview.MaterialTextView
                 android:layout_width="match_parent"
@@ -299,6 +300,34 @@
                     android:importantForAutofill="yes" />
             </com.google.android.material.textfield.TextInputLayout>
 
+            <com.google.android.material.textview.MaterialTextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="8dp"
+                android:text="Membership Information"
+                android:textColor="?attr/colorOnSurface"
+                android:textSize="16sp"
+                app:fontFamily="sans-serif-medium" />
+            <com.google.android.material.textfield.TextInputLayout
+
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="8dp"
+                app:boxStrokeColor="?attr/colorPrimary"
+                android:hint="Select Membership">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/membership_et"
+                    android:background="@drawable/edittext_background"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textPersonName"
+                    android:importantForAutofill="yes" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+
             <!-- Additional Information Section -->
             <com.google.android.material.textview.MaterialTextView
                 android:layout_width="match_parent"
@@ -309,7 +338,6 @@
                 android:textColor="?attr/colorOnSurface"
                 android:textSize="16sp"
                 app:fontFamily="sans-serif-medium" />
-
             <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -364,7 +392,7 @@
 
             <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
+                android:layout_height="56dp"
                 android:layout_marginTop="8dp"
                 android:layout_marginBottom="8dp"
                 android:hint="রক্তের গ্রুপ"
@@ -381,7 +409,7 @@
                     android:clickable="true"
                     android:background="@drawable/edittext_background"
                     android:importantForAutofill="yes"
-                    android:paddingStart="8dp"
+                    android:paddingStart="16dp"
                     tools:ignore="SpeakableTextPresentCheck" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -575,21 +603,21 @@
 
 
 
-            <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:layout_marginBottom="8dp"
-                android:hint="Create a New Password"
-                app:endIconMode="password_toggle">
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etPassword"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/edittext_background"
-                    android:inputType="textPassword" />
-            </com.google.android.material.textfield.TextInputLayout>
+<!--            <com.google.android.material.textfield.TextInputLayout-->
+<!--                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:layout_marginTop="4dp"-->
+<!--                android:layout_marginBottom="8dp"-->
+<!--                android:hint="Create a New Password"-->
+<!--                app:endIconMode="password_toggle">-->
+<!--                <com.google.android.material.textfield.TextInputEditText-->
+<!--                    android:id="@+id/etPassword"-->
+<!--                    android:layout_width="match_parent"-->
+<!--                    android:layout_height="wrap_content"-->
+<!--                    android:background="@drawable/edittext_background"-->
+<!--                    android:inputType="textPassword" />-->
+<!--            </com.google.android.material.textfield.TextInputLayout>-->
 
 
             <!-- Submit Button -->

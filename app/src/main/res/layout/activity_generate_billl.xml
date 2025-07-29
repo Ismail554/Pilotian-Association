@@ -59,14 +59,14 @@
                     android:layout_height="wrap_content"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     android:layout_marginBottom="16dp">
-                    <AutoCompleteTextView
-                        android:id="@+id/memberSearch"
+                    <Spinner
+                        android:id="@+id/memberSpinner"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="Search member"
-                        android:inputType="text"
+                        android:background="@drawable/edittext_background"
                         android:minHeight="48dp"
-                        android:padding="12dp" />
+                        android:padding="12dp"
+                        android:spinnerMode="dropdown" />
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <!-- Date, Month, Year Input Section -->

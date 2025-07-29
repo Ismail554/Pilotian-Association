@@ -20,8 +20,8 @@
             android:layout_width="match_parent"
             android:layout_height="85dp"
             android:paddingTop="26dp"
-            app:titleMarginBottom="4dp"
-            android:visibility="visible" />
+            android:visibility="visible"
+            app:titleMarginBottom="4dp" />
 
         <de.hdodenhof.circleimageview.CircleImageView
             android:id="@+id/profile_IV"
@@ -42,9 +42,9 @@
             android:layout_centerHorizontal="true"
             android:layout_margin="6dp"
             android:text="user name"
+            android:textColor="@color/black"
             android:textSize="20sp"
-            android:textStyle="bold"
-            android:textColor="@color/black" />
+            android:textStyle="bold" />
 
         <com.google.android.material.floatingactionbutton.FloatingActionButton
             android:id="@+id/editBTN"
@@ -52,29 +52,30 @@
             android:layout_height="wrap_content"
             android:layout_alignParentEnd="true"
             android:layout_alignParentRight="true"
+            android:layout_marginTop="160dp"
             android:layout_marginEnd="24dp"
-            android:layout_marginTop="24dp"
-            android:src="@drawable/ic_edit_green"
+            android:src="@drawable/ic_edit"
             app:backgroundTint="@color/white"
-            app:tint="@color/teal_700"
-            app:elevation="6dp" />
+            app:elevation="6dp"
+            app:tint="@color/teal_700" />
     </RelativeLayout>
+
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_below="@id/topBar"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:layout_below="@id/topBar">
 
         <androidx.cardview.widget.CardView
             android:id="@+id/card1"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
             android:layout_marginStart="12dp"
+            android:layout_marginTop="24dp"
             android:layout_marginEnd="12dp"
-            android:layout_marginBottom="16dp"
+            android:layout_marginBottom="52dp"
+            android:backgroundTint="@color/white"
             app:cardCornerRadius="22dp"
-            app:cardElevation="8dp"
-            android:backgroundTint="@color/white">
+            app:cardElevation="8dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -86,12 +87,12 @@
                 <com.google.android.material.textview.MaterialTextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="8dp"
                     android:text="Personal Information"
                     android:textColor="@color/teal_700"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:layout_marginTop="8dp"
-                    android:layout_marginBottom="8dp" />
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
 
                 <!-- Service ID -->
                 <LinearLayout
@@ -99,25 +100,47 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:paddingBottom="2dp">
+
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/italic_variable_wght"
+                        android:paddingStart="4dp"
+                        android:paddingBottom="2dp"
                         android:text="Service ID"
                         android:textColor="#66000000"
-                        android:textSize="13sp"
-                        android:fontFamily="italic_variable_wght"
-                        android:paddingStart="4dp"
-                        android:paddingBottom="2dp"/>
+                        android:textSize="13sp" />
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
                         android:gravity="center_vertical"
+                        android:orientation="horizontal"
                         android:paddingVertical="10dp">
-                        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_service_id" app:tint="@color/blue_800" android:layout_marginEnd="12dp"/>
-                        <TextView android:id="@+id/serviceIdTV" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textSize="18sp" android:textColor="@color/black" android:textStyle="bold"/>
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_marginEnd="12dp"
+                            android:src="@drawable/ic_service_id"
+                            app:tint="@color/teal_700" />
+
+                        <TextView
+                            android:id="@+id/serviceIdTV"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:textColor="@color/black"
+                            android:textSize="18sp"
+                            android:textStyle="normal" />
                     </LinearLayout>
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#22000000" android:layout_marginStart="16dp" android:layout_marginEnd="16dp"/>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:background="#22000000" />
                 </LinearLayout>
 
                 <!-- Name -->
@@ -126,25 +149,47 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:paddingBottom="2dp">
+
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/italic_variable_wght"
+                        android:paddingStart="4dp"
+                        android:paddingBottom="2dp"
                         android:text="Name"
                         android:textColor="#66000000"
-                        android:textSize="13sp"
-                        android:fontFamily="italic_variable_wght"
-                        android:paddingStart="4dp"
-                        android:paddingBottom="2dp"/>
+                        android:textSize="13sp" />
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
                         android:gravity="center_vertical"
+                        android:orientation="horizontal"
                         android:paddingVertical="10dp">
-                        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_sup_person" app:tint="@color/blue_800" android:layout_marginEnd="12dp"/>
-                        <TextView android:id="@+id/nameTV" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textSize="18sp" android:textColor="@color/black" android:textStyle="bold"/>
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_marginEnd="12dp"
+                            android:src="@drawable/ic_sup_person"
+                            app:tint="@color/teal_700" />
+
+                        <TextView
+                            android:id="@+id/nameTV"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:textColor="@color/black"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
                     </LinearLayout>
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#22000000" android:layout_marginStart="16dp" android:layout_marginEnd="16dp"/>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:background="#22000000" />
                 </LinearLayout>
 
                 <!-- Father Name -->
@@ -153,25 +198,47 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:paddingBottom="2dp">
+
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/italic_variable_wght"
+                        android:paddingStart="4dp"
+                        android:paddingBottom="2dp"
                         android:text="Father Name"
                         android:textColor="#66000000"
-                        android:textSize="13sp"
-                        android:fontFamily="italic_variable_wght"
-                        android:paddingStart="4dp"
-                        android:paddingBottom="2dp"/>
+                        android:textSize="13sp" />
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
                         android:gravity="center_vertical"
+                        android:orientation="horizontal"
                         android:paddingVertical="10dp">
-                        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_man" app:tint="@color/blue_800" android:layout_marginEnd="12dp"/>
-                        <TextView android:id="@+id/fatherTV" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textSize="18sp" android:textColor="@color/black" android:textStyle="bold"/>
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_marginEnd="12dp"
+                            android:src="@drawable/ic_father"
+                            app:tint="@color/teal_700" />
+
+                        <TextView
+                            android:id="@+id/fatherTV"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:textColor="@color/black"
+                            android:textSize="18sp"
+                            android:textStyle="normal" />
                     </LinearLayout>
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#22000000" android:layout_marginStart="16dp" android:layout_marginEnd="16dp"/>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:background="#22000000" />
                 </LinearLayout>
 
                 <!-- Mother Name -->
@@ -180,25 +247,47 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:paddingBottom="2dp">
+
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/italic_variable_wght"
+                        android:paddingStart="4dp"
+                        android:paddingBottom="2dp"
                         android:text="Mother Name"
                         android:textColor="#66000000"
-                        android:textSize="13sp"
-                        android:fontFamily="italic_variable_wght"
-                        android:paddingStart="4dp"
-                        android:paddingBottom="2dp"/>
+                        android:textSize="13sp" />
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
                         android:gravity="center_vertical"
+                        android:orientation="horizontal"
                         android:paddingVertical="10dp">
-                        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_mother" app:tint="@color/blue_800" android:layout_marginEnd="12dp"/>
-                        <TextView android:id="@+id/motherTV" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textSize="18sp" android:textColor="@color/black" android:textStyle="bold"/>
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_marginEnd="12dp"
+                            android:src="@drawable/ic_mother"
+                            app:tint="@color/teal_700" />
+
+                        <TextView
+                            android:id="@+id/motherTV"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:textColor="@color/black"
+                            android:textSize="18sp"
+                            android:textStyle="normal" />
                     </LinearLayout>
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#22000000" android:layout_marginStart="16dp" android:layout_marginEnd="16dp"/>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:background="#22000000" />
                 </LinearLayout>
 
                 <!-- Date of Birth -->
@@ -207,25 +296,47 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:paddingBottom="2dp">
+
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/italic_variable_wght"
+                        android:paddingStart="4dp"
+                        android:paddingBottom="2dp"
                         android:text="Date of Birth"
                         android:textColor="#66000000"
-                        android:textSize="13sp"
-                        android:fontFamily="italic_variable_wght"
-                        android:paddingStart="4dp"
-                        android:paddingBottom="2dp"/>
+                        android:textSize="13sp" />
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
                         android:gravity="center_vertical"
+                        android:orientation="horizontal"
                         android:paddingVertical="10dp">
-                        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_calender" app:tint="@color/blue_800" android:layout_marginEnd="12dp"/>
-                        <TextView android:id="@+id/dobTV" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textSize="18sp" android:textColor="@color/black" android:textStyle="bold"/>
+
+                        <ImageView
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:layout_marginEnd="12dp"
+                            android:src="@drawable/ic_calender"
+                            app:tint="@color/teal_700" />
+
+                        <TextView
+                            android:id="@+id/dobTV"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_weight="1"
+                            android:textColor="@color/black"
+                            android:textSize="18sp"
+                            android:textStyle="normal" />
                     </LinearLayout>
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#22000000" android:layout_marginStart="16dp" android:layout_marginEnd="16dp"/>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:background="#22000000" />
                 </LinearLayout>
 
                 <!-- Gender -->
@@ -234,62 +345,106 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:paddingBottom="2dp">
+
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/italic_variable_wght"
+                        android:paddingStart="4dp"
+                        android:paddingBottom="2dp"
                         android:text="Gender"
                         android:textColor="#66000000"
-                        android:textSize="13sp"
-                        android:fontFamily="italic_variable_wght"
-                        android:paddingStart="4dp"
-                        android:paddingBottom="2dp"/>
+                        android:textSize="13sp" />
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
                         android:gravity="center_vertical"
+                        android:orientation="horizontal"
                         android:paddingVertical="10dp">
-                        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_gender" app:tint="@color/blue_800" android:layout_marginEnd="12dp"/>
-                        <TextView android:id="@+id/genderTV" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textSize="18sp" android:textColor="@color/black" android:textStyle="bold"/>
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_marginEnd="12dp"
+                            android:src="@drawable/ic_gender"
+                            app:tint="@color/teal_700" />
+
+                        <TextView
+                            android:id="@+id/genderTV"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:textColor="@color/black"
+                            android:textSize="18sp"
+                            android:textStyle="normal" />
                     </LinearLayout>
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#22000000" android:layout_marginStart="16dp" android:layout_marginEnd="16dp"/>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:background="#22000000" />
                 </LinearLayout>
 
                 <!-- Present Address -->
                 <com.google.android.material.textview.MaterialTextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="8dp"
                     android:text="Contact Information"
                     android:textColor="@color/teal_700"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:layout_marginTop="16dp"
-                    android:layout_marginBottom="8dp" />
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:paddingBottom="2dp">
+
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/italic_variable_wght"
+                        android:paddingStart="4dp"
+                        android:paddingBottom="2dp"
                         android:text="Present Address"
                         android:textColor="#66000000"
-                        android:textSize="13sp"
-                        android:fontFamily="italic_variable_wght"
-                        android:paddingStart="4dp"
-                        android:paddingBottom="2dp"/>
+                        android:textSize="13sp" />
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
                         android:gravity="center_vertical"
+                        android:orientation="horizontal"
                         android:paddingVertical="10dp">
-                        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_home" app:tint="@color/teal_700" android:layout_marginEnd="12dp"/>
-                        <TextView android:id="@+id/presentAddressTV" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textSize="18sp" android:textColor="@color/black" android:textStyle="bold"/>
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_marginEnd="12dp"
+                            android:src="@drawable/ic_home"
+                            app:tint="@color/teal_700" />
+
+                        <TextView
+                            android:id="@+id/presentAddressTV"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:textColor="@color/black"
+                            android:textSize="18sp"
+                            android:textStyle="normal" />
                     </LinearLayout>
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#22000000" android:layout_marginStart="16dp" android:layout_marginEnd="16dp"/>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:background="#22000000" />
                 </LinearLayout>
 
                 <!-- Permanent Address -->
@@ -298,25 +453,47 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:paddingBottom="2dp">
+
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/italic_variable_wght"
+                        android:paddingStart="4dp"
+                        android:paddingBottom="2dp"
                         android:text="Permanent Address"
                         android:textColor="#66000000"
-                        android:textSize="13sp"
-                        android:fontFamily="italic_variable_wght"
-                        android:paddingStart="4dp"
-                        android:paddingBottom="2dp"/>
+                        android:textSize="13sp" />
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
                         android:gravity="center_vertical"
+                        android:orientation="horizontal"
                         android:paddingVertical="10dp">
-                        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_home" app:tint="@color/teal_700" android:layout_marginEnd="12dp"/>
-                        <TextView android:id="@+id/permanentAddressTV" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textSize="18sp" android:textColor="@color/black" android:textStyle="bold"/>
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_marginEnd="12dp"
+                            android:src="@drawable/ic_home"
+                            app:tint="@color/teal_700" />
+
+                        <TextView
+                            android:id="@+id/permanentAddressTV"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:textColor="@color/black"
+                            android:textSize="18sp"
+                            android:textStyle="normal" />
                     </LinearLayout>
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#22000000" android:layout_marginStart="16dp" android:layout_marginEnd="16dp"/>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:background="#22000000" />
                 </LinearLayout>
 
                 <!-- Phone -->
@@ -325,25 +502,47 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:paddingBottom="2dp">
+
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/italic_variable_wght"
+                        android:paddingStart="4dp"
+                        android:paddingBottom="2dp"
                         android:text="Phone"
                         android:textColor="#66000000"
-                        android:textSize="13sp"
-                        android:fontFamily="italic_variable_wght"
-                        android:paddingStart="4dp"
-                        android:paddingBottom="2dp"/>
+                        android:textSize="13sp" />
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
                         android:gravity="center_vertical"
+                        android:orientation="horizontal"
                         android:paddingVertical="10dp">
-                        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_phone" app:tint="@color/blue_800" android:layout_marginEnd="12dp"/>
-                        <TextView android:id="@+id/phoneTV" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textSize="18sp" android:textColor="@color/black" android:textStyle="bold"/>
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_marginEnd="12dp"
+                            android:src="@drawable/ic_phone"
+                            app:tint="@color/teal_700" />
+
+                        <TextView
+                            android:id="@+id/phoneTV"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:textColor="@color/black"
+                            android:textSize="18sp"
+                            android:textStyle="normal" />
                     </LinearLayout>
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#22000000" android:layout_marginStart="16dp" android:layout_marginEnd="16dp"/>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:background="#22000000" />
                 </LinearLayout>
 
                 <!-- Emergency Phone -->
@@ -352,25 +551,47 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:paddingBottom="2dp">
+
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/italic_variable_wght"
+                        android:paddingStart="4dp"
+                        android:paddingBottom="2dp"
                         android:text="Emergency Phone"
                         android:textColor="#66000000"
-                        android:textSize="13sp"
-                        android:fontFamily="italic_variable_wght"
-                        android:paddingStart="4dp"
-                        android:paddingBottom="2dp"/>
+                        android:textSize="13sp" />
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
                         android:gravity="center_vertical"
+                        android:orientation="horizontal"
                         android:paddingVertical="10dp">
-                        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_phone" app:tint="@color/blue_800" android:layout_marginEnd="12dp"/>
-                        <TextView android:id="@+id/emergencyPhoneTV" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textSize="18sp" android:textColor="@color/black" android:textStyle="bold"/>
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_marginEnd="12dp"
+                            android:src="@drawable/ic_phone"
+                            app:tint="@color/teal_700" />
+
+                        <TextView
+                            android:id="@+id/emergencyPhoneTV"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:textColor="@color/black"
+                            android:textSize="18sp"
+                            android:textStyle="normal" />
                     </LinearLayout>
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#22000000" android:layout_marginStart="16dp" android:layout_marginEnd="16dp"/>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:background="#22000000" />
                 </LinearLayout>
 
                 <!-- Email -->
@@ -379,62 +600,106 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:paddingBottom="2dp">
+
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/italic_variable_wght"
+                        android:paddingStart="4dp"
+                        android:paddingBottom="2dp"
                         android:text="Email"
                         android:textColor="#66000000"
-                        android:textSize="13sp"
-                        android:fontFamily="italic_variable_wght"
-                        android:paddingStart="4dp"
-                        android:paddingBottom="2dp"/>
+                        android:textSize="13sp" />
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
                         android:gravity="center_vertical"
+                        android:orientation="horizontal"
                         android:paddingVertical="10dp">
-                        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/baseline_email_24" app:tint="@color/blue_800" android:layout_marginEnd="12dp"/>
-                        <TextView android:id="@+id/emailTV" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textSize="18sp" android:textColor="@color/black" android:textStyle="bold"/>
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_marginEnd="12dp"
+                            android:src="@drawable/baseline_email_24"
+                            app:tint="@color/teal_700" />
+
+                        <TextView
+                            android:id="@+id/emailTV"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:textColor="@color/black"
+                            android:textSize="18sp"
+                            android:textStyle="normal" />
                     </LinearLayout>
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#22000000" android:layout_marginStart="16dp" android:layout_marginEnd="16dp"/>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:background="#22000000" />
                 </LinearLayout>
 
                 <!-- NID or Birth Certificate ID -->
                 <com.google.android.material.textview.MaterialTextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="8dp"
                     android:text="Identification"
                     android:textColor="@color/teal_700"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:layout_marginTop="16dp"
-                    android:layout_marginBottom="8dp" />
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:paddingBottom="2dp">
+
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/italic_variable_wght"
+                        android:paddingStart="4dp"
+                        android:paddingBottom="2dp"
                         android:text="NID or Birth Certificate ID"
                         android:textColor="#66000000"
-                        android:textSize="13sp"
-                        android:fontFamily="italic_variable_wght"
-                        android:paddingStart="4dp"
-                        android:paddingBottom="2dp"/>
+                        android:textSize="13sp" />
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
                         android:gravity="center_vertical"
+                        android:orientation="horizontal"
                         android:paddingVertical="10dp">
-                        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_nid" app:tint="@color/blue_800" android:layout_marginEnd="12dp"/>
-                        <TextView android:id="@+id/nidTV" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textSize="18sp" android:textColor="@color/black" android:textStyle="bold"/>
+
+                        <ImageView
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:layout_marginEnd="12dp"
+                            android:src="@drawable/ic_nid"
+                            app:tint="@color/teal_700" />
+
+                        <TextView
+                            android:id="@+id/nidTV"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:textColor="@color/black"
+                            android:textSize="18sp"
+                            android:textStyle="normal" />
                     </LinearLayout>
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#22000000" android:layout_marginStart="16dp" android:layout_marginEnd="16dp"/>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:background="#22000000" />
                 </LinearLayout>
 
                 <!-- Blood Group -->
@@ -443,99 +708,165 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:paddingBottom="2dp">
+
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/italic_variable_wght"
+                        android:paddingStart="4dp"
+                        android:paddingBottom="2dp"
                         android:text="Blood Group"
                         android:textColor="#66000000"
-                        android:textSize="13sp"
-                        android:fontFamily="italic_variable_wght"
-                        android:paddingStart="4dp"
-                        android:paddingBottom="2dp"/>
+                        android:textSize="13sp" />
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
                         android:gravity="center_vertical"
+                        android:orientation="horizontal"
                         android:paddingVertical="10dp">
-                        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_blood" app:tint="@color/blue_800" android:layout_marginEnd="12dp"/>
-                        <TextView android:id="@+id/bloodGroupTV" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textSize="18sp" android:textColor="@color/black" android:textStyle="bold"/>
+
+                        <ImageView
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:layout_marginEnd="12dp"
+                            android:src="@drawable/ic_blood"
+                            app:tint="@color/teal_700" />
+
+                        <TextView
+                            android:id="@+id/bloodGroupTV"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:textColor="@color/black"
+                            android:textSize="18sp"
+                            android:textStyle="normal" />
                     </LinearLayout>
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#22000000" android:layout_marginStart="16dp" android:layout_marginEnd="16dp"/>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:background="#22000000" />
                 </LinearLayout>
 
                 <!-- Educational Qualification -->
                 <com.google.android.material.textview.MaterialTextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="8dp"
                     android:text="Education"
                     android:textColor="@color/teal_700"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:layout_marginTop="16dp"
-                    android:layout_marginBottom="8dp" />
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:paddingBottom="2dp">
+
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/italic_variable_wght"
+                        android:paddingStart="4dp"
+                        android:paddingBottom="2dp"
                         android:text="Educational Qualification"
                         android:textColor="#66000000"
-                        android:textSize="13sp"
-                        android:fontFamily="italic_variable_wght"
-                        android:paddingStart="4dp"
-                        android:paddingBottom="2dp"/>
+                        android:textSize="13sp" />
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
                         android:gravity="center_vertical"
+                        android:orientation="horizontal"
                         android:paddingVertical="10dp">
-                        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_school" app:tint="@color/teal_700" android:layout_marginEnd="12dp"/>
-                        <TextView android:id="@+id/educationTV" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textSize="18sp" android:textColor="@color/black" android:textStyle="bold"/>
+
+                        <ImageView
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:layout_marginEnd="12dp"
+                            android:src="@drawable/ic_school"
+                            app:tint="@color/teal_700" />
+
+                        <TextView
+                            android:id="@+id/educationTV"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:textColor="@color/black"
+                            android:textSize="18sp"
+                            android:textStyle="normal" />
                     </LinearLayout>
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#22000000" android:layout_marginStart="16dp" android:layout_marginEnd="16dp"/>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:background="#22000000" />
                 </LinearLayout>
 
                 <!-- Company Name -->
                 <com.google.android.material.textview.MaterialTextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="8dp"
                     android:text="Company"
                     android:textColor="@color/teal_700"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:layout_marginTop="16dp"
-                    android:layout_marginBottom="8dp" />
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:paddingBottom="2dp">
+
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/italic_variable_wght"
+                        android:paddingStart="4dp"
+                        android:paddingBottom="2dp"
                         android:text="Company Name"
                         android:textColor="#66000000"
-                        android:textSize="13sp"
-                        android:fontFamily="italic_variable_wght"
-                        android:paddingStart="4dp"
-                        android:paddingBottom="2dp"/>
+                        android:textSize="13sp" />
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
                         android:gravity="center_vertical"
+                        android:orientation="horizontal"
                         android:paddingVertical="10dp">
-                        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_business" app:tint="@color/teal_700" android:layout_marginEnd="12dp"/>
-                        <TextView android:id="@+id/companyNameTV" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textSize="18sp" android:textColor="@color/black" android:textStyle="bold"/>
+
+                        <ImageView
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:layout_marginEnd="12dp"
+                            android:src="@drawable/ic_business"
+                            app:tint="@color/teal_700" />
+
+                        <TextView
+                            android:id="@+id/companyNameTV"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:textColor="@color/black"
+                            android:textSize="18sp"
+                            android:textStyle="normal" />
                     </LinearLayout>
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#22000000" android:layout_marginStart="16dp" android:layout_marginEnd="16dp"/>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:background="#22000000" />
                 </LinearLayout>
 
                 <!-- Company Address -->
@@ -544,25 +875,47 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:paddingBottom="2dp">
+
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/italic_variable_wght"
+                        android:paddingStart="4dp"
+                        android:paddingBottom="2dp"
                         android:text="Company Address"
                         android:textColor="#66000000"
-                        android:textSize="13sp"
-                        android:fontFamily="italic_variable_wght"
-                        android:paddingStart="4dp"
-                        android:paddingBottom="2dp"/>
+                        android:textSize="13sp" />
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
                         android:gravity="center_vertical"
+                        android:orientation="horizontal"
                         android:paddingVertical="10dp">
-                        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_home" app:tint="@color/teal_700" android:layout_marginEnd="12dp"/>
-                        <TextView android:id="@+id/companyAddressTV" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textSize="18sp" android:textColor="@color/black" android:textStyle="bold"/>
+
+                        <ImageView
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:layout_marginEnd="12dp"
+                            android:src="@drawable/ic_home"
+                            app:tint="@color/teal_700" />
+
+                        <TextView
+                            android:id="@+id/companyAddressTV"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:textColor="@color/black"
+                            android:textSize="18sp"
+                            android:textStyle="normal" />
                     </LinearLayout>
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#22000000" android:layout_marginStart="16dp" android:layout_marginEnd="16dp"/>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:background="#22000000" />
                 </LinearLayout>
 
                 <!-- Designation -->
@@ -571,25 +924,47 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:paddingBottom="2dp">
+
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/italic_variable_wght"
+                        android:paddingStart="4dp"
+                        android:paddingBottom="2dp"
                         android:text="Designation"
                         android:textColor="#66000000"
-                        android:textSize="13sp"
-                        android:fontFamily="italic_variable_wght"
-                        android:paddingStart="4dp"
-                        android:paddingBottom="2dp"/>
+                        android:textSize="13sp" />
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
                         android:gravity="center_vertical"
+                        android:orientation="horizontal"
                         android:paddingVertical="10dp">
-                        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_designation" app:tint="@color/teal_700" android:layout_marginEnd="12dp"/>
-                        <TextView android:id="@+id/designationTV" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textSize="18sp" android:textColor="@color/black" android:textStyle="bold"/>
+
+                        <ImageView
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:layout_marginEnd="12dp"
+                            android:src="@drawable/ic_designation"
+                            app:tint="@color/teal_700" />
+
+                        <TextView
+                            android:id="@+id/designationTV"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:textColor="@color/black"
+                            android:textSize="18sp"
+                            android:textStyle="normal" />
                     </LinearLayout>
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#22000000" android:layout_marginStart="16dp" android:layout_marginEnd="16dp"/>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:background="#22000000" />
                 </LinearLayout>
 
                 <!-- Probashi -->
@@ -598,62 +973,106 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:paddingBottom="2dp">
+
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/italic_variable_wght"
+                        android:paddingStart="4dp"
+                        android:paddingBottom="2dp"
                         android:text="Probashi"
                         android:textColor="#66000000"
-                        android:textSize="13sp"
-                        android:fontFamily="italic_variable_wght"
-                        android:paddingStart="4dp"
-                        android:paddingBottom="2dp"/>
+                        android:textSize="13sp" />
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
                         android:gravity="center_vertical"
+                        android:orientation="horizontal"
                         android:paddingVertical="10dp">
-                        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_group" app:tint="@color/teal_700" android:layout_marginEnd="12dp"/>
-                        <TextView android:id="@+id/probashiTV" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textSize="18sp" android:textColor="@color/black" android:textStyle="bold"/>
+
+                        <ImageView
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:layout_marginEnd="12dp"
+                            android:src="@drawable/ic_group"
+                            app:tint="@color/teal_700" />
+
+                        <TextView
+                            android:id="@+id/probashiTV"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:textColor="@color/black"
+                            android:textSize="18sp"
+                            android:textStyle="normal" />
                     </LinearLayout>
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#22000000" android:layout_marginStart="16dp" android:layout_marginEnd="16dp"/>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:background="#22000000" />
                 </LinearLayout>
 
                 <!-- Nominee Name -->
                 <com.google.android.material.textview.MaterialTextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="8dp"
                     android:text="Nominee"
                     android:textColor="@color/teal_700"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:layout_marginTop="16dp"
-                    android:layout_marginBottom="8dp" />
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:paddingBottom="2dp">
+
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/italic_variable_wght"
+                        android:paddingStart="4dp"
+                        android:paddingBottom="2dp"
                         android:text="Nominee Name"
                         android:textColor="#66000000"
-                        android:textSize="13sp"
-                        android:fontFamily="italic_variable_wght"
-                        android:paddingStart="4dp"
-                        android:paddingBottom="2dp"/>
+                        android:textSize="13sp" />
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
                         android:gravity="center_vertical"
+                        android:orientation="horizontal"
                         android:paddingVertical="10dp">
-                        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_sup_person" app:tint="@color/blue_800" android:layout_marginEnd="12dp"/>
-                        <TextView android:id="@+id/nomineeNameTV" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textSize="18sp" android:textColor="@color/black" android:textStyle="bold"/>
+
+                        <ImageView
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:layout_marginEnd="12dp"
+                            android:src="@drawable/ic_sup_person"
+                            app:tint="@color/teal_700" />
+
+                        <TextView
+                            android:id="@+id/nomineeNameTV"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:textColor="@color/black"
+                            android:textSize="18sp"
+                            android:textStyle="normal" />
                     </LinearLayout>
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#22000000" android:layout_marginStart="16dp" android:layout_marginEnd="16dp"/>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:background="#22000000" />
                 </LinearLayout>
 
                 <!-- Relation with Nominee -->
@@ -662,37 +1081,47 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:paddingBottom="2dp">
+
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/italic_variable_wght"
+                        android:paddingStart="4dp"
+                        android:paddingBottom="2dp"
                         android:text="Relation with Nominee"
                         android:textColor="#66000000"
-                        android:textSize="13sp"
-                        android:fontFamily="italic_variable_wght"
-                        android:paddingStart="4dp"
-                        android:paddingBottom="2dp"/>
+                        android:textSize="13sp" />
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
                         android:gravity="center_vertical"
+                        android:orientation="horizontal"
                         android:paddingVertical="10dp">
-                    <ImageView 
-                        android:layout_width="28dp" 
-                        android:layout_height="28dp" 
-                        android:src="@drawable/ic_group" 
-                        app:tint="@color/teal_700" 
-                        android:layout_marginEnd="12dp"/>
-                    <TextView 
-                    android:id="@+id/nomineeRelationTV" 
-                    android:layout_width="0dp" 
-                    android:layout_height="wrap_content" 
-                    android:layout_weight="1" 
-                    android:textSize="18sp" 
-                    android:textColor="@color/black" 
-                    android:textStyle="bold"/>
+
+                        <ImageView
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:layout_marginEnd="12dp"
+                            android:src="@drawable/ic_group"
+                            app:tint="@color/teal_700" />
+
+                        <TextView
+                            android:id="@+id/nomineeRelationTV"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:textColor="@color/black"
+                            android:textSize="18sp"
+                            android:textStyle="normal" />
                     </LinearLayout>
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#22000000" android:layout_marginStart="16dp" android:layout_marginEnd="16dp"/>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:background="#22000000" />
                 </LinearLayout>
 
                 <!-- Nominee NID -->
@@ -701,25 +1130,47 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:paddingBottom="2dp">
+
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/italic_variable_wght"
+                        android:paddingStart="4dp"
+                        android:paddingBottom="2dp"
                         android:text="Nominee NID"
                         android:textColor="#66000000"
-                        android:textSize="13sp"
-                        android:fontFamily="italic_variable_wght"
-                        android:paddingStart="4dp"
-                        android:paddingBottom="2dp"/>
+                        android:textSize="13sp" />
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
                         android:gravity="center_vertical"
+                        android:orientation="horizontal"
                         android:paddingVertical="10dp">
-                        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_nid" app:tint="@color/blue_800" android:layout_marginEnd="12dp"/>
-                        <TextView android:id="@+id/nomineeNidTV" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textSize="18sp" android:textColor="@color/black" android:textStyle="bold"/>
+
+                        <ImageView
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:layout_marginEnd="12dp"
+                            android:src="@drawable/ic_nid"
+                            app:tint="@color/teal_700" />
+
+                        <TextView
+                            android:id="@+id/nomineeNidTV"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:textColor="@color/black"
+                            android:textSize="18sp"
+                            android:textStyle="normal" />
                     </LinearLayout>
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#22000000" android:layout_marginStart="16dp" android:layout_marginEnd="16dp"/>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:background="#22000000" />
                 </LinearLayout>
 
                 <!-- Nominee Phone -->
@@ -728,25 +1179,47 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:paddingBottom="2dp">
+
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/italic_variable_wght"
+                        android:paddingStart="4dp"
+                        android:paddingBottom="2dp"
                         android:text="Nominee Phone"
                         android:textColor="#66000000"
-                        android:textSize="13sp"
-                        android:fontFamily="italic_variable_wght"
-                        android:paddingStart="4dp"
-                        android:paddingBottom="2dp"/>
+                        android:textSize="13sp" />
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
                         android:gravity="center_vertical"
+                        android:orientation="horizontal"
                         android:paddingVertical="10dp">
-                        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_phone" app:tint="@color/blue_800" android:layout_marginEnd="12dp"/>
-                        <TextView android:id="@+id/nomineePhoneTV" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textSize="18sp" android:textColor="@color/black" android:textStyle="bold"/>
+
+                        <ImageView
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:layout_marginEnd="12dp"
+                            android:src="@drawable/ic_phone"
+                            app:tint="@color/teal_700" />
+
+                        <TextView
+                            android:id="@+id/nomineePhoneTV"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:textColor="@color/black"
+                            android:textSize="18sp"
+                            android:textStyle="normal" />
                     </LinearLayout>
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#22000000" android:layout_marginStart="16dp" android:layout_marginEnd="16dp"/>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:background="#22000000" />
                 </LinearLayout>
 
             </LinearLayout>

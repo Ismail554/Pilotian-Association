@@ -1,5 +1,6 @@
 package com.innovationIT.fulgazipilotassociation.activity;
 
+import android.app.DatePickerDialog;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Bitmap;
@@ -9,6 +10,8 @@ import android.os.Bundle;
 import android.provider.MediaStore;
 import android.text.TextUtils;
 import android.view.MenuItem;
+import android.widget.ArrayAdapter;
+import android.widget.AutoCompleteTextView;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -31,6 +34,8 @@ import com.innovationIT.fulgazipilotassociation.utils.SessionManager;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.util.Calendar;
+import java.util.concurrent.atomic.AtomicReference;
 
 import okhttp3.MediaType;
 import okhttp3.MultipartBody;
@@ -38,13 +43,14 @@ import okhttp3.RequestBody;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
+import com.bumptech.glide.Glide;
 
 public class EditMemberProfile extends AppCompatActivity {
     private TextInputEditText serviceIdET, nameET, fatherET, motherET, presentAddressET, permanentAddressET, 
                                phoneET, emergencyPhoneET, emailET, nidET, educationET, companyNameET, 
-                               companyAddressET, designationET, nomineeNameET, nomineeRelationET, nomineeNidET, nomineePhoneET,
-                               genderET, bloodGroupET, probashiET;
-    private TextView dobTV;
+                               companyAddressET, designationET, nomineeNameET, nomineeRelationET, nomineeNidET, nomineePhoneET;
+    private AutoCompleteTextView bloodGroupET, probashiET, genderET;
+    private TextInputEditText dobET;
     private ImageView profileIV;
     private MaterialButton saveBtn;
     private com.innovationIT.fulgazipilotassociation.member_model.Datum memberProfile;
@@ -53,6 +59,8 @@ public class EditMemberProfile extends AppCompatActivity {
     private ApiService apiService;
     private ActivityResultLauncher<Intent> imagePickerLauncher;
     private Bitmap selectedImageBitmap;
+    private AtomicReference<Integer> is_expatic = new AtomicReference<>();
+    private ImageView cameraIcon;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -68,11 +76,18 @@ public class EditMemberProfile extends AppCompatActivity {
         }
 
         initializeViews();
+        setupDropdowns(); // Move this up to set up dropdowns immediately
         setupImagePicker();
         setupListeners();
         setupSessionManager();
         getProfileData();
         populateFields();
+        
+        // Test dropdown setup
+        android.util.Log.d("EditMemberProfile", "Testing dropdown setup...");
+        android.util.Log.d("EditMemberProfile", "Gender field: " + (genderET != null ? "OK" : "NULL"));
+        android.util.Log.d("EditMemberProfile", "Blood group field: " + (bloodGroupET != null ? "OK" : "NULL"));
+        android.util.Log.d("EditMemberProfile", "Probashi field: " + (probashiET != null ? "OK" : "NULL"));
     }
 
     private void setupSessionManager() {
@@ -97,9 +112,19 @@ public class EditMemberProfile extends AppCompatActivity {
             nameET.setText(memberProfile.getName() != null ? memberProfile.getName() : "");
             fatherET.setText(memberProfile.getFatherName() != null ? memberProfile.getFatherName() : "");
             motherET.setText(memberProfile.getMotherName() != null ? memberProfile.getMotherName() : "");
-            genderET.setText(memberProfile.getGender() != null ? memberProfile.getGender() : "");
-            dobTV.setText(memberProfile.getDob() != null ? memberProfile.getDob() : "");
-            bloodGroupET.setText(memberProfile.getBloodGroup() != null ? memberProfile.getBloodGroup().toString() : "");
+            
+            // Gender field
+            String genderValue = memberProfile.getGender() != null ? memberProfile.getGender() : "";
+            genderET.setText(genderValue);
+            android.util.Log.d("EditMemberProfile", "Populating gender: " + genderValue);
+            
+            dobET.setText(memberProfile.getDob() != null ? memberProfile.getDob() : "");
+            
+            // Blood group field
+            String bloodGroupValue = memberProfile.getBloodGroup() != null ? memberProfile.getBloodGroup().toString() : "";
+            bloodGroupET.setText(bloodGroupValue);
+            android.util.Log.d("EditMemberProfile", "Populating blood group: " + bloodGroupValue);
+            
             emailET.setText(memberProfile.getEmail() != null ? memberProfile.getEmail().toString() : "");
             phoneET.setText(memberProfile.getPhone() != null ? memberProfile.getPhone() : "");
             emergencyPhoneET.setText(memberProfile.getEmergencyPhone() != null ? memberProfile.getEmergencyPhone() : "");
@@ -113,7 +138,11 @@ public class EditMemberProfile extends AppCompatActivity {
             companyNameET.setText(memberProfile.getCompanyOrBusinessName() != null ? memberProfile.getCompanyOrBusinessName() : "");
             companyAddressET.setText(memberProfile.getCompanyOrBusinessAddress() != null ? memberProfile.getCompanyOrBusinessAddress() : "");
             designationET.setText(memberProfile.getDesignation() != null ? memberProfile.getDesignation() : "");
-            probashiET.setText(memberProfile.getIsExpatic() != null ? (memberProfile.getIsExpatic() == 1 ? "Yes" : "No") : "");
+            
+            // Expatriate field
+            String expatriateValue = memberProfile.getIsExpatic() != null ? (memberProfile.getIsExpatic() == 1 ? "Yes" : "No") : "";
+            probashiET.setText(expatriateValue);
+            android.util.Log.d("EditMemberProfile", "Populating expatriate: " + expatriateValue);
 
             // Nominee Info
             nomineeNameET.setText(memberProfile.getNominiName() != null ? memberProfile.getNominiName() : "");
@@ -123,6 +152,18 @@ public class EditMemberProfile extends AppCompatActivity {
 
             // NID
             nidET.setText(memberProfile.getNidOrBirthOrPassNo() != null ? memberProfile.getNidOrBirthOrPassNo() : "");
+
+            // Profile Image
+            String imageUrl = String.valueOf(memberProfile.getImage().getUrl()); // Adjust this getter as per your model
+            if (memberProfile.getImage() != null) {
+                Glide.with(this)
+                    .load(imageUrl)
+                    .placeholder(R.drawable.ic_profile)
+                    .error(R.drawable.ic_profile)
+                    .into(profileIV);
+            } else {
+                profileIV.setImageResource(R.drawable.ic_profile);
+            }
         }
     }
 
@@ -147,9 +188,15 @@ public class EditMemberProfile extends AppCompatActivity {
     }
 
     private void setupListeners() {
-        profileIV.setOnClickListener(v -> {
-            Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
-            imagePickerLauncher.launch(intent);
+        profileIV.setOnClickListener(v -> openImagePicker());
+        cameraIcon.setOnClickListener(v -> openImagePicker());
+
+        // Setup date picker for DOB
+        dobET.setOnClickListener(v -> showDatePickerDialog());
+        dobET.setOnFocusChangeListener((v, hasFocus) -> {
+            if (hasFocus) {
+                showDatePickerDialog();
+            }
         });
 
         saveBtn.setOnClickListener(v -> {
@@ -159,6 +206,64 @@ public class EditMemberProfile extends AppCompatActivity {
                 showToast("Please fill in all required fields.");
             }
         });
+    }
+
+    private void setupDropdowns() {
+        android.util.Log.d("EditMemberProfile", "Setting up dropdowns...");
+        
+        // Setup gender dropdown - exactly like RegisterActivity
+        ArrayAdapter<CharSequence> genderAdapter = ArrayAdapter.createFromResource(
+                this,
+                R.array.Gender,
+                android.R.layout.simple_dropdown_item_1line
+        );
+        genderET.setAdapter(genderAdapter);
+        genderET.setOnItemClickListener((parent, view, position, id) -> {
+            String selectedGender = parent.getItemAtPosition(position).toString();
+            genderET.setText(selectedGender, false); // Set selected value
+            android.util.Log.d("EditMemberProfile", "Gender selected: " + selectedGender);
+        });
+
+        // Setup blood group dropdown - exactly like RegisterActivity
+        ArrayAdapter<CharSequence> bloodGroupAdapter = ArrayAdapter.createFromResource(
+                this, R.array.BloodGroup, android.R.layout.simple_dropdown_item_1line);
+        bloodGroupET.setAdapter(bloodGroupAdapter);
+        bloodGroupET.setOnItemClickListener((parent, view, position, id) -> {
+            bloodGroupET.setText(parent.getItemAtPosition(position).toString(), false);
+            android.util.Log.d("EditMemberProfile", "Blood group selected: " + parent.getItemAtPosition(position).toString());
+        });
+
+        // Setup expatriate dropdown - exactly like RegisterActivity
+        ArrayAdapter<CharSequence> expatriateAdapter = ArrayAdapter.createFromResource(
+                this, R.array.yes_no_options, android.R.layout.simple_dropdown_item_1line);
+        probashiET.setAdapter(expatriateAdapter);
+        probashiET.setOnItemClickListener((parent, view, position, id) -> {
+            String selected = parent.getItemAtPosition(position).toString();
+            probashiET.setText(selected, false);
+
+            if (selected.equalsIgnoreCase("Yes")) {
+                is_expatic.set(1);  // Yes => 1
+            } else {
+                is_expatic.set(null);  // No => nothing (null)
+            }
+            android.util.Log.d("EditMemberProfile", "Expatriate selected: " + selected);
+        });
+        
+        android.util.Log.d("EditMemberProfile", "All dropdowns setup completed");
+    }
+
+    private void showDatePickerDialog() {
+        final Calendar c = Calendar.getInstance();
+        int year = c.get(Calendar.YEAR);
+        int month = c.get(Calendar.MONTH);
+        int day = c.get(Calendar.DAY_OF_MONTH);
+
+        DatePickerDialog datePickerDialog = new DatePickerDialog(this,
+                (view, selectedYear, selectedMonth, selectedDay) -> {
+                    String date = String.format("%02d-%02d-%02d", selectedYear, selectedMonth+1, selectedDay);
+                    dobET.setText(date);
+                }, year, month, day);
+        datePickerDialog.show();
     }
 
     private void updateProfile() {
@@ -179,7 +284,7 @@ public class EditMemberProfile extends AppCompatActivity {
         RequestBody mother_name = createRequestBody(motherET.getText().toString().trim());
         RequestBody gender = createRequestBody(genderET.getText().toString().trim());
         // Convert date format from MM/dd/yyyy to yyyy-MM-dd
-        String dobText = dobTV.getText().toString().trim();
+        String dobText = dobET.getText().toString().trim();
         String formattedDob = convertDateFormat(dobText);
         RequestBody dob = createRequestBody(formattedDob);
         RequestBody present_address = createRequestBody(presentAddressET.getText().toString().trim());
@@ -218,8 +323,8 @@ public class EditMemberProfile extends AppCompatActivity {
 
         // Is expatic field - make it required if it's empty
         RequestBody is_expatic = null;
-        if (!TextUtils.isEmpty(probashiET.getText())) {
-            is_expatic = createRequestBody(probashiET.getText().toString().equals("Yes") ? "1" : "0");
+        if (this.is_expatic.get() != null) {
+            is_expatic = createRequestBody(this.is_expatic.get().toString());
         } else {
             // If is_expatic is empty, send default value "0" (No)
             is_expatic = createRequestBody("0");
@@ -244,7 +349,7 @@ public class EditMemberProfile extends AppCompatActivity {
         android.util.Log.d("EditMemberProfile", "Father: " + fatherET.getText().toString().trim());
         android.util.Log.d("EditMemberProfile", "Mother: " + motherET.getText().toString().trim());
         android.util.Log.d("EditMemberProfile", "Gender: " + genderET.getText().toString().trim());
-        android.util.Log.d("EditMemberProfile", "DOB (original): " + dobTV.getText().toString().trim());
+        android.util.Log.d("EditMemberProfile", "DOB (original): " + dobET.getText().toString().trim());
         android.util.Log.d("EditMemberProfile", "DOB (formatted): " + formattedDob);
         android.util.Log.d("EditMemberProfile", "Present Address: " + presentAddressET.getText().toString().trim());
         android.util.Log.d("EditMemberProfile", "Permanent Address: " + permanentAddressET.getText().toString().trim());
@@ -370,19 +475,21 @@ public class EditMemberProfile extends AppCompatActivity {
         resetError(fatherET);
         resetError(motherET);
         resetError(genderET);
-        resetError(dobTV);
+        resetError(dobET);
         resetError(emergencyPhoneET);
         resetError(presentAddressET);
         resetError(permanentAddressET);
         resetError(companyNameET);
         resetError(companyAddressET);
         resetError(designationET);
+        resetError(bloodGroupET);
+        resetError(probashiET);
 
         if (TextUtils.isEmpty(nameET.getText())) { setError(nameET, "Name is required"); isValid = false; }
         if (TextUtils.isEmpty(fatherET.getText())) { setError(fatherET, "Father name is required"); isValid = false; }
         if (TextUtils.isEmpty(motherET.getText())) { setError(motherET, "Mother name is required"); isValid = false; }
         if (TextUtils.isEmpty(genderET.getText())) { setError(genderET, "Gender is required"); isValid = false; }
-        if (TextUtils.isEmpty(dobTV.getText())) { setError(dobTV, "Date of birth is required"); isValid = false; }
+        if (TextUtils.isEmpty(dobET.getText())) { setError(dobET, "Date of birth is required"); isValid = false; }
         if (TextUtils.isEmpty(emergencyPhoneET.getText())) { setError(emergencyPhoneET, "Emergency phone is required"); isValid = false; }
         if (TextUtils.isEmpty(presentAddressET.getText())) { setError(presentAddressET, "Present address is required"); isValid = false; }
         if (TextUtils.isEmpty(permanentAddressET.getText())) { setError(permanentAddressET, "Permanent address is required"); isValid = false; }
@@ -412,12 +519,36 @@ public class EditMemberProfile extends AppCompatActivity {
         }
     }
 
+    // setError for AutoCompleteTextView
+    private void setError(AutoCompleteTextView autoCompleteTextView, String errorMessage) {
+        if (autoCompleteTextView != null) {
+            if (autoCompleteTextView.getParent() instanceof TextInputLayout) {
+                ((TextInputLayout) autoCompleteTextView.getParent()).setError(errorMessage);
+                autoCompleteTextView.requestFocus();
+            } else {
+                autoCompleteTextView.setError(errorMessage);
+                autoCompleteTextView.requestFocus();
+            }
+        }
+    }
+
     private void resetError(TextInputEditText editText) {
         if (editText != null) {
             if (editText.getParent() instanceof TextInputLayout) {
                 ((TextInputLayout) editText.getParent()).setError(null);
             } else {
                 editText.setError(null);
+            }
+        }
+    }
+
+    // resetError for AutoCompleteTextView
+    private void resetError(AutoCompleteTextView autoCompleteTextView) {
+        if (autoCompleteTextView != null) {
+            if (autoCompleteTextView.getParent() instanceof TextInputLayout) {
+                ((TextInputLayout) autoCompleteTextView.getParent()).setError(null);
+            } else {
+                autoCompleteTextView.setError(null);
             }
         }
     }
@@ -434,8 +565,8 @@ public class EditMemberProfile extends AppCompatActivity {
         nameET = findViewById(R.id.nameET);
         fatherET = findViewById(R.id.fatherET);
         motherET = findViewById(R.id.motherET);
-        genderET = findViewById(R.id.genderET);
-        dobTV = findViewById(R.id.dobET);
+        genderET = findViewById(R.id.etGender);
+        dobET = findViewById(R.id.dobET);
         bloodGroupET = findViewById(R.id.bloodGroupET);
         emailET = findViewById(R.id.emailET);
         phoneET = findViewById(R.id.phoneET);
@@ -463,9 +594,15 @@ public class EditMemberProfile extends AppCompatActivity {
 
         // Profile Image
         profileIV = findViewById(R.id.profileIV);
+        cameraIcon = findViewById(R.id.cameraIcon);
 
         // Buttons
         saveBtn = findViewById(R.id.save_button);
+    }
+
+    private void openImagePicker() {
+        Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+        imagePickerLauncher.launch(intent);
     }
 
     @Override

@@ -1,5 +1,6 @@
 package com.innovationIT.fulgazipilotassociation.adapter;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.Intent;
 import android.view.LayoutInflater;
@@ -18,6 +19,7 @@ import android.print.PrintManager;
 import org.json.JSONObject;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.innovationIT.fulgazipilotassociation.R;
@@ -62,6 +64,7 @@ public class AccountsAdapter extends RecyclerView.Adapter<AccountsAdapter.Accoun
         return new AccountsViewHolder(view);
     }
 
+    @SuppressLint("ResourceAsColor")
     @Override
     public void onBindViewHolder(@NonNull AccountsAdapter.AccountsViewHolder holder, int position) {
         Datum accounts = account.get(position);
@@ -149,13 +152,16 @@ public class AccountsAdapter extends RecyclerView.Adapter<AccountsAdapter.Accoun
         // Set activeInactive button color and text based on is_active
         if (holder.activeInactive != null && accounts.getIsActive() != null) {
             if (accounts.getIsActive() == 0) {
-                holder.activeInactive.setText("active now");
+                holder.activeInactive.setText("Inactive now");
                 holder.activeInactive.setBackgroundColor(Color.RED);
                 holder.activeInactive.setTextColor(Color.WHITE);
             } else if (accounts.getIsActive() == 1) {
-                holder.activeInactive.setText("Inactive");
-                holder.activeInactive.setBackgroundColor(Color.GREEN);
-                holder.activeInactive.setTextColor(Color.WHITE);
+                holder.activeInactive.setText("Active");
+                holder.activeInactive.setBackgroundColor(
+                        ContextCompat.getColor(holder.itemView.getContext(), R.color.green)
+                );
+                holder.activeInactive.setTextColor(Color.BLACK);
+
             }
             // Set click listener for status update
             holder.activeInactive.setOnClickListener(v -> {
