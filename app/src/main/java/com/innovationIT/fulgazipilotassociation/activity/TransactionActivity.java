@@ -85,18 +85,32 @@ public class TransactionActivity extends AppCompatActivity {
         apiService.getTransactions("Bearer " +savedToken,"","").enqueue(new Callback<TransactionResponse>() {
             @Override
             public void onResponse(Call<TransactionResponse> call, Response<TransactionResponse> response) {
-                if(response.isSuccessful()){
-                    TransactionResponse resp = response.body();
-                    invoiceList = resp.getData().getData();
-                    setRecycler();
-                }else{
-                    Toast.makeText(TransactionActivity.this, "Failed to load the data.", Toast.LENGTH_SHORT).show();
+                switch (response.code()) {
+                    case 200:
+                        if (response.body() != null && response.body().getData() != null) {
+                            TransactionResponse resp = response.body();
+                            invoiceList = resp.getData().getData();
+                            Toast.makeText(TransactionActivity.this, "Your invoices.", Toast.LENGTH_SHORT).show();
+                            setRecycler();
+                        } else {
+                            Toast.makeText(TransactionActivity.this, "No data available.", Toast.LENGTH_SHORT).show();
+                        }
+                        break;
+                    case 204:
+                        Toast.makeText(TransactionActivity.this, "No content (no transactions).", Toast.LENGTH_SHORT).show();
+                        break;
+                    case 403:
+                        Toast.makeText(TransactionActivity.this, "Unauthorized access.", Toast.LENGTH_SHORT).show();
+                        break;
+                    default:
+                        Toast.makeText(TransactionActivity.this, "Failed to load the data. Error code: " + response.code(), Toast.LENGTH_SHORT).show();
+                        break;
                 }
             }
 
             @Override
             public void onFailure(Call<TransactionResponse> call, Throwable t) {
-                Toast.makeText(TransactionActivity.this, "Failed!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(TransactionActivity.this, "Network error: " + t.getMessage(), Toast.LENGTH_SHORT).show();
             }
         });
 

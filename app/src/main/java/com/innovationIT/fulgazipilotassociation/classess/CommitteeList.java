@@ -42,7 +42,6 @@ public class CommitteeList extends AppCompatActivity {
     ImageView profile_iv;
 
 
-    @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -56,11 +55,6 @@ public class CommitteeList extends AppCompatActivity {
             getSupportActionBar().setDisplayShowHomeEnabled(true);
         }
 
-
-        commiteeFather = findViewById(R.id.committeFather);
-        committeeName = findViewById(R.id.committeeName);
-        committeePhone = findViewById(R.id.committePhone);
-        profile_iv = findViewById(R.id.committeProfile);
 
         apiService = RetroficClient.getRetrofit().create(ApiService.class);
         apiService.fetchCommitee().enqueue(new Callback<CommitteeResponse>() {

@@ -24,6 +24,9 @@
     <color name="alabaster">#ECEBE4</color>
     <color name="ripple_effect">#3300C853</color> <!-- Green at 20% -->
 
+    <!-- Additional Colors for Modern Dialogs -->
+    <color name="gray">#757575</color>
+    <color name="light_gray">#F5F5F5</color>
 
     <!-- Status Colors -->
     <color name="colorOrange">#FF9900</color>

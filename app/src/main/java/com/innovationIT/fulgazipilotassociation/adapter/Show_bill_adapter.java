@@ -64,17 +64,17 @@ public class Show_bill_adapter extends RecyclerView.Adapter<Show_bill_adapter.Bi
         holder.payDate_tv.setText(String.valueOf("Payment at:  "+data.getPaymentDate()));
 
 
-        // Load image using Glide
-//        if (data.getImage() != null) {
-//            Glide.with(context)
-//                    .load(data.getImage())
-//                    .placeholder(R.drawable.ic_profile)
-//                    .error(R.drawable.ic_profile)
-//                    .into(holder.member_IV);
-//        }
-//        else {
-//            holder.member_IV.setImageResource(R.drawable.ic_profile);
-//        }
+//         Load image using Glide
+        if (data.getImage() != null) {
+            Glide.with(context)
+                    .load(data.getImage().getUrl())
+                    .placeholder(R.drawable.ic_profile)
+                    .error(R.drawable.ic_profile)
+                    .into(holder.member_IV);
+        }
+        else {
+            holder.member_IV.setImageResource(R.drawable.ic_profile);
+        }
         holder.itemView.setOnClickListener(v -> showBillDialog(data));
 
         holder.billPrint.setOnClickListener(new View.OnClickListener() {

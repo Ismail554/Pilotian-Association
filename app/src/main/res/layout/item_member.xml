@@ -66,7 +66,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:padding="6dp"
+            android:padding="16dp"
             android:orientation="vertical">
             <TextView
                 android:id="@+id/father_name"
@@ -89,52 +89,6 @@
                 android:textSize="14sp"
                 android:text="Issue Date:  "
                 />
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:orientation="horizontal"
-                android:weightSum="2">
-
-                <Button
-                    android:id="@+id/btn_delete"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:text="Delete"
-                    android:drawableStart="@drawable/ic_decline"
-                    android:layout_weight="1"
-                    android:backgroundTint="@color/colorRed"
-                    android:textColor="@android:color/white"
-                    android:layout_marginEnd="8dp"/>
-
-
-                <Button
-                    android:id="@+id/btn_update"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:text="Update"
-                    android:drawableStart="@drawable/ic_accept"
-                    android:layout_weight="1"
-                    android:backgroundTint="@color/colorGreen"
-                    android:textColor="@android:color/white" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btn_make_committee"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="নতুন কমিটি সদস্য নির্বাচন করুন"
-                    app:icon="@drawable/baseline_add_24"
-                    app:iconTintMode="src_in"
-                    app:iconSize="24dp"
-                    android:backgroundTint="#06BA06"
-                    android:textColor="@android:color/white"
-                    android:visibility="gone"
-                    android:layout_marginTop="8dp"/>
-            </LinearLayout>
         </LinearLayout>
-
-
     </LinearLayout>
-
-
 </androidx.cardview.widget.CardView>

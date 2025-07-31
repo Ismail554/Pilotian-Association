@@ -117,7 +117,7 @@
                     android:textColor="@color/white"
                     android:textSize="12sp"
                     android:textStyle="bold"
-                    android:visibility="gone"
+                    android:visibility="visible"
                     tools:visibility="visible" />
             </FrameLayout>
 

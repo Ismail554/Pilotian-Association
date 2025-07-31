@@ -4,68 +4,74 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginHorizontal="4dp"
+    android:layout_margin="8dp"
     android:backgroundTint="@color/honor"
-    app:cardCornerRadius="16dp"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="2dp"
     android:layout_gravity="center_horizontal"
-    app:cardElevation="4dp"
     android:foreground="?android:attr/selectableItemBackground">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:paddingStart="6dp"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:padding="2dp">
+
+        <!-- Top Row with Image and Texts -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:orientation="horizontal"
-            android:padding="4dp"
             android:gravity="center_vertical">
 
             <!-- Profile Image -->
             <de.hdodenhof.circleimageview.CircleImageView
                 android:id="@+id/acc_img"
-                android:layout_width="32dp"
-                android:layout_height="32dp"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginEnd="16dp"
                 android:src="@drawable/ic_man"
-                android:layout_marginEnd="14dp"
                 android:contentDescription="Profile Image" />
 
-            <!-- Info Layout -->
+            <!-- Name and Phone -->
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:orientation="vertical">
 
-                <!-- Name -->
                 <TextView
                     android:id="@+id/acc_holder_name"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Mohammad Rahim"
-                    android:textSize="12sp"
+                    android:textSize="14sp"
                     android:textStyle="bold"
                     android:textColor="#222222"
-                    android:fontFamily="sans-serif-medium"/>
+                    android:fontFamily="sans-serif-medium"
+                    android:letterSpacing="0.01" />
 
-                <!-- Phone -->
                 <TextView
                     android:id="@+id/acc_holder_phone"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="01879657765"
-                    android:textSize="12sp"
-                    android:textColor="#888888"
-                    android:fontFamily="sans-serif"/>
+                    android:textSize="13sp"
+                    android:textColor="#666666"
+                    android:fontFamily="sans-serif"
+                    android:letterSpacing="0.005" />
             </LinearLayout>
         </LinearLayout>
+
+        <!-- Divider -->
         <com.google.android.material.divider.MaterialDivider
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:elevation="4dp"
-            android:backgroundTint="@color/black"/>
+            android:paddingHorizontal="12dp"
+            android:layout_marginHorizontal="6dp"
+            android:layout_marginTop="4dp"
+            android:backgroundTint="#DDDDDD"
+            android:elevation="2dp" />
     </LinearLayout>
 
 </androidx.cardview.widget.CardView>

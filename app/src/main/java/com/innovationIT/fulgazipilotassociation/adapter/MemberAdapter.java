@@ -1,15 +1,16 @@
 package com.innovationIT.fulgazipilotassociation.adapter;
 
+import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
+import com.google.android.material.button.MaterialButton;
 import com.google.android.material.imageview.ShapeableImageView;
 import com.innovationIT.fulgazipilotassociation.R;
 import com.innovationIT.fulgazipilotassociation.activity.EditMemberProfile;
@@ -54,36 +55,6 @@ public class MemberAdapter extends RecyclerView.Adapter<MemberAdapter.MemberView
         holder.memberName.setText(String.valueOf(member.getName()));
         holder.memberPhone.setText(String.valueOf(member.getPhone()));
 
-        // Show/hide buttons based on mode
-        if (isCommitteeMode) {
-            holder.btnDelete.setVisibility(View.GONE);
-            holder.btnUpdate.setVisibility(View.GONE);
-            holder.btnMakeCommittee.setVisibility(View.VISIBLE);
-        } else {
-            holder.btnDelete.setVisibility(View.VISIBLE);
-            holder.btnUpdate.setVisibility(View.VISIBLE);
-            holder.btnMakeCommittee.setVisibility(View.GONE);
-        }
-
-        holder.btnDelete.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (actionListener != null) actionListener.onDelete(member);
-            }
-        });
-        holder.btnUpdate.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (actionListener != null) actionListener.onUpdate(member);
-            }
-        });
-        holder.btnMakeCommittee.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (actionListener != null) actionListener.onMakeCommittee(member);
-            }
-        });
-
         // Load image using Glide
         String imageUrl = null;
         if (member.getImage() != null && member.getImage().getUrl() != null) {
@@ -103,60 +74,131 @@ public class MemberAdapter extends RecyclerView.Adapter<MemberAdapter.MemberView
             holder.memberProfileImage.setImageResource(R.drawable.ic_profile);
         }
 
+        // Long press to show options dialog
         holder.itemView.setOnLongClickListener(new View.OnLongClickListener() {
             @Override
             public boolean onLongClick(View v) {
-                Intent intent = new Intent(context, EditMemberProfile.class);
-                intent.putExtra("data",member);
-                context.startActivity(intent);
+                showModernOptionsDialog(member, position);
                 return true;
             }
         });
     }
 
+    private void showModernOptionsDialog(Datum member, int position) {
+        Dialog dialog = new Dialog(context);
+        dialog.setContentView(R.layout.dialog_member_options);
+        dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+        dialog.setCancelable(true);
+
+        // Get dialog views
+        TextView actionText = dialog.findViewById(R.id.actionText);
+        MaterialButton editButton = dialog.findViewById(R.id.editButton);
+        MaterialButton deleteButton = dialog.findViewById(R.id.deleteButton);
+
+        // Set text based on mode
+        if (isCommitteeMode) {
+            actionText.setText("Make Committee Member");
+            deleteButton.setText("Make Committee");
+        } else {
+            actionText.setText("Delete Member");
+            deleteButton.setText("Delete");
+        }
+
+        // Set click listeners for option rows
+        dialog.findViewById(R.id.editOption).setOnClickListener(v -> {
+            Intent intent = new Intent(context, EditMemberProfile.class);
+            intent.putExtra("data", member);
+            context.startActivity(intent);
+            dialog.dismiss();
+        });
+
+        dialog.findViewById(R.id.actionOption).setOnClickListener(v -> {
+            if (isCommitteeMode) {
+                if (actionListener != null) {
+                    actionListener.onMakeCommittee(member);
+                }
+            } else {
+                showModernDeleteDialog(member, position);
+            }
+            dialog.dismiss();
+        });
+
+        // Set click listeners for buttons
+        editButton.setOnClickListener(v -> {
+            Intent intent = new Intent(context, EditMemberProfile.class);
+            intent.putExtra("data", member);
+            context.startActivity(intent);
+            dialog.dismiss();
+        });
+
+        deleteButton.setOnClickListener(v -> {
+            if (isCommitteeMode) {
+                if (actionListener != null) {
+                    actionListener.onMakeCommittee(member);
+                }
+            } else {
+                showModernDeleteDialog(member, position);
+            }
+            dialog.dismiss();
+        });
+
+        dialog.show();
+    }
+
+    private void showModernDeleteDialog(Datum member, int position) {
+        Dialog dialog = new Dialog(context);
+        dialog.setContentView(R.layout.dialog_delete_confirmation);
+        dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+        dialog.setCancelable(true);
+
+        MaterialButton deleteButton = dialog.findViewById(R.id.deleteButton);
+        MaterialButton cancelButton = dialog.findViewById(R.id.cancelButton);
+
+        deleteButton.setOnClickListener(v -> {
+            deleteMember(position);
+            dialog.dismiss();
+        });
+
+        cancelButton.setOnClickListener(v -> dialog.dismiss());
+
+        dialog.show();
+    }
+
     @Override
     public int getItemCount() {
-
         return memberList.size();
     }
 
     private void deleteMember(int position) {
         Datum member = memberList.get(position);
-        new android.app.AlertDialog.Builder(context)
-            .setTitle("Delete Member")
-            .setMessage("Are you sure you want to delete this member?")
-            .setPositiveButton("Yes", (dialog, which) -> {
-                com.innovationIT.fulgazipilotassociation.utils.SessionManager sessionManager = new com.innovationIT.fulgazipilotassociation.utils.SessionManager(context);
-                String token = sessionManager.getToken();
-                com.innovationIT.fulgazipilotassociation.api.ApiService apiService =
-                    com.innovationIT.fulgazipilotassociation.RetroficClient.getRetrofit().create(com.innovationIT.fulgazipilotassociation.api.ApiService.class);
+        com.innovationIT.fulgazipilotassociation.utils.SessionManager sessionManager = new com.innovationIT.fulgazipilotassociation.utils.SessionManager(context);
+        String token = sessionManager.getToken();
+        com.innovationIT.fulgazipilotassociation.api.ApiService apiService =
+            com.innovationIT.fulgazipilotassociation.RetroficClient.getRetrofit().create(com.innovationIT.fulgazipilotassociation.api.ApiService.class);
 
-                retrofit2.Call<com.innovationIT.fulgazipilotassociation.login.LogoutResponse> call =
-                    apiService.deleteMember("Bearer " + token, member.getId());
+        retrofit2.Call<com.innovationIT.fulgazipilotassociation.login.LogoutResponse> call =
+            apiService.deleteMember("Bearer " + token, member.getId());
 
-                call.enqueue(new retrofit2.Callback<com.innovationIT.fulgazipilotassociation.login.LogoutResponse>() {
-                    @Override
-                    public void onResponse(retrofit2.Call<com.innovationIT.fulgazipilotassociation.login.LogoutResponse> call,
-                                           retrofit2.Response<com.innovationIT.fulgazipilotassociation.login.LogoutResponse> response) {
-                        if (response.isSuccessful() && response.body() != null && "success".equals(response.body().getStatus())) {
-                            memberList.remove(position);
-                            notifyItemRemoved(position);
-                            android.widget.Toast.makeText(context, "Member deleted successfully", android.widget.Toast.LENGTH_SHORT).show();
-                        } else if (response.body() != null && response.body().getMessage() != null) {
-                            android.widget.Toast.makeText(context, response.body().getMessage(), android.widget.Toast.LENGTH_SHORT).show();
-                        } else {
-                            android.widget.Toast.makeText(context, "Failed to delete member", android.widget.Toast.LENGTH_SHORT).show();
-                        }
-                    }
+        call.enqueue(new retrofit2.Callback<com.innovationIT.fulgazipilotassociation.login.LogoutResponse>() {
+            @Override
+            public void onResponse(retrofit2.Call<com.innovationIT.fulgazipilotassociation.login.LogoutResponse> call,
+                                   retrofit2.Response<com.innovationIT.fulgazipilotassociation.login.LogoutResponse> response) {
+                if (response.isSuccessful() && response.body() != null && "success".equals(response.body().getStatus())) {
+                    memberList.remove(position);
+                    notifyItemRemoved(position);
+                    android.widget.Toast.makeText(context, "Member deleted successfully", android.widget.Toast.LENGTH_SHORT).show();
+                } else if (response.body() != null && response.body().getMessage() != null) {
+                    android.widget.Toast.makeText(context, response.body().getMessage(), android.widget.Toast.LENGTH_SHORT).show();
+                } else {
+                    android.widget.Toast.makeText(context, "Failed to delete member", android.widget.Toast.LENGTH_SHORT).show();
+                }
+            }
 
-                    @Override
-                    public void onFailure(retrofit2.Call<com.innovationIT.fulgazipilotassociation.login.LogoutResponse> call, Throwable t) {
-                        android.widget.Toast.makeText(context, "Error: " + t.getMessage(), android.widget.Toast.LENGTH_SHORT).show();
-                    }
-                });
-            })
-            .setNegativeButton("No", null)
-            .show();
+            @Override
+            public void onFailure(retrofit2.Call<com.innovationIT.fulgazipilotassociation.login.LogoutResponse> call, Throwable t) {
+                android.widget.Toast.makeText(context, "Error: " + t.getMessage(), android.widget.Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 
     private String formatIssueDate(String rawDate) {
@@ -179,7 +221,6 @@ public class MemberAdapter extends RecyclerView.Adapter<MemberAdapter.MemberView
     static class MemberViewHolder extends RecyclerView.ViewHolder {
         ShapeableImageView memberProfileImage;
         TextView memberName, memberPhone, fatherName, nomineeName, issueDate;
-        Button btnDelete, btnUpdate, btnMakeCommittee;
 
         public MemberViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -189,9 +230,6 @@ public class MemberAdapter extends RecyclerView.Adapter<MemberAdapter.MemberView
             fatherName = itemView.findViewById(R.id.father_name);
             nomineeName = itemView.findViewById(R.id.nominee_name);
             issueDate = itemView.findViewById(R.id.issue_date);
-            btnDelete = itemView.findViewById(R.id.btn_delete);
-            btnUpdate = itemView.findViewById(R.id.btn_update);
-            btnMakeCommittee = itemView.findViewById(R.id.btn_make_committee);
         }
     }
 } 
