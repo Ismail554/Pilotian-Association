@@ -5,6 +5,7 @@ import android.os.Bundle;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -35,6 +36,7 @@ public class PaidFragment extends Fragment {
     private Show_bill_adapter adapter;
     private List<Datum> billList = new ArrayList<>();
     private SessionManager sessionManager;
+    SwipeRefreshLayout swipeRefreshLayout;
 
 
     public PaidFragment() {
@@ -49,6 +51,11 @@ public class PaidFragment extends Fragment {
         sessionManager = new SessionManager(requireContext());
         setRecycler();
         loadPaidBill();
+        swipeRefreshLayout = view.findViewById(R.id.swipeRefreshLayout);
+        swipeRefreshLayout.setOnRefreshListener(() -> {
+            loadPaidBill();
+            swipeRefreshLayout.setRefreshing(false);
+        });
 
         return view;
     }

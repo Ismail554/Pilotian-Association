@@ -8,6 +8,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.ImageView;
+import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -22,6 +23,8 @@ import com.innovationIT.fulgazipilotassociation.committee.UpdateCommittee;
 import com.innovationIT.fulgazipilotassociation.login.LogoutResponse;
 import com.innovationIT.fulgazipilotassociation.model.committee.Datum;
 import com.innovationIT.fulgazipilotassociation.utils.SessionManager;
+import com.innovationIT.fulgazipilotassociation.utils.PermissionHelper;
+import com.innovationIT.fulgazipilotassociation.utils.PermissionConstants;
 
 import java.util.List;
 
@@ -33,9 +36,13 @@ public class CommitteeAdapter extends RecyclerView.Adapter<CommitteeAdapter.Comm
     Context context;
     List<Datum> committees;
     SessionManager sessionManager;
+    PermissionHelper permissionHelper;
+    
     public CommitteeAdapter(Context context, List<Datum> committees) {
         this.context = context;
         this.committees = committees;
+        this.sessionManager = new SessionManager(context);
+        this.permissionHelper = new PermissionHelper(context);
     }
 
     @NonNull
@@ -54,6 +61,9 @@ public class CommitteeAdapter extends RecyclerView.Adapter<CommitteeAdapter.Comm
         holder.committeName.setText(committee.getName());
         holder.committeeFather.setText(committee.getDesignation());
         holder.committeePhone.setText(committee.getPhone());
+        
+        // Setup button visibility based on permissions
+        setupButtonVisibility(holder);
 
         if (committee.getImage() != null) {
             Glide.with(context)
@@ -68,6 +78,15 @@ public class CommitteeAdapter extends RecyclerView.Adapter<CommitteeAdapter.Comm
         holder.btnEdit.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                // User Type 1 (Admin) can always edit
+                if (sessionManager.getUserType() != 1) {
+                    // For User Type 2 & 3, check specific permission
+                    if (!permissionHelper.hasPermission(PermissionConstants.COMMITTEE_EDIT)) {
+                        permissionHelper.showPermissionDeniedMessage("edit committees");
+                        return;
+                    }
+                }
+                
                 Intent intent = new Intent(context, UpdateCommittee.class);
                 intent.putExtra("id", committee.getId());
                 intent.putExtra("name", committee.getName());
@@ -82,7 +101,7 @@ public class CommitteeAdapter extends RecyclerView.Adapter<CommitteeAdapter.Comm
                 intent.putExtra("twitterUrl", committee.getTwitterUrl());
                 intent.putExtra("createdAt", committee.getCreatedAt());
                 intent.putExtra("createdAtFormatted", committee.getCreatedAtFormatted());
-                // If you want to pass the image URL:
+                //pass the image URL:
                 if (committee.getImage() != null && committee.getImage().getUrl() != null) {
                     intent.putExtra("imageUrl", String.valueOf(committee.getImage().getUrl()));
                 }
@@ -92,6 +111,15 @@ public class CommitteeAdapter extends RecyclerView.Adapter<CommitteeAdapter.Comm
         holder.btnDelete.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                // User Type 1 (Admin) can always delete
+                if (sessionManager.getUserType() != 1) {
+                    // For User Type 2 & 3, check specific permission
+                    if (!permissionHelper.hasPermission(PermissionConstants.COMMITTEE_DELETE)) {
+                        permissionHelper.showPermissionDeniedMessage("delete committees");
+                        return;
+                    }
+                }
+                
                 new AlertDialog.Builder(context)
                         .setTitle("Confirmation")
                         .setMessage("Are you sure you want to delete this committee member?")
@@ -104,6 +132,45 @@ public class CommitteeAdapter extends RecyclerView.Adapter<CommitteeAdapter.Comm
 
             }
         });
+        
+        // Setup badge button click listener for users without edit/delete permissions
+        holder.btnBadge.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                // Show committee member details or profile
+                Toast.makeText(context, "Viewing " + committee.getName() + "'s profile", Toast.LENGTH_SHORT).show();
+                // You can add navigation to a detail view here if needed
+            }
+        });
+    }
+    
+    /**
+     * Setup button visibility based on user permissions
+     */
+    private void setupButtonVisibility(CommitteeViewHolder holder) {
+        // User Type 1 (Admin) gets all permissions automatically
+        if (sessionManager.getUserType() == 1) {
+            holder.btnEdit.setVisibility(View.VISIBLE);
+            holder.btnDelete.setVisibility(View.VISIBLE);
+            holder.btnBadge.setVisibility(View.GONE);
+            return;
+        }
+        
+        // For User Type 2 & 3, check specific permissions
+        boolean canEditCommittee = permissionHelper.hasPermission(PermissionConstants.COMMITTEE_EDIT);
+        boolean canDeleteCommittee = permissionHelper.hasPermission(PermissionConstants.COMMITTEE_DELETE);
+        
+        if (canEditCommittee || canDeleteCommittee) {
+            // User has edit or delete permissions, show action buttons
+            holder.btnEdit.setVisibility(canEditCommittee ? View.VISIBLE : View.GONE);
+            holder.btnDelete.setVisibility(canDeleteCommittee ? View.VISIBLE : View.GONE);
+            holder.btnBadge.setVisibility(View.GONE);
+        } else {
+            // User has no edit/delete permissions, show badge button only
+            holder.btnEdit.setVisibility(View.GONE);
+            holder.btnDelete.setVisibility(View.GONE);
+            holder.btnBadge.setVisibility(View.VISIBLE);
+        }
     }
 
     private void deleteCommittee(Integer id) {
@@ -141,7 +208,7 @@ public class CommitteeAdapter extends RecyclerView.Adapter<CommitteeAdapter.Comm
     public static class CommitteeViewHolder extends RecyclerView.ViewHolder {
         ImageView ivProfile;
         TextView committeName, committeeFather, committeePhone, committeeId;
-        ImageView btnEdit, btnDelete;
+        ImageView btnEdit, btnDelete, btnBadge;
         public CommitteeViewHolder(@NonNull View itemView) {
             super(itemView);
 
@@ -151,6 +218,7 @@ public class CommitteeAdapter extends RecyclerView.Adapter<CommitteeAdapter.Comm
             committeePhone = itemView.findViewById(R.id.committePhone);
             btnEdit = itemView.findViewById(R.id.btnEdit);
             btnDelete = itemView.findViewById(R.id.btnDelete);
+            btnBadge = itemView.findViewById(R.id.btnBadge);
         }
     }
 }

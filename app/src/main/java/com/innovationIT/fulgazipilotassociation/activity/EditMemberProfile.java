@@ -76,18 +76,50 @@ public class EditMemberProfile extends AppCompatActivity {
         }
 
         initializeViews();
-        setupDropdowns(); // Move this up to set up dropdowns immediately
-        setupImagePicker();
-        setupListeners();
         setupSessionManager();
         getProfileData();
-        populateFields();
+        setupDropdowns(); // Move this BEFORE populateFields
+        setupImagePicker();
+        setupListeners();
+        populateFields(); // Move this AFTER setupDropdowns
         
         // Test dropdown setup
         android.util.Log.d("EditMemberProfile", "Testing dropdown setup...");
         android.util.Log.d("EditMemberProfile", "Gender field: " + (genderET != null ? "OK" : "NULL"));
         android.util.Log.d("EditMemberProfile", "Blood group field: " + (bloodGroupET != null ? "OK" : "NULL"));
         android.util.Log.d("EditMemberProfile", "Probashi field: " + (probashiET != null ? "OK" : "NULL"));
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Ensure dropdowns are properly configured
+        ensureDropdownsConfigured();
+    }
+
+    private void ensureDropdownsConfigured() {
+        // This method ensures that the dropdowns are properly configured
+        // even if there were any timing issues during onCreate
+        if (genderET != null && genderET.getAdapter() == null) {
+            android.util.Log.d("EditMemberProfile", "Reconfiguring gender dropdown");
+            ArrayAdapter<CharSequence> genderAdapter = ArrayAdapter.createFromResource(
+                    this, R.array.Gender, android.R.layout.simple_dropdown_item_1line);
+            genderET.setAdapter(genderAdapter);
+        }
+        
+        if (bloodGroupET != null && bloodGroupET.getAdapter() == null) {
+            android.util.Log.d("EditMemberProfile", "Reconfiguring blood group dropdown");
+            ArrayAdapter<CharSequence> bloodGroupAdapter = ArrayAdapter.createFromResource(
+                    this, R.array.BloodGroup, android.R.layout.simple_dropdown_item_1line);
+            bloodGroupET.setAdapter(bloodGroupAdapter);
+        }
+        
+        if (probashiET != null && probashiET.getAdapter() == null) {
+            android.util.Log.d("EditMemberProfile", "Reconfiguring probashi dropdown");
+            ArrayAdapter<CharSequence> expatriateAdapter = ArrayAdapter.createFromResource(
+                    this, R.array.yes_no_options, android.R.layout.simple_dropdown_item_1line);
+            probashiET.setAdapter(expatriateAdapter);
+        }
     }
 
     private void setupSessionManager() {
@@ -113,16 +145,16 @@ public class EditMemberProfile extends AppCompatActivity {
             fatherET.setText(memberProfile.getFatherName() != null ? memberProfile.getFatherName() : "");
             motherET.setText(memberProfile.getMotherName() != null ? memberProfile.getMotherName() : "");
             
-            // Gender field
+            // Gender field - set after adapter is configured
             String genderValue = memberProfile.getGender() != null ? memberProfile.getGender() : "";
-            genderET.setText(genderValue);
+            genderET.setText(genderValue, false); // Use false to avoid filtering
             android.util.Log.d("EditMemberProfile", "Populating gender: " + genderValue);
             
             dobET.setText(memberProfile.getDob() != null ? memberProfile.getDob() : "");
             
-            // Blood group field
+            // Blood group field - set after adapter is configured
             String bloodGroupValue = memberProfile.getBloodGroup() != null ? memberProfile.getBloodGroup().toString() : "";
-            bloodGroupET.setText(bloodGroupValue);
+            bloodGroupET.setText(bloodGroupValue, false); // Use false to avoid filtering
             android.util.Log.d("EditMemberProfile", "Populating blood group: " + bloodGroupValue);
             
             emailET.setText(memberProfile.getEmail() != null ? memberProfile.getEmail().toString() : "");
@@ -139,9 +171,9 @@ public class EditMemberProfile extends AppCompatActivity {
             companyAddressET.setText(memberProfile.getCompanyOrBusinessAddress() != null ? memberProfile.getCompanyOrBusinessAddress() : "");
             designationET.setText(memberProfile.getDesignation() != null ? memberProfile.getDesignation() : "");
             
-            // Expatriate field
+            // Expatriate field - set after adapter is configured
             String expatriateValue = memberProfile.getIsExpatic() != null ? (memberProfile.getIsExpatic() == 1 ? "Yes" : "No") : "";
-            probashiET.setText(expatriateValue);
+            probashiET.setText(expatriateValue, false); // Use false to avoid filtering
             android.util.Log.d("EditMemberProfile", "Populating expatriate: " + expatriateValue);
 
             // Nominee Info
@@ -199,6 +231,11 @@ public class EditMemberProfile extends AppCompatActivity {
             }
         });
 
+        // Setup dropdown click listeners
+        genderET.setOnClickListener(v -> genderET.showDropDown());
+        bloodGroupET.setOnClickListener(v -> bloodGroupET.showDropDown());
+        probashiET.setOnClickListener(v -> probashiET.showDropDown());
+
         saveBtn.setOnClickListener(v -> {
             if (validateFields()) {
                 updateProfile();
@@ -210,6 +247,20 @@ public class EditMemberProfile extends AppCompatActivity {
 
     private void setupDropdowns() {
         android.util.Log.d("EditMemberProfile", "Setting up dropdowns...");
+        
+        // Ensure fields are not null
+        if (genderET == null) {
+            android.util.Log.e("EditMemberProfile", "Gender field is null!");
+            return;
+        }
+        if (bloodGroupET == null) {
+            android.util.Log.e("EditMemberProfile", "Blood group field is null!");
+            return;
+        }
+        if (probashiET == null) {
+            android.util.Log.e("EditMemberProfile", "Probashi field is null!");
+            return;
+        }
         
         // Setup gender dropdown - exactly like RegisterActivity
         ArrayAdapter<CharSequence> genderAdapter = ArrayAdapter.createFromResource(
@@ -229,8 +280,9 @@ public class EditMemberProfile extends AppCompatActivity {
                 this, R.array.BloodGroup, android.R.layout.simple_dropdown_item_1line);
         bloodGroupET.setAdapter(bloodGroupAdapter);
         bloodGroupET.setOnItemClickListener((parent, view, position, id) -> {
-            bloodGroupET.setText(parent.getItemAtPosition(position).toString(), false);
-            android.util.Log.d("EditMemberProfile", "Blood group selected: " + parent.getItemAtPosition(position).toString());
+            String selectedBloodGroup = parent.getItemAtPosition(position).toString();
+            bloodGroupET.setText(selectedBloodGroup, false);
+            android.util.Log.d("EditMemberProfile", "Blood group selected: " + selectedBloodGroup);
         });
 
         // Setup expatriate dropdown - exactly like RegisterActivity

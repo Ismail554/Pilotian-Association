@@ -42,6 +42,7 @@ import com.innovationIT.fulgazipilotassociation.R;
 import com.innovationIT.fulgazipilotassociation.RetroficClient;
 import com.innovationIT.fulgazipilotassociation.adapter.TransactionAdapter;
 import com.innovationIT.fulgazipilotassociation.api.ApiService;
+import com.innovationIT.fulgazipilotassociation.transaction.Data;
 import com.innovationIT.fulgazipilotassociation.transaction.Datum;
 import com.innovationIT.fulgazipilotassociation.transaction.TransactionResponse;
 import com.innovationIT.fulgazipilotassociation.utils.SessionManager;
@@ -82,7 +83,7 @@ public class TransactionActivity extends AppCompatActivity {
         sessionManager = new SessionManager(this);
         String savedToken = sessionManager.getToken();
         apiService = RetroficClient.getRetrofit().create(ApiService.class);
-        apiService.getTransactions("Bearer " +savedToken,"","").enqueue(new Callback<TransactionResponse>() {
+        apiService.getTransactions("Bearer " +savedToken, "", "").enqueue(new Callback<TransactionResponse>() {
             @Override
             public void onResponse(Call<TransactionResponse> call, Response<TransactionResponse> response) {
                 switch (response.code()) {
@@ -90,7 +91,6 @@ public class TransactionActivity extends AppCompatActivity {
                         if (response.body() != null && response.body().getData() != null) {
                             TransactionResponse resp = response.body();
                             invoiceList = resp.getData().getData();
-                            Toast.makeText(TransactionActivity.this, "Your invoices.", Toast.LENGTH_SHORT).show();
                             setRecycler();
                         } else {
                             Toast.makeText(TransactionActivity.this, "No data available.", Toast.LENGTH_SHORT).show();
@@ -110,7 +110,7 @@ public class TransactionActivity extends AppCompatActivity {
 
             @Override
             public void onFailure(Call<TransactionResponse> call, Throwable t) {
-                Toast.makeText(TransactionActivity.this, "Network error: " + t.getMessage(), Toast.LENGTH_SHORT).show();
+                Toast.makeText(TransactionActivity.this, "No Transaction available" , Toast.LENGTH_SHORT).show();
             }
         });
 
@@ -138,8 +138,9 @@ public class TransactionActivity extends AppCompatActivity {
             window.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
 
             WindowManager.LayoutParams layoutParams = window.getAttributes();
-            layoutParams.gravity = Gravity.TOP;
-            layoutParams.y = 0; // Exactly from top
+            layoutParams.gravity = Gravity.CENTER;
+            layoutParams.y = -280; // Exactly from top
+            layoutParams.horizontalMargin = 6;
             window.setAttributes(layoutParams);
 
         }

@@ -24,7 +24,7 @@ import com.innovationIT.fulgazipilotassociation.R;
 import com.innovationIT.fulgazipilotassociation.api.ApiService;
 import com.innovationIT.fulgazipilotassociation.RetroficClient;
 import com.innovationIT.fulgazipilotassociation.model.role_assign.designation.DesignationResponse;
-import com.innovationIT.fulgazipilotassociation.util.DropdownAdapter;
+import com.innovationIT.fulgazipilotassociation.util.SimpleDropdownAdapter;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -247,7 +247,7 @@ public class UpdateCommittee extends AppCompatActivity {
                         designationIds.add(d.getId());
                     }
                     Log.d("UpdateCommittee", "Designations: " + designationNames);
-                    DropdownAdapter adapter = new DropdownAdapter(UpdateCommittee.this, R.layout.dropdown_item, designationNames);
+                    SimpleDropdownAdapter adapter = new SimpleDropdownAdapter(UpdateCommittee.this, R.layout.simple_dropdown_item, designationNames);
                     spinnerDesignation.setAdapter(adapter);
                     // Pre-select if editing
                     Intent intent = getIntent();

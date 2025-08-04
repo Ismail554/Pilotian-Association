@@ -1,90 +1,88 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
+    android:background="@color/white"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
     tools:context=".classess.member_list">
 
-    <!-- Toolbar -->
-    <androidx.appcompat.widget.Toolbar
-        android:id="@+id/toolbar"
-        android:layout_width="match_parent"
-        android:layout_height="85dp"
-        android:background="@color/toolbar"
-        android:elevation="8dp"
-        android:paddingTop="24dp"
-        android:title="Member List"
-        android:titleTextColor="@color/white"
-        app:popupTheme="@style/Theme.Material3.DayNight.NoActionBar" />
-
-    <!-- Search Box -->
+    <!-- Main Content with Toolbar, Search, and List -->
     <LinearLayout
-        android:id="@+id/searchField"
         android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:orientation="horizontal"
-        android:background="@drawable/search_bar_bg"
-        android:paddingStart="12dp"
-        android:paddingEnd="8dp"
-        android:layout_marginHorizontal="10dp"
-        android:layout_marginTop="8dp"
-        android:layout_marginBottom="10dp"
-        android:gravity="center_vertical"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/userInitial"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent">
+        android:layout_height="match_parent"
+        android:orientation="vertical">
 
-        <ImageView
-            android:id="@+id/searchIcon"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:src="@android:drawable/ic_menu_search"
-            android:layout_marginEnd="8dp"
-            app:tint="@color/black" />
+        <!-- Toolbar -->
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="85dp"
+            android:background="@color/toolbar"
+            android:elevation="8dp"
+            android:paddingTop="24dp"
+            android:title="Member List"
+            android:titleTextColor="@color/white"
+            app:popupTheme="@style/Theme.Material3.DayNight.NoActionBar" />
 
-        <EditText
-            android:id="@+id/etSearchMember"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
+        <!-- Search Field -->
+        <LinearLayout
+            android:id="@+id/searchField"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:orientation="horizontal"
+            android:background="@drawable/search_bar_bg"
+            android:backgroundTint="@color/honor"
+            android:paddingStart="12dp"
+            android:paddingEnd="8dp"
+            android:layout_marginHorizontal="10dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="10dp"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:id="@+id/searchIcon"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginEnd="8dp"
+                android:src="@android:drawable/ic_menu_search"
+                app:tint="@color/black" />
+
+            <EditText
+                android:id="@+id/etSearchMember"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="সদস্য সার্চ করুন"
+                android:background="@android:color/transparent"
+                android:inputType="text"
+                android:singleLine="true"
+                android:textSize="16sp" />
+        </LinearLayout>
+
+        <!-- RecyclerView -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvMemberList"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
             android:layout_weight="1"
-            android:hint="সদস্য সার্চ করুন"
-            android:background="@android:color/transparent"
-            android:inputType="text"
-            android:singleLine="true"
-            android:textSize="16sp" />
+            android:padding="8dp"
+            android:layout_marginBottom="48dp"
+            android:clipToPadding="false" />
     </LinearLayout>
 
-    <!-- RecyclerView -->
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rvMemberList"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:layout_marginStart="4dp"
-        android:padding="8dp"
-        android:clipToPadding="false" />
-
-    <!-- FloatingActionButton should be inside a FrameLayout or CoordinatorLayout -->
-    <FrameLayout
-        android:layout_width="match_parent"
+    <!-- Floating Action Button -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabAdd"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:padding="8dp">
+        android:layout_gravity="bottom|end"
+        android:layout_marginBottom="56dp"
+        android:layout_marginEnd="12dp"
+        android:src="@drawable/baseline_add_24"
+        android:contentDescription="Add"
+        app:tint="@color/white"
+        app:backgroundTint="@color/toolbar" />
 
-        <com.google.android.material.floatingactionbutton.FloatingActionButton
-            android:id="@+id/fabAdd"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="end|bottom"
-            android:layout_marginEnd="10dp"
-            android:layout_marginBottom="56dp"
-            android:src="@drawable/baseline_add_24"
-            android:contentDescription="Add"
-            app:tint="@color/white"
-            app:backgroundTint="@color/toolbar" />
-    </FrameLayout>
-
-</LinearLayout>
+</FrameLayout>

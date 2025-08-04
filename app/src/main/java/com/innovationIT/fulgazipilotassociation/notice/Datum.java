@@ -1,6 +1,7 @@
 package com.innovationIT.fulgazipilotassociation.notice;
 
 import com.google.gson.annotations.Expose;
+import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 
 import java.io.Serializable;
@@ -19,13 +20,23 @@ public class Datum implements Serializable {
     private String description;
     @SerializedName("image")
     @Expose
+    @JsonAdapter(ImageDeserializer.class)
     private List<Image> image;
     @SerializedName("created_at")
     @Expose
     private String createdAt;
+    @SerializedName("updated_at")
+    @Expose
+    private String updatedAt;
+    @SerializedName("created_by_ip")
+    @Expose
+    private String createdByIp;
+    @SerializedName("updated_by_ip")
+    @Expose
+    private String updatedByIp;
     @SerializedName("created_at_formatted")
     @Expose
-    private String createdAtFormatted;
+    private String postingTime;
 
     public Integer getId() {
         return id;
@@ -67,12 +78,36 @@ public class Datum implements Serializable {
         this.createdAt = createdAt;
     }
 
-    public String getCreatedAtFormatted() {
-        return createdAtFormatted;
+    public String getUpdatedAt() {
+        return updatedAt;
     }
 
-    public void setCreatedAtFormatted(String createdAtFormatted) {
-        this.createdAtFormatted = createdAtFormatted;
+    public void setUpdatedAt(String updatedAt) {
+        this.updatedAt = updatedAt;
+    }
+
+    public String getCreatedByIp() {
+        return createdByIp;
+    }
+
+    public void setCreatedByIp(String createdByIp) {
+        this.createdByIp = createdByIp;
+    }
+
+    public String getUpdatedByIp() {
+        return updatedByIp;
+    }
+
+    public void setUpdatedByIp(String updatedByIp) {
+        this.updatedByIp = updatedByIp;
+    }
+
+    public String getPostingTime() {
+        return postingTime;
+    }
+
+    public void setPostingTime(String postingTime) {
+        this.postingTime = postingTime;
     }
 
 }

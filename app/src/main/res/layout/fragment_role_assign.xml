@@ -10,12 +10,14 @@
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:backgroundTint="@color/white"
         android:padding="16dp">
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:orientation="vertical"
+            android:elevation="4dp"
             android:gravity="center_horizontal">
 
             <!-- Designation Card -->
@@ -28,6 +30,7 @@
                 android:focusable="true"
                 android:foreground="?attr/selectableItemBackground"
                 app:cardElevation="4dp"
+                android:backgroundTint="@color/white"
                 app:cardCornerRadius="16dp"
                 app:strokeWidth="0dp"
                 android:transitionName="designationCard">
@@ -81,6 +84,7 @@
                 android:layout_marginBottom="16dp"
                 android:clickable="true"
                 android:focusable="true"
+                android:backgroundTint="@color/white"
                 android:foreground="?attr/selectableItemBackground"
                 app:cardElevation="4dp"
                 app:cardCornerRadius="16dp"
@@ -136,6 +140,7 @@
                 android:layout_marginBottom="16dp"
                 android:clickable="true"
                 android:focusable="true"
+                android:backgroundTint="@color/white"
                 android:foreground="?attr/selectableItemBackground"
                 app:cardElevation="4dp"
                 app:cardCornerRadius="16dp"
@@ -193,6 +198,7 @@
                 android:focusable="true"
                 android:foreground="?attr/selectableItemBackground"
                 app:cardElevation="4dp"
+                android:backgroundTint="@color/white"
                 app:cardCornerRadius="16dp"
                 app:strokeWidth="0dp"
                 android:transitionName="roleListCard">

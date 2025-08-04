@@ -9,7 +9,7 @@ import retrofit2.converter.gson.GsonConverterFactory;
 public class RetroficClient {
     private static Retrofit retrofit = null;
     private static String BASE_URL = "https://pilotian2007.digiins.net/api/";
- //   private static String BASE_URL = "http://192.168.0.106:8001/api/";
+   // private static String BASE_URL = "http://192.168.0.115:8001/api/";
 
     public static Retrofit getRetrofit(){
         if( retrofit == null){

@@ -176,4 +176,158 @@ public class PermissionHelper {
     public boolean isMember() {
         return sessionManager.getUserType() == 3;
     }
+    
+    /**
+     * Check if user can access a specific activity based on user type and permissions
+     */
+    public boolean canAccessActivity(String activityName) {
+        // Admin (user type 1) can access everything
+        if (isAdmin()) {
+            return true;
+        }
+        
+        // For user types 2 and 3, check specific permissions
+        switch (activityName.toLowerCase()) {
+            case "account":
+                return hasPermission(PermissionConstants.ACCOUNT_LIST);
+            case "committee":
+                return hasPermission(PermissionConstants.COMMITTEE_LIST);
+            case "member":
+                return hasPermission(PermissionConstants.MEMBER_LIST);
+            case "event":
+                return hasPermission(PermissionConstants.EVENT_LIST);
+            case "notice":
+                return hasPermission(PermissionConstants.NOTICE_LIST);
+            case "bill":
+            case "transaction":
+                return hasPermission(PermissionConstants.BILL_PAID_LIST) || 
+                       hasPermission(PermissionConstants.BILL_UNPAID_LIST);
+            case "role":
+                return hasPermission(PermissionConstants.ROLE_LIST);
+            case "report":
+                return hasPermission(PermissionConstants.REPORT_LIST);
+            default:
+                return false;
+        }
+    }
+    
+    /**
+     * Check if user can perform a specific action
+     */
+    public boolean canPerformAction(String action) {
+        // Admin can perform all actions
+        if (isAdmin()) {
+            return true;
+        }
+        
+        switch (action.toLowerCase()) {
+            case "add_member":
+                return hasPermission(PermissionConstants.MEMBER_STORE);
+            case "edit_member":
+                return hasPermission(PermissionConstants.MEMBER_EDIT);
+            case "delete_member":
+                return hasPermission(PermissionConstants.MEMBER_DELETE);
+            case "add_event":
+                return hasPermission(PermissionConstants.EVENT_STORE);
+            case "edit_event":
+                return hasPermission(PermissionConstants.EVENT_EDIT);
+            case "delete_event":
+                return hasPermission(PermissionConstants.EVENT_DELETE);
+            case "add_notice":
+                return hasPermission(PermissionConstants.NOTICE_STORE);
+            case "edit_notice":
+                return hasPermission(PermissionConstants.NOTICE_EDIT);
+            case "delete_notice":
+                return hasPermission(PermissionConstants.NOTICE_DELETE);
+            case "generate_bill":
+                return hasPermission(PermissionConstants.BILL_GENERATE);
+            case "edit_bill":
+                return hasPermission(PermissionConstants.BILL_EDIT);
+            case "print_bill":
+                return hasPermission(PermissionConstants.BILL_PRINT);
+            case "add_committee":
+                return hasPermission(PermissionConstants.COMMITTEE_STORE);
+            case "edit_committee":
+                return hasPermission(PermissionConstants.COMMITTEE_EDIT);
+            case "delete_committee":
+                return hasPermission(PermissionConstants.COMMITTEE_DELETE);
+            case "add_account":
+                return hasPermission(PermissionConstants.ACCOUNT_STORE);
+            case "create_role":
+                return hasPermission(PermissionConstants.ROLE_CREATE);
+            case "assign_role":
+                return hasPermission(PermissionConstants.ROLE_ASSIGN);
+            case "revoke_role":
+                return hasPermission(PermissionConstants.ROLE_REVOKE);
+            default:
+                return false;
+        }
+    }
+    
+    /**
+     * Setup activity access with permission check
+     */
+    public void setupActivityAccess(View view, String activityName, View.OnClickListener clickListener) {
+        if (canAccessActivity(activityName)) {
+            view.setEnabled(true);
+            view.setAlpha(1.0f);
+            view.setOnClickListener(clickListener);
+        } else {
+            view.setEnabled(false);
+            view.setAlpha(0.5f);
+            view.setOnClickListener(v -> showPermissionDeniedMessage("access " + activityName));
+        }
+    }
+    
+    /**
+     * Setup action button with permission check
+     */
+    public void setupActionButton(Button button, String action, String actionDescription, View.OnClickListener clickListener) {
+        if (canPerformAction(action)) {
+            button.setEnabled(true);
+            button.setAlpha(1.0f);
+            button.setOnClickListener(clickListener);
+        } else {
+            button.setEnabled(false);
+            button.setAlpha(0.5f);
+            button.setOnClickListener(v -> showPermissionDeniedMessage(actionDescription));
+        }
+    }
+    
+    /**
+     * Setup action image button with permission check
+     */
+    public void setupActionImageButton(ImageButton button, String action, String actionDescription, View.OnClickListener clickListener) {
+        if (canPerformAction(action)) {
+            button.setEnabled(true);
+            button.setAlpha(1.0f);
+            button.setOnClickListener(clickListener);
+        } else {
+            button.setEnabled(false);
+            button.setAlpha(0.5f);
+            button.setOnClickListener(v -> showPermissionDeniedMessage(actionDescription));
+        }
+    }
+    
+    /**
+     * Check permission and finish activity if denied
+     */
+    public boolean checkActivityPermission(String permission, String activityName) {
+        if (!hasPermission(permission)) {
+            showPermissionDeniedMessage("access " + activityName);
+            return false;
+        }
+        return true;
+    }
+    
+    /**
+     * Check action permission and show message if denied
+     */
+    public boolean checkActionPermission(String action, String actionDescription) {
+        if (!canPerformAction(action)) {
+            showPermissionDeniedMessage(actionDescription);
+            return false;
+        }
+        return true;
+    }
 } 

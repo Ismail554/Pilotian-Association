@@ -53,7 +53,7 @@ public class AccountActivity extends AppCompatActivity {
     private static List<Datum> accountList = new ArrayList<>();
     private SessionManager sessionManager;
     private ExtendedFloatingActionButton addAccountFab;
-    @SuppressLint("MissingInflatedId")
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -158,14 +158,25 @@ public class AccountActivity extends AppCompatActivity {
         apiService.getAccount("Bearer " + savedToken).enqueue(new Callback<AccountResponse>() {
             @Override
             public void onResponse(Call<AccountResponse> call, Response<AccountResponse> response) {
-                if (response.isSuccessful()) {
-                    AccountResponse accountResponse = response.body();
-                    accountList = accountResponse.getData().getData();
-                    setRecycler();
-                } else {
-                    Toast.makeText(AccountActivity.this, "Failed to load the data.", Toast.LENGTH_SHORT).show();
+                switch (response.code()){
+                    case 200:
+                        if (response.isSuccessful()) {
+                            AccountResponse accountResponse = response.body();
+                            accountList = accountResponse.getData().getData();
+                            setRecycler();
+
+                        } else {
+                            Toast.makeText(AccountActivity.this, "Failed to load the data.", Toast.LENGTH_SHORT).show();
+                        }
+                        break;
+                    case 204:
+                        Toast.makeText(AccountActivity.this, "No content (no accounts).", Toast.LENGTH_SHORT).show();
+                        break;
+                    case 403:
+                        Toast.makeText(AccountActivity.this, "You don't have permission.", Toast.LENGTH_SHORT).show();
                 }
             }
+
 
             @Override
             public void onFailure(Call<AccountResponse> call, Throwable t) {

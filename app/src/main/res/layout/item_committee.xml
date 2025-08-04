@@ -77,9 +77,17 @@
             app:layout_constraintBottom_toBottomOf="parent">
 
             <ImageView
+                android:id="@+id/btnBadge"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:visibility="gone"
+                android:contentDescription="Edit"
+                android:src="@drawable/ic_badge"/>
+            <ImageView
                 android:id="@+id/btnEdit"
                 android:layout_width="32dp"
                 android:layout_height="32dp"
+                android:visibility="visible"
                 android:backgroundTint="@color/colorGreen"
                 android:background="@drawable/oval_card"
                 android:contentDescription="Edit"
@@ -90,6 +98,7 @@
                 android:layout_width="32dp"
                 android:layout_height="32dp"
                 android:layout_marginStart="8dp"
+                android:visibility="visible"
                 android:background="@drawable/oval_card"
                 android:contentDescription="Delete"
                 android:src="@drawable/ic_delete_red" />

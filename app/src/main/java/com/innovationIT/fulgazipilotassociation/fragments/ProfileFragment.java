@@ -27,16 +27,21 @@ import com.bumptech.glide.Glide;
 import com.google.android.material.button.MaterialButton;
 import com.innovationIT.fulgazipilotassociation.R;
 import com.innovationIT.fulgazipilotassociation.RetroficClient;
+import com.innovationIT.fulgazipilotassociation.activity.EditMemberProfile;
 import com.innovationIT.fulgazipilotassociation.activity.LoginActivity;
+import com.innovationIT.fulgazipilotassociation.activity.MemberProfile;
 import com.innovationIT.fulgazipilotassociation.activity.TransactionActivity;
 import com.innovationIT.fulgazipilotassociation.api.ApiService;
 import com.innovationIT.fulgazipilotassociation.committee.UpdateCommittee;
 import com.innovationIT.fulgazipilotassociation.login.LogoutResponse;
+import com.innovationIT.fulgazipilotassociation.member_model.Datum;
 import com.innovationIT.fulgazipilotassociation.utils.SessionManager;
 
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.util.HashSet;
+import java.util.Set;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -45,13 +50,15 @@ import retrofit2.Response;
 public class ProfileFragment extends Fragment {
     private ImageView ivProfile;
     private TextView tvName, tvEmail, tvBalance, tvDue;
-    private Button btnPaymentHistory, btnChangePass, btnLogout, btnEditProfile;
+    private Button btnPaymentHistory, btnChangePass, btnLogout, btnEditProfile, myPermissions;
     private ActivityResultLauncher<Intent> imagePickerLauncher;
     private ActivityResultLauncher<Intent> editProfileLauncher;
     private Bitmap currentBitmap;
     private ApiService apiService;
     private SessionManager sessionManager;
     private MaterialButton btnTransactionsHistory;
+    private Datum currentMemberProfile; // Store the current member profile
+
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -130,6 +137,7 @@ public class ProfileFragment extends Fragment {
         btnChangePass = view.findViewById(R.id.btnChangePass);
         btnLogout = view.findViewById(R.id.btnLogout);
         btnTransactionsHistory = view.findViewById(R.id.btnTransactionsHistory);
+        myPermissions = view.findViewById(R.id.myPermissions);
     }
 
     private void loadUserData() {
@@ -177,6 +185,11 @@ public class ProfileFragment extends Fragment {
             public void onResponse(Call<com.innovationIT.fulgazipilotassociation.memberProfile.MemberProfileResponse> call, Response<com.innovationIT.fulgazipilotassociation.memberProfile.MemberProfileResponse> response) {
                 if (response.isSuccessful() && response.body() != null && response.body().getData() != null && !response.body().getData().isEmpty()) {
                     com.innovationIT.fulgazipilotassociation.member_model.Datum member = response.body().getData().get(0);
+                    
+                    // Store the member profile for editing - THIS WAS MISSING!
+                    currentMemberProfile = member;
+                    android.util.Log.d("ProfileFragment", "Member profile loaded successfully: " + member.getName());
+                    
                     String name = member.getName();
                     String designation = member.getDesignation();
                     String email = member.getEmail() != null ? member.getEmail().toString() : null;
@@ -233,14 +246,19 @@ public class ProfileFragment extends Fragment {
         });
 
         btnEditProfile.setOnClickListener(v -> {
-          int userType = sessionManager.getUserType();
-          if(userType == 2 && userType == 1){
-              Intent intent = new Intent(getActivity(), UpdateCommittee.class);
-              startActivity(intent);
-          }else {
-              Intent intent = new Intent(getActivity(), UpdateCommittee.class);
-              startActivity(intent);
-          }
+            int isAdmin = sessionManager.getUserType();
+            if(isAdmin == 1){
+                Toast.makeText(getContext(), "Admin has no profile", Toast.LENGTH_SHORT).show();
+            }else {
+                android.util.Log.d("ProfileFragment", "Edit profile clicked. currentMemberProfile: " + (currentMemberProfile != null ? "NOT NULL" : "NULL"));
+                if (currentMemberProfile != null) {
+                    Intent intent = new Intent(getActivity(), EditMemberProfile.class);
+                    intent.putExtra("data", currentMemberProfile); // Use 'data' as key
+                    startActivity(intent);
+                } else {
+                    Toast.makeText(getActivity(), "Profile data not loaded yet", Toast.LENGTH_SHORT).show();
+                }
+            }
 
         });
 
@@ -259,6 +277,9 @@ public class ProfileFragment extends Fragment {
 
         btnTransactionsHistory.setOnClickListener(v ->{
             startActivity(new Intent(requireContext(), TransactionActivity.class));
+        });
+        myPermissions.setOnClickListener(v -> {
+            showUserPermissions();
         });
     }
 
@@ -414,5 +435,77 @@ public class ProfileFragment extends Fragment {
 
         cancelBtn.setOnClickListener(v -> dialog.dismiss());
         dialog.show();
+    }
+
+    private void showUserPermissions() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(requireContext());
+        View dialogView = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_user_permissions, null);
+        builder.setView(dialogView);
+        AlertDialog dialog = builder.create();
+        dialog.setCancelable(true);
+        dialog.getWindow().setBackgroundDrawable(ContextCompat.getDrawable(requireContext(), R.drawable.rounded_dialog_bg));
+        // Apply rounded corners background
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawable(ContextCompat.getDrawable(requireContext(), R.drawable.rounded_dialog_bg));
+        }
+        dialog.show();
+
+        // Get views
+        TextView permissionsText = dialogView.findViewById(R.id.permissionsText);
+        Button closeBtn = dialogView.findViewById(R.id.closeBtn);
+
+        // Get user type and permissions
+        String userType = sessionManager.getUserTypeString();
+        Set<String> permissions = sessionManager.getAllPermissions();
+        
+        // Direct check of SharedPreferences to bypass developer mode
+        Set<String> directPermissions = requireActivity()
+                .getSharedPreferences("FulgaziPilotPrefs", 0)
+                .getStringSet("user_permissions", new HashSet<>());
+        
+        android.util.Log.d("ProfileFragment", "User type: " + userType);
+        android.util.Log.d("ProfileFragment", "User permissions count: " + (permissions != null ? permissions.size() : 0));
+        android.util.Log.d("ProfileFragment", "Direct permissions count: " + (directPermissions != null ? directPermissions.size() : 0));
+        android.util.Log.d("ProfileFragment", "Session persistence enabled: " + sessionManager.isSessionPersistenceEnabled());
+        android.util.Log.d("ProfileFragment", "Developer mode: " + (sessionManager.getAllPermissions().contains("*") ? "true" : "false"));
+        
+        if (permissions != null) {
+            for (String permission : permissions) {
+                android.util.Log.d("ProfileFragment", "Permission: " + permission);
+            }
+        } else {
+            android.util.Log.d("ProfileFragment", "Permissions is null");
+        }
+        
+        if (directPermissions != null) {
+            for (String permission : directPermissions) {
+                android.util.Log.d("ProfileFragment", "Direct Permission: " + permission);
+            }
+        } else {
+            android.util.Log.d("ProfileFragment", "Direct permissions is null");
+        }
+        
+        // Build the display text
+        StringBuilder displayText = new StringBuilder();
+        displayText.append("User Type: ").append(userType).append("\n\n");
+        
+        // Always use direct permissions to show actual stored permissions
+        if (directPermissions != null && !directPermissions.isEmpty()) {
+            displayText.append("Your Permissions:\n");
+            for (String permission : directPermissions) {
+                displayText.append("• ").append(permission).append("\n");
+            }
+        } else if (permissions != null && !permissions.isEmpty() && !permissions.contains("*")) {
+            displayText.append("Your Permissions:\n");
+            for (String permission : permissions) {
+                displayText.append("• ").append(permission).append("\n");
+            }
+        } else {
+            displayText.append("Permissions: All permissions (Admin mode or no specific permissions assigned)");
+        }
+        
+        permissionsText.setText(displayText.toString());
+
+        closeBtn.setOnClickListener(v -> dialog.dismiss());
     }
 }

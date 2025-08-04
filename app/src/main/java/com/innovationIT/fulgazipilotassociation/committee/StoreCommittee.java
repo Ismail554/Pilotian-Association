@@ -24,7 +24,7 @@ import okhttp3.RequestBody;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
-import com.innovationIT.fulgazipilotassociation.util.DropdownAdapter;
+import com.innovationIT.fulgazipilotassociation.util.SimpleDropdownAdapter;
 
 public class StoreCommittee extends AppCompatActivity {
     private EditText etName, etPhone, etDesignationId, etYear, etFacebookUrl, etInstagramUrl, etTwitterUrl;
@@ -73,7 +73,7 @@ public class StoreCommittee extends AppCompatActivity {
                         names.add(d.getName());
                         designationIds.add(d.getId());
                     }
-                    DropdownAdapter adapter = new DropdownAdapter(StoreCommittee.this, R.layout.dropdown_item, names);
+                    SimpleDropdownAdapter adapter = new SimpleDropdownAdapter(StoreCommittee.this, R.layout.simple_dropdown_item, names);
                     spinnerDesignation.setAdapter(adapter);
                 }
             }
@@ -89,7 +89,7 @@ public class StoreCommittee extends AppCompatActivity {
         for (int y = 2025; y <= 2035; y++) {
             years.add(String.valueOf(y));
         }
-        DropdownAdapter adapter = new DropdownAdapter(this, R.layout.dropdown_item, years);
+        SimpleDropdownAdapter adapter = new SimpleDropdownAdapter(this, R.layout.simple_dropdown_item, years);
         spinnerYear.setAdapter(adapter);
     }
 

@@ -13,6 +13,7 @@ import com.innovationIT.fulgazipilotassociation.model.role_assign.membership.mem
 import com.innovationIT.fulgazipilotassociation.model.role_list.RoleListResponse;
 import com.innovationIT.fulgazipilotassociation.model.user_drop_down.User_Dropdown_response;
 import com.innovationIT.fulgazipilotassociation.notice.NoticeResponse;
+import com.innovationIT.fulgazipilotassociation.notice.NoticeResponseSimple;
 import com.innovationIT.fulgazipilotassociation.payment_method.PaymentMethodResponse;
 import com.innovationIT.fulgazipilotassociation.showbill.ShowBillResponse;
 import com.innovationIT.fulgazipilotassociation.transaction.TransactionResponse;
@@ -181,6 +182,9 @@ public interface ApiService {
                                     @Field("search") String search,
                                     @Field("from") String from,
                                     @Field("to") String to);
+
+    @GET("notices")
+    Call<NoticeResponseSimple> fetchNotices(@Header("Authorization") String token);
 
     //Update a committee
     @Multipart

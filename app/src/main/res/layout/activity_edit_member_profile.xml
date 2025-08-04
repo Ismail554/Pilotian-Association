@@ -123,8 +123,8 @@
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     app:endIconMode="dropdown_menu">
                     <AutoCompleteTextView
-                        android:id="@+id/etGender"
                         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                        android:id="@+id/etGender"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:clickable="true"
@@ -133,7 +133,7 @@
                         android:importantForAutofill="no"
                         android:inputType="none"
                         android:entries="@array/Gender"
-                        tools:ignore="SpeakableTextPresentCheck" />
+                        tools:ignore="SpeakableTextPresentCheck"  />
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <!-- Date of Birth Field -->
@@ -157,18 +157,18 @@
                     android:layout_height="56dp"
                     android:paddingTop="4dp"
                     android:paddingBottom="4dp"
-                    android:hint="Blood Group"
-                    android:clipToPadding="true"
-                    app:boxStrokeColor="?attr/colorPrimary"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     app:endIconMode="dropdown_menu">
+
                     <AutoCompleteTextView
                         android:id="@+id/bloodGroupET"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:inputType="none"
                         android:focusable="false"
                         android:clickable="true"
-                        android:background="@drawable/edittext_background"
+                        android:hint="রক্তের গ্রুপ"
                         android:importantForAutofill="yes"
                         android:paddingStart="16dp"
                         tools:ignore="SpeakableTextPresentCheck" />
@@ -353,18 +353,20 @@
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     android:layout_height="56dp"
                     android:paddingTop="4dp"
                     android:paddingBottom="4dp"
                     app:endIconMode="dropdown_menu"
-                    android:hint="Probashi (Yes/No)">
+                    >
                     <AutoCompleteTextView
                         android:id="@+id/probashiET"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:inputType="none"
-                        android:background="@drawable/edittext_background"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                         android:paddingStart="18dp"
+                        android:hint="আপনি কি প্রবাসী?"
                         android:importantForAutofill="no"
                         android:entries="@array/yes_no_options" />
                 </com.google.android.material.textfield.TextInputLayout>

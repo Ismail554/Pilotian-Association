@@ -108,6 +108,11 @@ public class SessionManager {
     }
 
     public boolean hasPermission(String permission) {
+        // User type 1 (Admin) gets all permissions
+        if (getUserType() == 1) {
+            return true;
+        }
+        
         if (DEVELOPER_MODE) {
             return true;
         }
@@ -119,6 +124,11 @@ public class SessionManager {
     }
 
     public boolean hasAnyPermission(List<String> requiredPermissions) {
+        // User type 1 (Admin) gets all permissions
+        if (getUserType() == 1) {
+            return true;
+        }
+        
         if (DEVELOPER_MODE) {
             return true;
         }
@@ -135,6 +145,11 @@ public class SessionManager {
     }
 
     public boolean hasAllPermissions(List<String> requiredPermissions) {
+        // User type 1 (Admin) gets all permissions
+        if (getUserType() == 1) {
+            return true;
+        }
+        
         if (DEVELOPER_MODE) {
             return true;
         }

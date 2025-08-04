@@ -18,7 +18,6 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import com.innovationIT.fulgazipilotassociation.RetroficClient;
 import com.innovationIT.fulgazipilotassociation.adapter.role_assign.AssignedRole_adapter;
-import com.innovationIT.fulgazipilotassociation.model.role_assign.Datum;
 import com.innovationIT.fulgazipilotassociation.model.role_assign.AssigedRoleListResponse;
 import com.innovationIT.fulgazipilotassociation.api.ApiService;
 import com.innovationIT.fulgazipilotassociation.utils.SessionManager;
@@ -38,11 +37,14 @@ import com.innovationIT.fulgazipilotassociation.login.LogoutResponse;
 import okhttp3.RequestBody;
 import okhttp3.MediaType;
 import androidx.constraintlayout.widget.ConstraintLayout;
+import com.innovationIT.fulgazipilotassociation.util.DropdownAdapter;
+import com.innovationIT.fulgazipilotassociation.util.SimpleDropdownAdapter;
+import com.innovationIT.fulgazipilotassociation.user_dropdown.Datum;
 
 public class Assigned_RoleList extends AppCompatActivity {
     private RecyclerView recyclerView;
     private AssignedRole_adapter adapter;
-    private List<Datum> assignedRoleList = new ArrayList<>();
+    private List<com.innovationIT.fulgazipilotassociation.model.role_assign.Datum> assignedRoleList = new ArrayList<>();
     private ApiService apiService;
     private SessionManager sessionManager;
     private SwipeRefreshLayout swipeRefreshLayout;
@@ -50,6 +52,11 @@ public class Assigned_RoleList extends AppCompatActivity {
     private String currentSearchTerm = "";
     private ConstraintLayout searchBarContainer;
     private MaterialButton userInitial;
+    
+    // Variables for user dropdown
+    private List<com.innovationIT.fulgazipilotassociation.user_dropdown.Datum> userDataList = new ArrayList<>();
+    private Integer selectedUserId = null;
+    private String selectedUserName = null;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -103,17 +110,21 @@ public class Assigned_RoleList extends AppCompatActivity {
                 .setNegativeButton("Cancel", null)
                 .create();
 
+            // Reset selection when dialog opens
+            selectedUserId = null;
+            selectedUserName = null;
+
             // Prepare lists to map names to IDs
             List<String> roleNames = new ArrayList<>();
-            List<String> userNames = new ArrayList<>();
-            List<Integer> userIds = new ArrayList<>();
             String token = "Bearer " + sessionManager.getToken();
 
             // Configure AutoCompleteTextView for dropdown functionality
             roleSpinner.setFocusable(false);
             roleSpinner.setFocusableInTouchMode(false);
+            roleSpinner.setInputType(android.text.InputType.TYPE_NULL);
             userSpinner.setFocusable(false);
             userSpinner.setFocusableInTouchMode(false);
+            userSpinner.setInputType(android.text.InputType.TYPE_NULL);
 
             // Fetch roles
             apiService.fetchRoles(token, "").enqueue(new Callback<RoleListResponse>() {
@@ -123,11 +134,34 @@ public class Assigned_RoleList extends AppCompatActivity {
                         for (com.innovationIT.fulgazipilotassociation.model.role_list.Datum d : response.body().getData().getData()) {
                             roleNames.add(d.getName());
                         }
-                        ArrayAdapter<String> roleAdapter = new ArrayAdapter<>(Assigned_RoleList.this, android.R.layout.simple_dropdown_item_1line, roleNames);
+                        // Use custom DropdownAdapter for simple styling (roles don't have images)
+                        SimpleDropdownAdapter roleAdapter = new SimpleDropdownAdapter(Assigned_RoleList.this, R.layout.simple_dropdown_item, roleNames);
                         roleSpinner.setAdapter(roleAdapter);
                         
+                        android.util.Log.d("Assigned_RoleList", "Role dropdown setup with " + roleNames.size() + " roles");
+                        
+                        // Set threshold to show dropdown on any character
+                        roleSpinner.setThreshold(1);
+                        
                         // Add click listener to show dropdown
-                        roleSpinner.setOnClickListener(v -> roleSpinner.showDropDown());
+                        roleSpinner.setOnClickListener(v -> {
+                            roleSpinner.showDropDown();
+                            roleSpinner.requestFocus();
+                        });
+                        
+                        // Add text change listener for better dropdown behavior
+                        roleSpinner.addTextChangedListener(new TextWatcher() {
+                            @Override
+                            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+                            @Override
+                            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                                if (s.length() > 0) {
+                                    roleSpinner.showDropDown();
+                                }
+                            }
+                            @Override
+                            public void afterTextChanged(Editable s) {}
+                        });
                     }
                 }
                 @Override public void onFailure(Call<RoleListResponse> call, Throwable t) {
@@ -136,35 +170,77 @@ public class Assigned_RoleList extends AppCompatActivity {
             });
 
             // Fetch users
-            apiService.userDropDownList().enqueue(new Callback<com.innovationIT.fulgazipilotassociation.model.user_drop_down.User_Dropdown_response>() {
+            apiService.UserDropdown().enqueue(new Callback<com.innovationIT.fulgazipilotassociation.user_dropdown.UserDropdownResponse>() {
                 @Override
-                public void onResponse(Call<com.innovationIT.fulgazipilotassociation.model.user_drop_down.User_Dropdown_response> call, Response<com.innovationIT.fulgazipilotassociation.model.user_drop_down.User_Dropdown_response> response) {
+                public void onResponse(Call<com.innovationIT.fulgazipilotassociation.user_dropdown.UserDropdownResponse> call, Response<com.innovationIT.fulgazipilotassociation.user_dropdown.UserDropdownResponse> response) {
                     if (response.isSuccessful() && response.body() != null && response.body().getData() != null) {
-                        for (com.innovationIT.fulgazipilotassociation.model.user_drop_down.Datum d : response.body().getData()) {
-                            userNames.add(d.getName());
-                            userIds.add(d.getId());
-                        }
-                        ArrayAdapter<String> userAdapter = new ArrayAdapter<>(Assigned_RoleList.this, android.R.layout.simple_dropdown_item_1line, userNames);
+                        List<com.innovationIT.fulgazipilotassociation.user_dropdown.Datum> userData = response.body().getData();
+                        
+                        // Store the user data for later use
+                        userDataList.clear();
+                        userDataList.addAll(userData);
+                        
+                        // Use custom DropdownAdapter with detailed layout
+                        DropdownAdapter userAdapter = new DropdownAdapter(Assigned_RoleList.this, R.layout.dropdown_item, userData);
                         userSpinner.setAdapter(userAdapter);
                         
+                        android.util.Log.d("Assigned_RoleList", "User dropdown setup with " + userData.size() + " users");
+                        
+                        // Configure dropdown behavior
+                        userSpinner.setThreshold(1);
+                        userSpinner.setDropDownHeight(400); // Set dropdown height
+                        
+                        // Add item click listener to handle selection properly
+                        userSpinner.setOnItemClickListener((parent, view, position, id) -> {
+                            com.innovationIT.fulgazipilotassociation.user_dropdown.Datum selectedUser = userData.get(position);
+                            userSpinner.setText(selectedUser.getName(), false);
+                            selectedUserId = selectedUser.getId();
+                            selectedUserName = selectedUser.getName();
+                            android.util.Log.d("Assigned_RoleList", "Selected user: " + selectedUserName + " (ID: " + selectedUserId + ")");
+                            
+                            // Show a brief toast to confirm selection
+                            Toast.makeText(Assigned_RoleList.this, "Selected: " + selectedUserName, Toast.LENGTH_SHORT).show();
+                        });
+                        
                         // Add click listener to show dropdown
-                        userSpinner.setOnClickListener(v -> userSpinner.showDropDown());
+                        userSpinner.setOnClickListener(v -> {
+                            userSpinner.showDropDown();
+                            userSpinner.requestFocus();
+                        });
+                        
+                        // Add focus change listener to show dropdown when focused
+                        userSpinner.setOnFocusChangeListener((v, hasFocus) -> {
+                            if (hasFocus) {
+                                userSpinner.showDropDown();
+                            }
+                        });
+                        
+                        // Add text change listener for better dropdown behavior
+                        userSpinner.addTextChangedListener(new TextWatcher() {
+                            @Override
+                            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+                            @Override
+                            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                                if (s.length() > 0) {
+                                    userSpinner.showDropDown();
+                                }
+                            }
+                            @Override
+                            public void afterTextChanged(Editable s) {}
+                        });
                     }
                 }
-                @Override public void onFailure(Call<com.innovationIT.fulgazipilotassociation.model.user_drop_down.User_Dropdown_response> call, Throwable t) {
+                @Override public void onFailure(Call<com.innovationIT.fulgazipilotassociation.user_dropdown.UserDropdownResponse> call, Throwable t) {
                     Toast.makeText(Assigned_RoleList.this, "Failed to load users: " + t.getMessage(), Toast.LENGTH_SHORT).show();
                 }
             });
 
             assignBtn.setOnClickListener(btn -> {
-                int userPosition = userNames.indexOf(userSpinner.getText().toString());
-                if (userPosition < 0) {
+                // Check if a user is selected
+                if (selectedUserId == null || selectedUserName == null) {
                     Toast.makeText(this, "Please select a user", Toast.LENGTH_SHORT).show();
                     return;
                 }
-                
-                int userId = userIds.get(userPosition);
-                String userName = userNames.get(userPosition);
                 
                 // Check if role is selected (optional)
                 String selectedRoleText = roleSpinner.getText().toString();
@@ -175,11 +251,11 @@ public class Assigned_RoleList extends AppCompatActivity {
                     String roleName = roleNames.get(rolePosition);
                     new AlertDialog.Builder(this)
                         .setTitle("Confirm Assignment")
-                        .setMessage("Assign role '" + roleName + "' to user '" + userName + "'?")
+                        .setMessage("Assign role '" + roleName + "' to user '" + selectedUserName + "'?")
                         .setPositiveButton("Yes", (d, w) -> {
                             List<String> roles = new ArrayList<>();
                             roles.add(roleName); // send role name, not ID
-                            apiService.assignToUser(token, userId, roles).enqueue(new Callback<LogoutResponse>() {
+                            apiService.assignToUser(token, selectedUserId, roles).enqueue(new Callback<LogoutResponse>() {
                                 @Override
                                 public void onResponse(Call<LogoutResponse> call, Response<LogoutResponse> response) {
                                     if (response.isSuccessful()) {
@@ -201,10 +277,10 @@ public class Assigned_RoleList extends AppCompatActivity {
                     // No role selected - just assign user without role
                     new AlertDialog.Builder(this)
                         .setTitle("Confirm Assignment")
-                        .setMessage("Assign user '" + userName + "' without any role?")
+                        .setMessage("Assign user '" + selectedUserName + "' without any role?")
                         .setPositiveButton("Yes", (d, w) -> {
                             List<String> roles = new ArrayList<>();
-                            apiService.assignToUser(token, userId, roles).enqueue(new Callback<LogoutResponse>() {
+                            apiService.assignToUser(token, selectedUserId, roles).enqueue(new Callback<LogoutResponse>() {
                                 @Override
                                 public void onResponse(Call<LogoutResponse> call, Response<LogoutResponse> response) {
                                     if (response.isSuccessful()) {

@@ -73,7 +73,6 @@ public class MainActivity extends AppCompatActivity {
             initializeFCM();
         }
 
-
         // Set click listeners for dashboard cards
         profileCard.setOnClickListener(v -> {
             startActivity(new Intent(MainActivity.this, MemberProfile.class));
@@ -103,24 +102,25 @@ public class MainActivity extends AppCompatActivity {
         invoiceCard.setOnClickListener(v -> {
            Intent intent = new Intent(MainActivity.this, TransactionActivity.class);
            startActivity(intent);
-            Toast.makeText(this, "Your invoices here ", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Transactions ", Toast.LENGTH_SHORT).show();
         });
 
         waitingList.setOnClickListener(v -> {
            Intent intent = new Intent(MainActivity.this, Waiting_memberList.class);
            startActivity(intent);
-            Toast.makeText(this, "Waiting members ", Toast.LENGTH_SHORT).show();
+
         });
         complainCard.setOnClickListener(v -> {
            Intent intent = new Intent(MainActivity.this, NewCommittee.class);
            startActivity(intent);
-            Toast.makeText(this, "Make your complain.", Toast.LENGTH_SHORT).show();
+
         });
         noticeCard.setOnClickListener(v -> {
            Intent intent = new Intent(MainActivity.this, NoticeActivity.class);
            startActivity(intent);
             Toast.makeText(this, "Notices", Toast.LENGTH_SHORT).show();
         });
+        
 
         // Meeting links section
         View gMeetCard = findViewById(R.id.g_meet);
@@ -201,7 +201,7 @@ public class MainActivity extends AppCompatActivity {
             intent.setData(Uri.parse(url));
             startActivity(intent);
         } catch (Exception e) {
-            Toast.makeText(this, "Could not open link", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Could not open link " +e, Toast.LENGTH_SHORT).show();
         }
     }
     private void openLink(String url) {

@@ -7,7 +7,7 @@ import android.widget.AutoCompleteTextView;
 import android.widget.ArrayAdapter;
 import java.util.ArrayList;
 import java.util.List;
-import com.innovationIT.fulgazipilotassociation.util.DropdownAdapter;
+import com.innovationIT.fulgazipilotassociation.util.SimpleDropdownAdapter;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -68,7 +68,7 @@ public class Make_Committee extends AppCompatActivity {
                         names.add(d.getName());
                         designationIds.add(d.getId());
                     }
-                    DropdownAdapter adapter = new DropdownAdapter(Make_Committee.this, R.layout.dropdown_item, names);
+                    SimpleDropdownAdapter adapter = new SimpleDropdownAdapter(Make_Committee.this, R.layout.simple_dropdown_item, names);
                     spinnerDesignation.setAdapter(adapter);
                 }
             }

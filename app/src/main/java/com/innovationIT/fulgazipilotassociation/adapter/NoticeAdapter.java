@@ -13,6 +13,7 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.viewpager2.widget.ViewPager2;
 
 import com.bumptech.glide.Glide;
 import com.innovationIT.fulgazipilotassociation.R;
@@ -23,6 +24,7 @@ import com.innovationIT.fulgazipilotassociation.api.ApiService;
 import com.innovationIT.fulgazipilotassociation.login.LogoutResponse;
 import com.innovationIT.fulgazipilotassociation.notice.Datum;
 import com.innovationIT.fulgazipilotassociation.utils.SessionManager;
+import com.innovationIT.fulgazipilotassociation.utils.TextExpansionHelper;
 
 import java.util.List;
 
@@ -52,16 +54,59 @@ public class NoticeAdapter extends RecyclerView.Adapter<NoticeAdapter.NoticeView
         Datum notice = noticeList.get(position);
 
         holder.title.setText(notice.getTitle());
-        holder.description.setText(notice.getDescription());
-        holder.date.setText("Published at: "+ notice.getCreatedAtFormatted());
+        holder.date.setText("Published at: "+ notice.getPostingTime());
+        
+        // Setup expandable description
+        TextExpansionHelper.setupExpandableText(holder.description, holder.readMoreBtn, notice.getDescription());
 
+        // Enhanced image loading with slider support
+        android.util.Log.d("NoticeAdapter", "Processing notice: " + notice.getTitle());
+        android.util.Log.d("NoticeAdapter", "Image list: " + (notice.getImage() != null ? notice.getImage().size() : "null"));
+        
         if (notice.getImage() != null && !notice.getImage().isEmpty()) {
-            Glide.with(context)
-                    .load(notice.getImage().get(0).getUrl())
-                    .into(holder.imageView);
-            holder.imageView.setVisibility(View.VISIBLE);
+            try {
+                // Debug: Log each image URL
+                for (int i = 0; i < notice.getImage().size(); i++) {
+                    android.util.Log.d("NoticeAdapter", "Image " + i + " URL: " + notice.getImage().get(i).getUrl());
+                }
+                
+                if (notice.getImage().size() > 1) {
+                    // Multiple images - use slider
+                    android.util.Log.d("NoticeAdapter", "Notice has " + notice.getImage().size() + " images, using slider");
+                    holder.imageView.setVisibility(View.GONE);
+                    holder.imageSlider.setVisibility(View.VISIBLE);
+                    
+                    NoticeImageSliderAdapter sliderAdapter = new NoticeImageSliderAdapter(context, notice.getImage());
+                    holder.imageSlider.setAdapter(sliderAdapter);
+                } else {
+                    // Single image - use regular ImageView
+                    android.util.Log.d("NoticeAdapter", "Notice has 1 image, using regular ImageView");
+                    holder.imageSlider.setVisibility(View.GONE);
+                    holder.imageView.setVisibility(View.VISIBLE);
+                    
+                    String imageUrl = notice.getImage().get(0).getUrl();
+                    android.util.Log.d("NoticeAdapter", "Loading single image URL: " + imageUrl);
+                    
+                    if (imageUrl != null && !imageUrl.isEmpty()) {
+                        Glide.with(context)
+                                .load(imageUrl)
+                                .into(holder.imageView);
+                        android.util.Log.d("NoticeAdapter", "Glide load called for URL: " + imageUrl);
+                    } else {
+                        android.util.Log.w("NoticeAdapter", "Image URL is null or empty");
+                        holder.imageView.setVisibility(View.GONE);
+                    }
+                }
+            } catch (Exception e) {
+                android.util.Log.e("NoticeAdapter", "Error loading image: " + e.getMessage());
+                e.printStackTrace();
+                holder.imageView.setVisibility(View.GONE);
+                holder.imageSlider.setVisibility(View.GONE);
+            }
         } else {
+            android.util.Log.d("NoticeAdapter", "No image found for notice: " + notice.getTitle());
             holder.imageView.setVisibility(View.GONE);
+            holder.imageSlider.setVisibility(View.GONE);
         }
 
         holder.deleteIV.setOnClickListener(new View.OnClickListener() {
@@ -129,15 +174,18 @@ public class NoticeAdapter extends RecyclerView.Adapter<NoticeAdapter.NoticeView
     }
 
     public static class NoticeViewHolder extends RecyclerView.ViewHolder {
-        TextView title, description, date;
-        ImageView imageView,editIV,deleteIV;
+        TextView title, description, date, readMoreBtn;
+        ImageView imageView, editIV, deleteIV;
+        ViewPager2 imageSlider;
 
         public NoticeViewHolder(@NonNull View itemView) {
             super(itemView);
             title = itemView.findViewById(R.id.title);
             description = itemView.findViewById(R.id.description);
             date = itemView.findViewById(R.id.date);
+            readMoreBtn = itemView.findViewById(R.id.readMoreBtn);
             imageView = itemView.findViewById(R.id.image);
+            imageSlider = itemView.findViewById(R.id.imageSlider);
             editIV = itemView.findViewById(R.id.editIV);
             deleteIV = itemView.findViewById(R.id.deleteIV);
         }
