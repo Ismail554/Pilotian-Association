@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    xmlns:tools="http://schemas.android.com/tools"
     android:padding="6dp"
     android:orientation="vertical"
     tools:context=".role_assign.RoleList">
@@ -11,7 +11,7 @@
     <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="8dp"
+        android:layout_margin="2dp"
         app:cardCornerRadius="12dp"
         app:cardElevation="6dp"
         app:strokeWidth="1dp"
@@ -20,17 +20,18 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="12dp">
+            android:orientation="horizontal"
+            android:padding="12dp"
+            android:gravity="center_vertical">
 
-            <!-- Top Row: Badge + Title + Actions -->
+            <!-- Left Content -->
             <LinearLayout
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:layout_marginBottom="8dp">
+                android:orientation="vertical"
+                android:layout_weight="1">
 
+                <!-- Designation Badge -->
                 <TextView
                     android:id="@+id/designation_tv"
                     android:layout_width="wrap_content"
@@ -40,103 +41,82 @@
                     android:textColor="@color/white"
                     android:textSize="14sp"
                     android:background="@drawable/badge_bg"
-                    android:backgroundTint="@color/green"
+                    android:backgroundTint="#C800E600"
                     android:paddingHorizontal="8dp"
                     android:paddingVertical="4dp"
                     android:layout_marginEnd="8dp"
                     android:alpha="0.85" />
-                <View
-                    android:layout_width="0dp"
-                    android:layout_height="1dp"
-                    android:layout_weight="1"    />
+
+                <!-- Year Badge -->
                 <TextView
                     android:id="@+id/year_tv"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Year: 2026"
+                    android:text="Year: 2025-2026"
                     android:textStyle="bold"
                     android:textColor="@color/white"
                     android:textSize="12sp"
+                    android:layout_marginTop="4dp"
                     android:background="@drawable/badge_bg"
                     android:paddingHorizontal="8dp"
                     android:paddingVertical="4dp"
-                    android:layout_marginEnd="8dp"
                     android:alpha="0.85" />
 
+                <!-- Created & Updated Dates -->
+                <TextView
+                    android:id="@+id/createdAt_tv"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Created at: 12-12-2023"
+                    android:textColor="#DE000000"
+                    android:textSize="14sp"
+                    android:lineSpacingExtra="4dp"
+                    android:paddingHorizontal="4dp"
+                    android:maxLines="2"
+                    android:ellipsize="end" />
 
+                <TextView
+                    android:id="@+id/updated_tv"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Updated at: 12-12-2023"
+                    android:textColor="#DE000000"
+                    android:textSize="14sp"
+                    android:visibility="visible"
+                    android:lineSpacingExtra="4dp"
+                    android:paddingHorizontal="4dp"
+                    android:maxLines="2"
+                    android:ellipsize="end" />
             </LinearLayout>
 
+            <!-- Right Buttons -->
             <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-                <!--            Date description-->
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical">
-                    <!-- Description -->
-                    <TextView
-                        android:id="@+id/createdAt_tv"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="created at: 12-12-2023"
-                        android:textColor="#DE000000"
-                        android:textSize="14sp"
-                        android:lineSpacingExtra="4dp"
-                        android:paddingStart="4dp"
-                        android:paddingEnd="4dp"
-                        android:maxLines="4"
-                        android:ellipsize="end" />
-                    <TextView
-                        android:id="@+id/updated_tv"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Updated at: 12-12-2023"
-                        android:textColor="#DE000000"
-                        android:textSize="14sp"
-                        android:visibility="visible"
-                        android:lineSpacingExtra="4dp"
-                        android:paddingStart="4dp"
-                        android:paddingEnd="4dp"
-                        android:maxLines="4"
-                        android:ellipsize="end" />
-                </LinearLayout>
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="vertical"
+                android:layout_marginStart="8dp">
 
-                <View
-                    android:layout_width="0dp"
-                    android:layout_height="1dp"
-                    android:layout_weight="1"/>
+                <ImageButton
+                    android:id="@+id/editBtn"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_edit_green"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Edit Role" />
 
-<!--                       Update & Delete Button-->
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-                    <ImageButton
-                        android:id="@+id/editBtn"
-                        android:layout_width="36dp"
-                        android:layout_height="36dp"
-                        android:scaleType="centerInside"
-                        android:src="@drawable/ic_edit_green"
-                        android:background="?attr/selectableItemBackgroundBorderless"
-                        android:contentDescription="Edit Role"
-                        android:layout_marginStart="4dp" />
-
-                    <ImageButton
-                        android:id="@+id/deleteBtn"
-                        android:layout_width="36dp"
-                        android:layout_height="36dp"
-                        android:scaleType="centerInside"
-                        android:src="@drawable/ic_delete_red"
-                        android:background="?attr/selectableItemBackgroundBorderless"
-                        android:contentDescription="Delete Role"
-                        android:layout_marginStart="4dp" />
-                </LinearLayout>
-
+                <ImageButton
+                    android:id="@+id/deleteBtn"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_delete_red"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Delete Role"
+                    android:layout_marginTop="4dp" />
             </LinearLayout>
-
-
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 </LinearLayout>

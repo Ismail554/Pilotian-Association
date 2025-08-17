@@ -251,9 +251,10 @@ The `SessionManager` has a `DEVELOPER_MODE` flag that can be set to `true` to by
 To add permission checks to existing activities:
 
 1. **Add imports**:
+
 ```java
-import com.innovationIT.fulgazipilotassociation.utils.PermissionHelper;
-import com.innovationIT.fulgazipilotassociation.utils.PermissionConstants;
+import com.innovationit.fulgazipilotassociation.utils.PermissionHelper;
+import com.innovationit.fulgazipilotassociation.utils.PermissionConstants;
 ```
 
 2. **Initialize PermissionHelper**:

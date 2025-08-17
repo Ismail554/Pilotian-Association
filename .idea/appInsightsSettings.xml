@@ -8,7 +8,7 @@
             <InsightsFilterSettings>
               <option name="connection">
                 <ConnectionSetting>
-                  <option name="appId" value="com.ismail.fulgazipilotassociation" />
+                  <option name="appId" value="com.innovationit.fulgazipilotassociation" />
                   <option name="mobileSdkAppId" value="1:230326381859:android:13c82292ce35cf99c27096" />
                   <option name="projectId" value="pilotian-2007-association" />
                   <option name="projectNumber" value="230326381859" />

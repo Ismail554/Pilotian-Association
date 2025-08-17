@@ -31,16 +31,17 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Designation Name"
+                    android:text="পদবীর নাম"
                     android:textSize="14sp"
                     android:textColor="@color/black"
+                    android:textStyle="bold"
                     android:layout_marginBottom="6dp" />
 
                 <EditText
                     android:id="@+id/designation_et"
                     android:layout_width="match_parent"
                     android:layout_height="56dp"
-                    android:hint=" e.g. Manager, Cashier, Leader"
+                    android:hint=" পদবীর নাম লিখুন"
                     android:textSize="14sp"
                     android:maxLines="1"
                     android:inputType="textCapWords"
@@ -54,35 +55,88 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Year"
-                    android:textSize="14sp"
-                    android:textColor="@color/black" />
-
-
-                <com.google.android.material.textfield.TextInputLayout
+                <!-- Year Selection -->
+                <LinearLayout
                     android:layout_width="match_parent"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                    android:layout_height="56dp"
-                    android:layout_marginTop="8dp"
-                    android:layout_marginBottom="8dp"
-                    app:endIconMode="dropdown_menu">
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:weightSum="2"
+                    android:layout_marginBottom="16dp">
 
-                    <AutoCompleteTextView
-                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                        android:id="@+id/year_et"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:clickable="true"
-                        android:paddingStart="8dp"
-                        android:hint="e.g. 2025,  2026,  2027"
-                        android:importantForAutofill="no"
-                        android:inputType="none"
-                        android:entries="@array/Year"
-                        tools:ignore="SpeakableTextPresentCheck" />
-                </com.google.android.material.textfield.TextInputLayout>
+                    <!-- From Year -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:layout_marginEnd="6dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="সাল হতে"
+                            android:textColor="#B3000000"
+                            android:textSize="14sp"
+                            android:layout_marginBottom="4dp" />
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            app:endIconMode="dropdown_menu"
+                            android:hint="বছর নির্বাচন">
+
+                            <AutoCompleteTextView
+                                android:id="@+id/from_year"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:clickable="true"
+                                android:textColorHint="@color/gray_600"
+                                android:paddingStart="8dp"
+                                android:importantForAutofill="no"
+                                android:inputType="none"
+                                android:entries="@array/Year"
+                                tools:ignore="SpeakableTextPresentCheck" />
+                        </com.google.android.material.textfield.TextInputLayout>
+                    </LinearLayout>
+
+                    <!-- To Year -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:layout_marginStart="6dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="সাল পর্যন্ত"
+                            android:textColor="#B3000000"
+                            android:textSize="14sp"
+                            android:layout_marginBottom="4dp" />
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            app:endIconMode="dropdown_menu"
+                            android:hint="বছর নির্বাচন">
+
+                            <AutoCompleteTextView
+                                android:id="@+id/to_year"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:clickable="true"
+                                android:textColorHint="@color/gray_600"
+                                android:paddingStart="8dp"
+                                android:importantForAutofill="no"
+                                android:inputType="none"
+                                android:entries="@array/Year"
+                                tools:ignore="SpeakableTextPresentCheck" />
+                        </com.google.android.material.textfield.TextInputLayout>
+                    </LinearLayout>
+                </LinearLayout>
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

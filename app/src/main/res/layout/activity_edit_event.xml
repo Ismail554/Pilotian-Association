@@ -45,7 +45,9 @@
                     android:id="@+id/etEventName"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="textCapWords" />
+                    android:background="@drawable/edittext_background"
+                    android:maxLines="1"
+                    android:inputType="text" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
@@ -53,6 +55,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
                 android:hint="Description"
+                android:background="@drawable/edittext_background"
                 app:boxStrokeColor="@color/primary"
                 app:boxBackgroundMode="outline">
 
@@ -60,6 +63,7 @@
                     android:id="@+id/etDescription"
                     android:layout_width="match_parent"
                     android:layout_height="150dp"
+                    android:background="@drawable/edittext_background"
                     android:inputType="textMultiLine"
                     android:gravity="top|start" />
             </com.google.android.material.textfield.TextInputLayout>
@@ -74,10 +78,9 @@
                 android:contentDescription="Event Image"
                 android:scaleType="centerCrop"
                 android:src="@drawable/gallery_vec" />
-
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSelectImages"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:backgroundTint="@color/primary_dark"
                 android:text="Select Images"
@@ -93,17 +96,17 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSubmit"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Submit Edit"
                 android:textSize="18sp"
-                android:insetTop="0dp"
                 app:iconGravity="textEnd"
                 app:icon="@drawable/ic_submit"
                 app:iconSize="40dp"
                 android:backgroundTint="#03CD0B"
-                android:paddingVertical="18dp"
-                app:cornerRadius="12dp" />
+                android:paddingVertical="8dp"
+                android:paddingHorizontal="20dp"
+                app:cornerRadius="16dp" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 

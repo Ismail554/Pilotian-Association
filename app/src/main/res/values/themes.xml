@@ -16,6 +16,15 @@
         <item name="actionBarSize">48dp</item>
         <!-- Customize if needed -->
     </style>
+    <style name="CustomMaterialDialog" parent="ThemeOverlay.MaterialComponents.MaterialAlertDialog">
+        <item name="shapeAppearanceSmallComponent">@style/DialogShape</item>
+    </style>
+
+    <style name="DialogShape">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">22dp</item>
+    </style>
+
 
 
 </resources>

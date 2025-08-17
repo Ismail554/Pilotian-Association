@@ -42,6 +42,7 @@
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etTitle"
+                    android:background="@drawable/edittext_background"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="textCapWords" />
@@ -58,6 +59,7 @@
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etDescription"
                     android:layout_width="match_parent"
+                    android:background="@drawable/edittext_background"
                     android:layout_height="150dp"
                     android:inputType="textMultiLine"
                     android:gravity="top|start" />
@@ -76,7 +78,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSelectImages"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:backgroundTint="@color/primary_dark"
                 android:text="Select Images"
@@ -92,15 +94,15 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSubmit"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Submit Notice"
                 android:textSize="18sp"
                 app:iconGravity="textEnd"
                 app:icon="@drawable/ic_submit"
-                app:iconSize="40dp"
+                app:iconSize="32dp"
                 android:backgroundTint="#03CD0B"
-                android:paddingVertical="18dp"
+                android:paddingVertical="6dp"
                 app:cornerRadius="12dp" />
         </LinearLayout>
     </ScrollView>

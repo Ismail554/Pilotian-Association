@@ -11,13 +11,15 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:backgroundTint="@color/white"
-        android:padding="16dp">
+        android:paddingTop="16dp"
+        android:paddingHorizontal="6dp">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:orientation="vertical"
             android:elevation="4dp"
+            android:paddingHorizontal="8dp"
             android:gravity="center_horizontal">
 
             <!-- Designation Card -->
@@ -27,19 +29,20 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
                 android:clickable="true"
+                app:strokeColor="@color/alabaster"
                 android:focusable="true"
                 android:foreground="?attr/selectableItemBackground"
-                app:cardElevation="4dp"
+                android:elevation="4dp"
                 android:backgroundTint="@color/white"
                 app:cardCornerRadius="16dp"
-                app:strokeWidth="0dp"
+                app:strokeWidth="1dp"
                 android:transitionName="designationCard">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:padding="16dp"
+                    android:padding="12dp"
                     android:gravity="center_vertical">
 
                     <ImageView
@@ -84,18 +87,19 @@
                 android:layout_marginBottom="16dp"
                 android:clickable="true"
                 android:focusable="true"
+                app:strokeColor="@color/alabaster"
                 android:backgroundTint="@color/white"
                 android:foreground="?attr/selectableItemBackground"
-                app:cardElevation="4dp"
+                android:elevation="4dp"
                 app:cardCornerRadius="16dp"
-                app:strokeWidth="0dp"
+                app:strokeWidth="1dp"
                 android:transitionName="roleAssignCard">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:padding="16dp"
+                    android:padding="12dp"
                     android:gravity="center_vertical">
 
                     <ImageView
@@ -142,16 +146,17 @@
                 android:focusable="true"
                 android:backgroundTint="@color/white"
                 android:foreground="?attr/selectableItemBackground"
-                app:cardElevation="4dp"
                 app:cardCornerRadius="16dp"
-                app:strokeWidth="0dp"
+                app:strokeWidth="1dp"
+                app:strokeColor="@color/alabaster"
+                android:elevation="4dp"
                 android:transitionName="membershipCard">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:padding="16dp"
+                    android:padding="12dp"
                     android:gravity="center_vertical">
 
                     <ImageView
@@ -197,17 +202,18 @@
                 android:clickable="true"
                 android:focusable="true"
                 android:foreground="?attr/selectableItemBackground"
-                app:cardElevation="4dp"
+                android:elevation="4dp"
                 android:backgroundTint="@color/white"
                 app:cardCornerRadius="16dp"
-                app:strokeWidth="0dp"
+                app:strokeWidth="1dp"
+                app:strokeColor="@color/alabaster"
                 android:transitionName="roleListCard">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:padding="16dp"
+                    android:padding="12dp"
                     android:gravity="center_vertical">
 
                     <ImageView

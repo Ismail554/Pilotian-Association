@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:fitsSystemWindows="true"
-    android:background="@drawable/splash_bottom"
+    android:background="@drawable/splash_bg"
     tools:context=".SplashScreen">
 
     <!-- App Logo -->

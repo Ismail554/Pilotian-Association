@@ -47,11 +47,6 @@
             android:layout_marginTop="8dp" />
     </LinearLayout>
 
-    <!--
-        Login Form Container: Encapsulates input fields and the login button.
-        Uses MaterialCardView for a distinct, elevated appearance with rounded corners.
-        Constrained below the header and centered horizontally.
-    -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/login_card"
         android:layout_width="0dp"
@@ -59,7 +54,7 @@
         app:cardCornerRadius="16dp"
         app:cardElevation="8dp"
         app:contentPadding="24dp"
-        android:background="@color/honor"
+        android:backgroundTint="@color/white"
         app:layout_constraintTop_toBottomOf="@id/header_layout"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -76,7 +71,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
-            android:hint="Mobile Number">
+            android:hint="Mobile Number"
+            app:hintTextColor="@color/black">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/mobile_et"
@@ -85,16 +81,13 @@
                 android:inputType="phone" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!--
-            Uses TextInputLayout with OutlinedBox style and a password toggle icon.
-            Includes a hint and password input type.
-        -->
         <com.google.android.material.textfield.TextInputLayout
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="8dp"
             android:hint="Password"
+            app:hintTextColor="@color/black"
             app:endIconMode="password_toggle">
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/password_et"
@@ -133,45 +126,37 @@
             android:backgroundTint="#12C319"
             android:textColor="#FFFFFF" />
 
-        <!--
-            Optional: Social Login Section (uncomment and customize if needed)
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Or login with"
-                android:layout_gravity="center_horizontal"
-                android:layout_marginTop="24dp"
-                android:layout_marginBottom="16dp"
-                android:textColor="#757575" />
+<!--            <TextView-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:text="Or login with"-->
+<!--                android:layout_gravity="center_horizontal"-->
+<!--                android:layout_marginTop="24dp"-->
+<!--                android:layout_marginBottom="16dp"-->
+<!--                android:textColor="#757575" />-->
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center">
-                <com.google.android.material.button.MaterialButton
-                    style="@style/Widget.MaterialComponents.Button.OutlinedButton.Icon"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Google"
-                    android:drawableLeft="@drawable/ic_google"
-                    android:layout_marginEnd="16dp" />
-                <com.google.android.material.button.MaterialButton
-                    style="@style/Widget.MaterialComponents.Button.OutlinedButton.Icon"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Facebook"
-                    android:drawableLeft="@drawable/ic_facebook" />
-            </LinearLayout>
-        -->
+<!--            <LinearLayout-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:orientation="horizontal"-->
+<!--                android:gravity="center">-->
+<!--                <com.google.android.material.button.MaterialButton-->
+<!--                    style="@style/Widget.MaterialComponents.Button.OutlinedButton.Icon"-->
+<!--                    android:layout_width="wrap_content"-->
+<!--                    android:layout_height="wrap_content"-->
+<!--                    android:text="Google"-->
+<!--                    android:drawableLeft="@drawable/ic_facebook"-->
+<!--                    android:layout_marginEnd="16dp" />-->
+<!--                <com.google.android.material.button.MaterialButton-->
+<!--                    style="@style/Widget.MaterialComponents.Button.OutlinedButton.Icon"-->
+<!--                    android:layout_width="wrap_content"-->
+<!--                    android:layout_height="wrap_content"-->
+<!--                    android:text="Facebook"-->
+<!--                    android:drawableLeft="@drawable/ic_facebook" />-->
+<!--            </LinearLayout>-->
 
     </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
-
-    <!--
-        Sign Up Prompt at the bottom:
-        Centered horizontally at the bottom of the screen.
-    -->
     <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -186,7 +171,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Don't have an account? "
-            android:textColor="#757575"
+            android:textColor="@color/black"
             android:textSize="16sp" />
 
         <TextView

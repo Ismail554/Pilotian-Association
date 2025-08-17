@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace 'com.innovationIT.fulgazipilotassociation'
+    namespace 'com.innovationit.fulgazipilotassociation'
     compileSdk 34
 
     defaultConfig {
-        applicationId "com.ismail.fulgazipilotassociation"
+        applicationId "com.innovationit.fulgazipilotassociation"
         minSdk 21
         targetSdk 34
         versionCode 1

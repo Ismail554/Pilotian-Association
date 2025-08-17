@@ -163,21 +163,25 @@
                         android:layout_height="wrap_content"
                         android:text="Quick Actions"
                         android:textSize="18sp"
+                        android:textColor="@color/blue_500"
                         android:textStyle="bold" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnTransactionsHistory"
-                        android:clickable="true"
-                        android:focusable="true"
                         android:layout_width="match_parent"
-                        android:layout_marginTop="16dp"
-                        android:text=" Transactions Report"
                         android:layout_height="48dp"
+                        android:layout_marginTop="16dp"
+                        android:text="Transactions Report"
                         android:textSize="14sp"
-                        app:iconSize="28dp"
                         app:icon="@drawable/ic_history"
                         app:iconGravity="textStart"
+                        app:iconSize="28dp"
+                        android:textColor="@drawable/button_text_color"
+                        app:iconTint="@drawable/button_text_color"
+                        app:strokeColor="#5E35B1"
+                        app:strokeWidth="1dp"
                         style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnPaymentHistory"
@@ -191,21 +195,11 @@
                         android:text="Payment History"
                         app:icon="@drawable/ic_history"
                         app:iconGravity="textStart"
-                        style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/myPermissions"
-                        android:layout_width="match_parent"
-                        android:layout_marginTop="16dp"
-                        android:layout_height="48dp"
-                        android:textSize="14sp"
-                        android:clickable="true"
-                        android:focusable="true"
-                        app:iconSize="28dp"
-                        android:text="My Permissions"
-                        app:icon="@drawable/ic_links"
-                        app:iconGravity="textStart"
-                        style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
-
+                        android:textColor="@drawable/button_text_color"
+                        app:iconTint="@drawable/button_text_color"
+                        app:strokeColor="#5E35B1"
+                        app:strokeWidth="1dp"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"  />
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnChangePass"
                         android:clickable="true"
@@ -218,7 +212,29 @@
                         android:text=" Change Password"
                         app:icon="@drawable/ic_settings"
                         app:iconGravity="textStart"
-                        style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+                        android:textColor="@drawable/button_text_color"
+                        app:iconTint="@drawable/button_text_color"
+                        app:strokeColor="#5E35B1"
+                        app:strokeWidth="1dp"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"  />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/myPermissions"
+                        android:layout_width="match_parent"
+                        android:layout_marginTop="16dp"
+                        android:layout_height="48dp"
+                        android:textSize="14sp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        app:iconSize="28dp"
+                        android:text="My Permissions"
+                        app:icon="@drawable/ic_links"
+                        app:iconGravity="textStart"
+                        android:textColor="@drawable/button_text_color"
+                        app:iconTint="@drawable/button_text_color"
+                        app:strokeColor="#5E35B1"
+                        app:strokeWidth="1dp"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"  />
+
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnLogout"
@@ -232,7 +248,11 @@
                         android:text="Logout"
                         app:icon="@drawable/ic_logout"
                         app:iconGravity="textStart"
-                        style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+                        android:textColor="@drawable/button_text_color"
+                        app:iconTint="@drawable/button_text_color"
+                        app:strokeColor="#5E35B1"
+                        app:strokeWidth="1dp"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"  />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>

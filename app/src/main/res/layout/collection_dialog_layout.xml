@@ -32,12 +32,16 @@
             android:id="@+id/closeButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:src="@drawable/baseline_minimize_24"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Close"
             android:layout_alignParentEnd="true"
             android:layout_centerVertical="true"
-            android:padding="8dp"/>
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:backgroundTint="#3B4EC5"
+            android:backgroundTintMode="src_over"
+            android:contentDescription="Close"
+            android:cropToPadding="true"
+            android:paddingBottom="8dp"
+            android:rotation="45"
+            android:src="@drawable/baseline_add_24"/>
 
     </RelativeLayout>
 
