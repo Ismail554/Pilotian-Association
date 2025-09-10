@@ -32,6 +32,7 @@
         android:padding="8dp" />
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:onClick="addCommittee"
+        android:visibility="gone"
         android:layout_width="56dp"
         android:layout_height="56dp"
         android:layout_alignParentBottom="true"

@@ -52,7 +52,6 @@ public class GenerateBillls extends AppCompatActivity implements DatePickerDialo
     Datum selectedAccount;
     private int selectedID;
     private String date, selectedMonth,selectedYear,amount,remark;
-    @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -73,7 +72,6 @@ public class GenerateBillls extends AppCompatActivity implements DatePickerDialo
         generateBillBtn = findViewById(R.id.generateBill_btn);
 
         setupAccountList();
-        setupDatePicker();
         setupMonthSpinner();
         setupYearSpinner();
 
@@ -154,6 +152,7 @@ public class GenerateBillls extends AppCompatActivity implements DatePickerDialo
             public void onResponse(Call<LogoutResponse> call, Response<LogoutResponse> response) {
                 if (response.isSuccessful() && response.body() != null) {
                     Toast.makeText(GenerateBillls.this, ""+response.body().getMessage(), Toast.LENGTH_SHORT).show();
+                    finish();
                 }else {
                     Toast.makeText(GenerateBillls.this, "Something Went Wrong!", Toast.LENGTH_SHORT).show();
                 }
@@ -169,11 +168,19 @@ public class GenerateBillls extends AppCompatActivity implements DatePickerDialo
 
     //==============DATE PICKER START===============
     private void showDatePickerDialog() {
-            DatePickerDialog datePickerDialog = new DatePickerDialog(this, (DatePickerDialog.OnDateSetListener) this,
-                    Calendar.getInstance().get(Calendar.YEAR),
-                    Calendar.getInstance().get(Calendar.MONTH),
-                    Calendar.getInstance().get(Calendar.DAY_OF_MONTH));
-            datePickerDialog.show();
+        Calendar calendar = Calendar.getInstance();
+
+        DatePickerDialog datePickerDialog = new DatePickerDialog(
+                this,
+                this, // OnDateSetListener implemented in the activity
+                calendar.get(Calendar.YEAR),
+                calendar.get(Calendar.MONTH),
+                calendar.get(Calendar.DAY_OF_MONTH)
+        );
+        // ✅ Prevent past dates (only allow today and future)
+        datePickerDialog.getDatePicker().setMinDate(System.currentTimeMillis() - 1000);
+
+        datePickerDialog.show();
 
     }
     @Override 
@@ -235,14 +242,6 @@ public class GenerateBillls extends AppCompatActivity implements DatePickerDialo
         });
     }
 
-    private void setupDatePicker() {
-        
-    }
-
-    private void setupMemberList() {
-        
-        
-    }
     @Override
     public boolean onSupportNavigateUp() {
         onBackPressed();

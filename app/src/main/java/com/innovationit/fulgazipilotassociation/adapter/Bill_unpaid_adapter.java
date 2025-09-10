@@ -47,6 +47,7 @@ public class Bill_unpaid_adapter extends RecyclerView.Adapter<Bill_unpaid_adapte
     private List<com.innovationit.fulgazipilotassociation.payment_method.Datum> paymentMethods = new ArrayList<>();
     private int selectedMethodId = 0;
     SessionManager sessionManager;
+    private Dialog activeDialog;
     public Bill_unpaid_adapter(Context context, List<Datum> billData) {
         this.context = context;
         this.billData = billData;
@@ -110,19 +111,19 @@ public class Bill_unpaid_adapter extends RecyclerView.Adapter<Bill_unpaid_adapte
     }
 
     private void billCollection(Integer id) {
-        Dialog dialog = new Dialog(context);
-        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
-        dialog.setContentView(R.layout.collection_dialog_layout);
+        activeDialog = new Dialog(context);
+        activeDialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        activeDialog.setContentView(R.layout.collection_dialog_layout);
         ImageButton closeButton;
         Spinner paymentMethodSpinner;
         TextInputEditText noteEditText;
         MaterialButton collectionButton;
-        paymentMethodSpinner = dialog.findViewById(R.id.paymentMethodSpinner);
-        noteEditText = dialog.findViewById(R.id.noteEditText);
-        collectionButton = dialog.findViewById(R.id.collectionButton);
-        closeButton = dialog.findViewById(R.id.closeButton);
+        paymentMethodSpinner = activeDialog.findViewById(R.id.paymentMethodSpinner);
+        noteEditText = activeDialog.findViewById(R.id.noteEditText);
+        collectionButton = activeDialog.findViewById(R.id.collectionButton);
+        closeButton = activeDialog.findViewById(R.id.closeButton);
         fetchPaymentMethod(paymentMethodSpinner);
-        Window window = dialog.getWindow();
+        Window window = activeDialog.getWindow();
         if (window != null) {
             window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             window.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
@@ -133,12 +134,12 @@ public class Bill_unpaid_adapter extends RecyclerView.Adapter<Bill_unpaid_adapte
             window.setAttributes(layoutParams);
 
         }
-        dialog.show();
+        activeDialog.show();
 
         closeButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                dialog.dismiss();
+                activeDialog.dismiss();
             }
         });
 
@@ -161,8 +162,11 @@ public class Bill_unpaid_adapter extends RecyclerView.Adapter<Bill_unpaid_adapte
                 if (response.isSuccessful() && response.body() != null) {
                     LogoutResponse transactionResponse = response.body();
                     if ("success".equals(transactionResponse.getStatus())) {
-                        Toast.makeText(context,
-                                "পেমেন্ট সফল হয়েছে", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(context,"বিল কালেকশন সফল হয়েছে।", Toast.LENGTH_SHORT).show();
+                        if (activeDialog != null && activeDialog.isShowing()) {
+                            activeDialog.dismiss();
+                        }
+
                     } else {
                         Toast.makeText(context,
                                 transactionResponse.getMessage(), Toast.LENGTH_SHORT).show();

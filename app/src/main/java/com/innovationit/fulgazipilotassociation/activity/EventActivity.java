@@ -42,7 +42,6 @@ public class EventActivity extends AppCompatActivity {
     ApiService apiService;
 
     private ExtendedFloatingActionButton addEventFab;
-    @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -104,7 +103,7 @@ public class EventActivity extends AppCompatActivity {
                         
                         if (eventList != null && !eventList.isEmpty()) {
                             setRecycler();
-                            Toast.makeText(EventActivity.this, "Events loaded successfully", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(EventActivity.this, "ইভেন্ট সমূহ", Toast.LENGTH_SHORT).show();
                             
                             // Log event details for debugging
                             for (int i = 0; i < Math.min(eventList.size(), 3); i++) {

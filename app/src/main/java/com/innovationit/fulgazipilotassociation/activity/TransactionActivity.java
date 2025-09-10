@@ -45,6 +45,8 @@ import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 
 import okhttp3.ResponseBody;
@@ -85,6 +87,21 @@ public class TransactionActivity extends AppCompatActivity {
                         if (response.body() != null && response.body().getData() != null) {
                             TransactionResponse resp = response.body();
                             invoiceList = resp.getData().getData();
+                            // Sort transactions by creation date (newest first)
+                            Collections.sort(invoiceList, new Comparator<Datum>() {
+                                @Override
+                                public int compare(Datum t1, Datum t2) {
+                                    // Compare by createdAt field for more accurate sorting
+                                    if (t1.getCreatedAt() != null && t2.getCreatedAt() != null) {
+                                        return t2.getCreatedAt().compareTo(t1.getCreatedAt());
+                                    }
+                                    // Fallback to formatted date if createdAt is null
+                                    if (t1.getCreatedAtFormatted() != null && t2.getCreatedAtFormatted() != null) {
+                                        return t2.getCreatedAtFormatted().compareTo(t1.getCreatedAtFormatted());
+                                    }
+                                    return 0;
+                                }
+                            });
                             setRecycler();
                         } else {
                             Toast.makeText(TransactionActivity.this, "No data available.", Toast.LENGTH_SHORT).show();
